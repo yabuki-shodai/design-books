@@ -1,0 +1,126 @@
+import * as Texts from "@/components/designs/texts";
+import * as Titles from "@/components/designs/title";
+import * as Dividers from "@/components/designs/dividers";
+import { SOURCE_URL, type Design } from "@/data/design/types";
+
+export const typographyDesigns: Design[] = [
+  {
+    id: "body-text",
+    category: "typography",
+    name: "本文テキスト",
+    githubUrl: `${SOURCE_URL}/texts/body-text.tsx`,
+    preview: Texts.BodyText,
+  },
+  {
+    id: "caption-text",
+    category: "typography",
+    name: "キャプションテキスト",
+    githubUrl: `${SOURCE_URL}/texts/caption-text.tsx`,
+    preview: Texts.CaptionText,
+  },
+  {
+    id: "chat-bubble-text",
+    category: "typography",
+    name: "チャット本文テキスト",
+    githubUrl: `${SOURCE_URL}/texts/chat-bubble-text.tsx`,
+    preview: Texts.ChatBubbleTextPreview,
+  },
+  {
+    id: "chat-name-text",
+    category: "typography",
+    name: "チャット名テキスト",
+    githubUrl: `${SOURCE_URL}/texts/chat-name-text.tsx`,
+    preview: Texts.ChatNameTextPreview,
+  },
+  {
+    id: "chat-time-text",
+    category: "typography",
+    name: "チャット時刻テキスト",
+    githubUrl: `${SOURCE_URL}/texts/chat-time-text.tsx`,
+    preview: Texts.ChatTimeTextPreview,
+  },
+  {
+    id: "curved-text",
+    category: "typography",
+    name: "曲線テキスト",
+    githubUrl: `${SOURCE_URL}/texts/curved-text.tsx`,
+    preview: Texts.CurvedText,
+  },
+  {
+    id: "dot-gothic16-caption",
+    category: "typography",
+    name: "ドットゴシックキャプションテキスト",
+    githubUrl: `${SOURCE_URL}/texts/dot-gothic16-caption.tsx`,
+    preview: Texts.DotGothic16Caption,
+  },
+  {
+    id: "dot-gothic16-heading",
+    category: "typography",
+    name: "ドットゴシック見出しテキスト",
+    githubUrl: `${SOURCE_URL}/texts/dot-gothic16-heading.tsx`,
+    preview: Texts.DotGothic16Heading,
+  },
+  {
+    id: "emphasis-text",
+    category: "typography",
+    name: "強調テキスト",
+    githubUrl: `${SOURCE_URL}/texts/emphasis-text.tsx`,
+    preview: Texts.EmphasisText,
+  },
+  {
+    id: "heading-text",
+    category: "typography",
+    name: "見出しテキスト",
+    githubUrl: `${SOURCE_URL}/texts/heading-text.tsx`,
+    preview: Texts.HeadingText,
+  },
+  {
+    id: "quote-text",
+    category: "typography",
+    name: "引用テキスト",
+    githubUrl: `${SOURCE_URL}/texts/quote-text.tsx`,
+    preview: Texts.QuoteText,
+  },
+  {
+    id: "vertical-text",
+    category: "typography",
+    name: "縦書きテキスト",
+    githubUrl: `${SOURCE_URL}/texts/vertical-text.tsx`,
+    preview: Texts.VerticalText,
+  },
+  {
+    id: "seciton-title",
+    category: "typography",
+    name: "セクションタイトル",
+    githubUrl: `${SOURCE_URL}/title/seciton-title.tsx`,
+    preview: Titles.SectionTitlePreview,
+  },
+  {
+    id: "dashed-divider",
+    category: "typography",
+    name: "破線区切り線",
+    githubUrl: `${SOURCE_URL}/dividers/dashed-divider.tsx`,
+    preview: Dividers.DashedDivider,
+  },
+  {
+    id: "gradient-divider",
+    category: "typography",
+    name: "グラデーション区切り線",
+    githubUrl: `${SOURCE_URL}/dividers/gradient-divider.tsx`,
+    preview: Dividers.GradientDivider,
+  },
+  {
+    id: "labeled-divider",
+    category: "typography",
+    name: "ラベル付き区切り線",
+    githubUrl: `${SOURCE_URL}/dividers/labeled-divider.tsx`,
+    preview: Dividers.LabeledDivider,
+  },
+  {
+    id: "simple-divider",
+    category: "typography",
+    name: "シンプル区切り線",
+    githubUrl: `${SOURCE_URL}/dividers/simple-divider.tsx`,
+    preview: Dividers.SimpleDivider,
+  },
+];
