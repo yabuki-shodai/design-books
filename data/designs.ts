@@ -18,6 +18,7 @@ import { badgeDesigns } from "@/data/design/badge";
 import { layoutDesigns } from "@/data/design/layout";
 import { backgroundDesigns } from "@/data/design/background";
 import { animationDesigns } from "@/data/design/animation";
+import { heroDesigns } from "@/data/design/hero";
 import type { Design } from "@/data/design/types";
 
 export type { Design } from "@/data/design/types";
@@ -43,4 +44,5 @@ export const designs: Design[] = [
   ...layoutDesigns,
   ...backgroundDesigns,
   ...animationDesigns,
+  ...heroDesigns,
 ];

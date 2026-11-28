@@ -1,0 +1,811 @@
+{
+  "date": "2026-11-28",
+  "scope": "heroカテゴリのみ。既存の他カテゴリ・共通ヘッダー・フッターの変更なし。未コミットのhero登録差分は維持。",
+  "count": 12,
+  "rebuilt": [
+    "slider-hero",
+    "corporate-hero",
+    "corporate-message-hero",
+    "manufacturing-hero",
+    "recruitment-hero",
+    "real-estate-hero",
+    "healthcare-hero",
+    "education-hero",
+    "hotel-hero",
+    "restaurant-hero",
+    "product-launch-hero",
+    "announcement-hero"
+  ],
+  "partiallyModified": [],
+  "unchanged": [],
+  "newRelativeToOriginal84": [],
+  "dispositions": [
+    {
+      "id": "centered-hero",
+      "name": "中央配置ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "split-hero",
+      "name": "左右分割ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "full-image-hero",
+      "name": "全面写真ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "reverse-split-hero",
+      "name": "画像先行ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "stacked-hero",
+      "name": "縦積みヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "asymmetric-hero",
+      "name": "非対称ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "minimal-hero",
+      "name": "余白を生かすヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "grid-hero",
+      "name": "写真グリッドヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "bento-hero",
+      "name": "Bentoヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "full-screen-hero",
+      "name": "全画面ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "corporate-hero",
+      "name": "企業紹介ヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "corporate-message-hero",
+      "name": "企業理念ヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "manufacturing-hero",
+      "name": "製造業ヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "recruitment-hero",
+      "name": "採用ヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "consulting-hero",
+      "name": "コンサルティングヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "construction-hero",
+      "name": "建設業ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "real-estate-hero",
+      "name": "不動産ヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "financial-hero",
+      "name": "金融機関ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "healthcare-hero",
+      "name": "医療機関ヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "technology-hero",
+      "name": "テクノロジー企業ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "sustainability-hero",
+      "name": "サステナビリティヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "anniversary-hero",
+      "name": "周年記念ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "saas-hero",
+      "name": "SaaSヒーロー",
+      "status": "removed",
+      "reason": "ユーザーの明示指示により削除"
+    },
+    {
+      "id": "app-hero",
+      "name": "アプリヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "dashboard-hero",
+      "name": "分析サービスヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "developer-hero",
+      "name": "開発者向けヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "api-hero",
+      "name": "APIサービスヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "security-hero",
+      "name": "セキュリティヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "ai-service-hero",
+      "name": "AIサービスヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "fintech-hero",
+      "name": "金融サービスヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "crypto-hero",
+      "name": "暗号資産サービスヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "education-hero",
+      "name": "学習サービスヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "matching-hero",
+      "name": "マッチングヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "marketplace-hero",
+      "name": "マーケットプレイスヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "booking-hero",
+      "name": "予約サービスヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "community-hero",
+      "name": "コミュニティヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "gradient-hero",
+      "name": "グラデーションヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "mesh-gradient-hero",
+      "name": "メッシュグラデーションヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "geometric-hero",
+      "name": "幾何学ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "grid-background-hero",
+      "name": "グリッド背景ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "illustration-hero",
+      "name": "イラストヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "isometric-hero",
+      "name": "アイソメトリックヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "typography-hero",
+      "name": "大型文字ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "dark-hero",
+      "name": "ダークヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "glass-hero",
+      "name": "ガラス表現ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "monochrome-hero",
+      "name": "モノクロヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "video-hero",
+      "name": "背景動画ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "collage-hero",
+      "name": "コラージュヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "search-hero",
+      "name": "検索ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "signup-hero",
+      "name": "会員登録ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "contact-hero",
+      "name": "問い合わせヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "newsletter-hero",
+      "name": "メール登録ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "download-hero",
+      "name": "資料ダウンロードヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "app-download-hero",
+      "name": "アプリダウンロードヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "statistics-hero",
+      "name": "実績ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "trust-logo-hero",
+      "name": "導入企業ロゴヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "review-hero",
+      "name": "口コミヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "feature-hero",
+      "name": "機能紹介ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "pricing-hero",
+      "name": "料金ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "announcement-hero",
+      "name": "新機能告知ヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "fade-in-hero",
+      "name": "順次出現ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "parallax-hero",
+      "name": "パララックスヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "text-reveal-hero",
+      "name": "文字マスクヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "image-reveal-hero",
+      "name": "画像出現ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "slider-hero",
+      "name": "スライダーヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "zoom-hero",
+      "name": "背景ズームヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "floating-hero",
+      "name": "浮遊ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "marquee-hero",
+      "name": "マルキーヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "scroll-driven-hero",
+      "name": "スクロール連動ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "curtain-hero",
+      "name": "カーテンヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "interactive-hero",
+      "name": "ポインター連動ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "animated-mockup-hero",
+      "name": "製品画面アニメーションヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "portfolio-hero",
+      "name": "ポートフォリオヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "agency-hero",
+      "name": "制作会社ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "ecommerce-hero",
+      "name": "ECヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "product-launch-hero",
+      "name": "新製品ヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "restaurant-hero",
+      "name": "飲食店ヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "hotel-hero",
+      "name": "ホテルヒーロー",
+      "status": "rebuilt",
+      "reason": "写真・文字組み・構図・プレビューを再制作"
+    },
+    {
+      "id": "travel-hero",
+      "name": "旅行ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "event-hero",
+      "name": "イベントヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "conference-hero",
+      "name": "カンファレンスヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "media-hero",
+      "name": "メディアヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "blog-hero",
+      "name": "ブログヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    },
+    {
+      "id": "coming-soon-hero",
+      "name": "公開予定ヒーロー",
+      "status": "removed",
+      "reason": "汎用テンプレートの派生を廃止。品質と構図の多様性を優先し登録数を維持しない"
+    }
+  ],
+  "references": [
+    {
+      "name": "国立国際医療センター",
+      "url": "https://www.hosp.jihs.go.jp/",
+      "screenshot": "/private/tmp/hero-rebuild/ref-hospital.png",
+      "observations": "施設写真と受付情報の優先順位。診療案内は主役を補助する配置にする。"
+    },
+    {
+      "name": "SmartHR",
+      "url": "https://smarthr.jp/",
+      "screenshot": "/private/tmp/hero-rebuild/ref-smarthr.png",
+      "observations": "ブランド色、存在感のある日本語見出し、人物を一体で構成。"
+    },
+    {
+      "name": "一風堂",
+      "url": "https://www.ippudo.com/",
+      "screenshot": "/private/tmp/hero-rebuild/ref-ippudo.png",
+      "observations": "料理を主役にした鮮明な配色・文字の強弱。閲覧時は周年告知スライドも確認。"
+    },
+    {
+      "name": "積水ハウス",
+      "url": "https://www.sekisuihouse.co.jp/",
+      "screenshot": "/private/tmp/hero-rebuild/ref-sekisui.png",
+      "observations": "住環境を広く見せ、人物や建物を隠さない文字配置。"
+    },
+    {
+      "name": "竹中工務店 採用",
+      "url": "https://www.takenaka.co.jp/recruit/",
+      "screenshot": "/private/tmp/hero-rebuild/ref-recruit.png",
+      "observations": "写真の内容と応募対象ごとの導線を対応させる。"
+    },
+    {
+      "name": "サイボウズ",
+      "url": "https://cybozu.co.jp/",
+      "screenshot": "/private/tmp/hero-rebuild/ref-cybozu.png",
+      "observations": "明朝の日本語、人物とブランド表現を統合。抑制一辺倒にしない。"
+    }
+  ],
+  "assets": "public/heroes/sources.json",
+  "implementation": [
+    "独立したsectionとprops、プレビューデータを分離",
+    "Next Imageとローカル写真",
+    "一覧は実画面から生成した静止WebPのみ。タイマー・Observer・動画なし",
+    "既存MotionとRotatingContent、useCarouselPlaybackを再利用",
+    "予約・CTAは個別プレビュー内のネイティブdialogとHTMLフォーム検証",
+    "Container Queriesでプレビュー幅に追従、和の宿はwriting-mode: vertical-rl"
+  ],
+  "limitations": [
+    "写真はストック素材、企業名・施設名・商品仕様・価格は架空。ヒーロー内部にはサンプル表記を置かない",
+    "実際の予約・電話発信・購入・外部送信は行わない",
+    "機械的な全面的WCAG適合性検査や実機検証は実施していない",
+    "動画背景や専用の金融・保険等のデザインは今回の最終12件に含めない。品質を保てる構成に整理した。"
+  ],
+  "files": [
+    "components/designs/heroes/index.tsx",
+    "components/designs/heroes/hotel-hero.tsx",
+    "components/designs/heroes/recruitment-hero.tsx",
+    "components/designs/heroes/slider-hero.tsx",
+    "components/designs/heroes/healthcare-hero.tsx",
+    "components/designs/heroes/manufacturing-hero.tsx",
+    "components/designs/heroes/hero-primitives.tsx",
+    "components/designs/heroes/education-hero.tsx",
+    "components/designs/heroes/product-launch-hero.tsx",
+    "components/designs/heroes/heroes.css",
+    "components/designs/heroes/corporate-hero.tsx",
+    "components/designs/heroes/corporate-message-hero.tsx",
+    "components/designs/heroes/real-estate-hero.tsx",
+    "components/designs/heroes/restaurant-hero.tsx",
+    "components/designs/heroes/announcement-hero.tsx",
+    "components/designs/heroes/review.json",
+    "components/designs/heroes/previews/restaurant-hero-preview.tsx",
+    "components/designs/heroes/previews/recruitment-hero-preview.tsx",
+    "components/designs/heroes/previews/sample-data.tsx",
+    "components/designs/heroes/previews/demo-action.tsx",
+    "components/designs/heroes/previews/product-launch-hero-preview.tsx",
+    "components/designs/heroes/previews/corporate-hero-preview.tsx",
+    "components/designs/heroes/previews/hotel-hero-preview.tsx",
+    "components/designs/heroes/previews/corporate-message-hero-preview.tsx",
+    "components/designs/heroes/previews/real-estate-hero-preview.tsx",
+    "components/designs/heroes/previews/education-hero-preview.tsx",
+    "components/designs/heroes/previews/manufacturing-hero-preview.tsx",
+    "components/designs/heroes/previews/thumbnail-data.json",
+    "components/designs/heroes/previews/slider-hero-preview.tsx",
+    "components/designs/heroes/previews/announcement-hero-preview.tsx",
+    "components/designs/heroes/previews/hero-thumbnail.tsx",
+    "components/designs/heroes/previews/sample-action.tsx",
+    "components/designs/heroes/previews/healthcare-hero-preview.tsx",
+    "data/design/hero.ts",
+    "public/heroes/sources.json",
+    "public/heroes/*.jpg",
+    "public/heroes/thumbnails/*.webp"
+  ],
+  "previousHeroRegistrationFiles": [
+    "app/categories/[slug]/page.tsx",
+    "data/categories.ts",
+    "data/designs.ts"
+  ],
+  "validation": {
+    "typescript": "passed",
+    "eslint": "passed",
+    "productionBuild": "passed (517 static pages)",
+    "screenshots": {
+      "widths": [1440, 1280, 768, 390],
+      "count": 48,
+      "report": "/private/tmp/hero-rebuild/final-review.html"
+    },
+    "sourceLinks": "12 paths match existing source files",
+    "staticGallery": "12 static thumbnails, no Motion/RotatingContent/video/active animation mounted",
+    "imageSources": "11 local Pexels photos; 12 WebP thumbnails generated from the implemented previews",
+    "browserAssertions": {
+      "passed": 38,
+      "failed": 0,
+      "results": [
+        {
+          "label": "一覧12件・静止画像のみ",
+          "ok": true,
+          "detail": {
+            "cards": 12,
+            "motion": 0,
+            "slides": 0,
+            "videos": 0,
+            "thumbs": 12,
+            "animation": 0,
+            "removed": false
+          }
+        },
+        {
+          "label": "healthcare-hero CTAの存在",
+          "ok": true,
+          "detail": ["Web予約→", "電話予約のご案内→"]
+        },
+        {
+          "label": "healthcare-hero キーボードで開く 0",
+          "ok": true
+        },
+        {
+          "label": "healthcare-hero 未入力を検証",
+          "ok": true
+        },
+        {
+          "label": "healthcare-hero 空白氏名・不正メールを検証",
+          "ok": true
+        },
+        {
+          "label": "healthcare-hero ローカル完了通知",
+          "ok": true
+        },
+        {
+          "label": "healthcare-hero 閉じてフォーカス復帰 0",
+          "ok": true
+        },
+        {
+          "label": "healthcare-hero キーボードで開く 1",
+          "ok": true
+        },
+        {
+          "label": "healthcare-hero 閉じてフォーカス復帰 1",
+          "ok": true
+        },
+        {
+          "label": "real-estate-hero CTAの存在",
+          "ok": true,
+          "detail": ["住まいの相談をする→"]
+        },
+        {
+          "label": "real-estate-hero キーボードで開く 0",
+          "ok": true
+        },
+        {
+          "label": "real-estate-hero 未入力を検証",
+          "ok": true
+        },
+        {
+          "label": "real-estate-hero 空白氏名・不正メールを検証",
+          "ok": true
+        },
+        {
+          "label": "real-estate-hero ローカル完了通知",
+          "ok": true
+        },
+        {
+          "label": "real-estate-hero 閉じてフォーカス復帰 0",
+          "ok": true
+        },
+        {
+          "label": "recruitment-hero CTAの存在",
+          "ok": true,
+          "detail": ["新卒採用 2027→", "キャリア採用→"]
+        },
+        {
+          "label": "recruitment-hero キーボードで開く 0",
+          "ok": true
+        },
+        {
+          "label": "recruitment-hero 閉じてフォーカス復帰 0",
+          "ok": true
+        },
+        {
+          "label": "recruitment-hero キーボードで開く 1",
+          "ok": true
+        },
+        {
+          "label": "recruitment-hero 閉じてフォーカス復帰 1",
+          "ok": true
+        },
+        {
+          "label": "restaurant-hero CTAの存在",
+          "ok": true,
+          "detail": ["おしながき→"]
+        },
+        {
+          "label": "restaurant-hero キーボードで開く 0",
+          "ok": true
+        },
+        {
+          "label": "restaurant-hero 閉じてフォーカス復帰 0",
+          "ok": true
+        },
+        {
+          "label": "product-launch-hero CTAの存在",
+          "ok": true,
+          "detail": ["製品仕様を見る→"]
+        },
+        {
+          "label": "product-launch-hero キーボードで開く 0",
+          "ok": true
+        },
+        {
+          "label": "product-launch-hero 閉じてフォーカス復帰 0",
+          "ok": true
+        },
+        {
+          "label": "announcement-hero CTAの存在",
+          "ok": true,
+          "detail": ["散策コースを探す→"]
+        },
+        {
+          "label": "announcement-hero キーボードで開く 0",
+          "ok": true
+        },
+        {
+          "label": "announcement-hero 閉じてフォーカス復帰 0",
+          "ok": true
+        },
+        {
+          "label": "スライダー初期表示",
+          "ok": true
+        },
+        {
+          "label": "スライダー次へ・手動操作後停止",
+          "ok": true
+        },
+        {
+          "label": "スライダー前へ",
+          "ok": true
+        },
+        {
+          "label": "動きを減らす設定で自動切り替え停止",
+          "ok": true
+        },
+        {
+          "label": "動きを減らす設定でフェードなし・内容表示",
+          "ok": true
+        },
+        {
+          "label": "個別プレビューのフェード起動",
+          "ok": true
+        },
+        {
+          "label": "個別プレビューの写真自動切り替え",
+          "ok": true
+        },
+        {
+          "label": "画面外では写真切り替え停止",
+          "ok": true
+        },
+        {
+          "label": "JavaScript無効でも見出しをSSR",
+          "ok": true
+        }
+      ]
+    }
+  }
+}

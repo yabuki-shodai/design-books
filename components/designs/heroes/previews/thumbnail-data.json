@@ -1,0 +1,50 @@
+{
+  "slider-hero": {
+    "width": 1000,
+    "height": 511
+  },
+  "corporate-hero": {
+    "width": 1000,
+    "height": 465
+  },
+  "corporate-message-hero": {
+    "width": 1000,
+    "height": 375
+  },
+  "manufacturing-hero": {
+    "width": 1000,
+    "height": 463
+  },
+  "recruitment-hero": {
+    "width": 1000,
+    "height": 451
+  },
+  "real-estate-hero": {
+    "width": 1000,
+    "height": 465
+  },
+  "healthcare-hero": {
+    "width": 1000,
+    "height": 536
+  },
+  "education-hero": {
+    "width": 1000,
+    "height": 612
+  },
+  "hotel-hero": {
+    "width": 1000,
+    "height": 459
+  },
+  "restaurant-hero": {
+    "width": 1000,
+    "height": 394
+  },
+  "product-launch-hero": {
+    "width": 1000,
+    "height": 467
+  },
+  "announcement-hero": {
+    "width": 1000,
+    "height": 474
+  }
+}

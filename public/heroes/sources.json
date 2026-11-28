@@ -1,0 +1,84 @@
+{
+  "license": "https://www.pexels.com/license/",
+  "checked": "2026-11-28",
+  "notes": "架空のヒーローデザイン用素材。写真は実在する医療機関・従業員・宿泊施設・製品の紹介や推奨を示すものではありません。写真の単独素材集としての再配布は禁止。公開サイトでの利用時は各出典・ライセンス・モデル等の権利を確認してください。",
+  "photos": [
+    {
+      "file": "meeting.jpg",
+      "photographer": "Vlada Karpovich",
+      "source": "https://www.pexels.com/photo/business-partners-having-a-meeting-at-the-office-7433848/",
+      "download": "https://images.pexels.com/photos/7433848/pexels-photo-7433848.jpeg?auto=compress&cs=tinysrgb&w=1440&q=82",
+      "alt": "資料を確認するビジネスチーム"
+    },
+    {
+      "file": "architecture.jpg",
+      "photographer": "Dylan Bueltel",
+      "source": "https://www.pexels.com/photo/architectural-design-of-a-modern-building-5233311/",
+      "download": "https://images.pexels.com/photos/5233311/pexels-photo-5233311.jpeg?auto=compress&cs=tinysrgb&w=1440&q=82",
+      "alt": "青空に向かって伸びる現代建築"
+    },
+    {
+      "file": "factory.jpg",
+      "photographer": "Mazhar Ulazhar",
+      "source": "https://www.pexels.com/photo/industrial-factory-floor-with-machinery-31352672/",
+      "download": "https://images.pexels.com/photos/31352672/pexels-photo-31352672.jpeg?auto=compress&cs=tinysrgb&w=1440&q=82",
+      "alt": "製造設備が並ぶ工場の内部"
+    },
+    {
+      "file": "travel.jpg",
+      "photographer": "Evgeny Tchebotarev",
+      "source": "https://www.pexels.com/photo/landscape-of-mount-fuji-2187622/",
+      "download": "https://images.pexels.com/photos/2187622/pexels-photo-2187622.jpeg?auto=compress&cs=tinysrgb&w=1440&q=82",
+      "alt": "木々の向こうに見える富士山"
+    },
+    {
+      "file": "product.jpg",
+      "photographer": "Sound On",
+      "source": "https://www.pexels.com/photo/white-headset-on-white-background-3394648/",
+      "download": "https://images.pexels.com/photos/3394648/pexels-photo-3394648.jpeg?auto=compress&cs=tinysrgb&w=1440&q=82",
+      "alt": "白いワイヤレスヘッドホン"
+    },
+    {
+      "file": "house.jpg",
+      "photographer": "Onur Burak Akın",
+      "source": "https://www.pexels.com/photo/traditional-japanese-house-with-garden-view-37015476/",
+      "download": "https://images.pexels.com/photos/37015476/pexels-photo-37015476.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80",
+      "alt": "庭に面した日本家屋"
+    },
+    {
+      "file": "colleagues.jpg",
+      "photographer": "Thirdman",
+      "source": "https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-7652178/",
+      "download": "https://images.pexels.com/photos/7652178/pexels-photo-7652178.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80",
+      "alt": "オフィスで資料を囲んで話し合う人たち"
+    },
+    {
+      "file": "consultation-care.jpg",
+      "photographer": "Antoni Shkraba",
+      "source": "https://www.pexels.com/photo/woman-consulting-a-doctor-5215008/",
+      "download": "https://images.pexels.com/photos/5215008/pexels-photo-5215008.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80",
+      "alt": "血圧計をつけた患者と、説明する医師"
+    },
+    {
+      "file": "ramen.jpg",
+      "photographer": "Ken Sawai",
+      "source": "https://www.pexels.com/photo/close-up-shot-of-a-ramen-in-a-bowl-5825678/",
+      "download": "https://images.pexels.com/photos/5825678/pexels-photo-5825678.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80",
+      "alt": "卵と海苔を添えたラーメン"
+    },
+    {
+      "file": "shoji-room.jpg",
+      "photographer": "Ariyan",
+      "source": "https://www.pexels.com/photo/traditional-japanese-room-with-tatami-and-shoji-34985823/",
+      "download": "https://images.pexels.com/photos/34985823/pexels-photo-34985823.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80",
+      "alt": "障子越しに紅葉と庭を望む和室"
+    },
+    {
+      "file": "classroom.jpg",
+      "photographer": "Gu Ko",
+      "source": "https://www.pexels.com/photo/focused-group-study-session-in-tokyo-classroom-31861700/",
+      "download": "https://images.pexels.com/photos/31861700/pexels-photo-31861700.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80",
+      "alt": "教室で課題に取り組む受講生たち"
+    }
+  ]
+}
