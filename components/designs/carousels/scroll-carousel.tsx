@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
@@ -109,8 +110,9 @@ export function ScrollCarousel({
     }
     animating.current = true;
     node.style.scrollSnapType = "none";
-    const start = performance.now();
+    let start: number | undefined;
     const tick = (now: number) => {
+      start ??= now;
       const progress = Math.min(1, (now - start) / time);
       const value = from + (target - from) * (1 - Math.pow(1 - progress, 3));
       if (vertical) node.scrollTop = value;
@@ -181,14 +183,18 @@ export function ScrollCarousel({
     observer.observe(node);
     return () => observer.disconnect();
   }, [desired, multi, slides.length]);
-  useLayoutEffect(() => {
+  const synchronizePosition = useEffectEvent(() => {
     setPosition(activeRef.current);
     scrollToPosition(clones + carouselIndex(activeRef.current, positions, loop), false);
-  }, [clones, visibleCount, slides.length, vertical, centered]);
+  });
+  useLayoutEffect(() => {
+    synchronizePosition();
+  }, [clones, visibleCount, slides.length, vertical, centered, positions, loop]);
+  const finishScroll = useEffectEvent(() => settled());
   useEffect(() => {
     const node = viewport.current;
     if (!node || root.current?.closest("[inert]")) return;
-    const finish = () => settled();
+    const finish = () => finishScroll();
     node.addEventListener("scrollend", finish);
     return () => {
       node.removeEventListener("scrollend", finish);
@@ -204,13 +210,16 @@ export function ScrollCarousel({
       if (video.closest("[inert]") || !playback.visible || playback.thumbnail) video.pause();
     });
   }, [active, visibleCount, playback.visible, playback.thumbnail]);
-  useEffect(() => {
+  const stopHiddenAnimation = useEffectEvent(() => {
     if (playback.visible || animationFrame.current === undefined) return;
     cancelAnimationFrame(animationFrame.current);
     animationFrame.current = undefined;
     animating.current = false;
     if (viewport.current) viewport.current.style.scrollSnapType = "";
     settled();
+  });
+  useEffect(() => {
+    stopHiddenAnimation();
   }, [playback.visible]);
   function onScroll() {
     if (animating.current) return;

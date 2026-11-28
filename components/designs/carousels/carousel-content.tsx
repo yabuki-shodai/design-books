@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Star, UserRound, FolderOpen, CircleCheck, CalendarDays } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -104,12 +105,12 @@ export function CarouselProductSlide({
       <div className="space-y-3 p-4">
         <h3 className="text-sm font-medium">{name}</h3>
         <p className="text-right text-sm tabular-nums">¥{price.toLocaleString("ja-JP")}</p>
-        <a
+        <Link
           href="/categories/card"
           className="inline-block rounded text-xs text-neutral-600 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-blue-600"
         >
           商品を見る
-        </a>
+        </Link>
       </div>
     </article>
   );
@@ -228,12 +229,12 @@ export function CarouselEventSlide({
         <CalendarDays aria-hidden="true" className="size-4" />
         {venue}
       </p>
-      <a
+      <Link
         href="/categories/form"
         className="mt-6 block rounded-lg border border-neutral-300 px-3 py-2 text-center text-sm hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-blue-600"
       >
         詳細・申し込み
-      </a>
+      </Link>
     </article>
   );
 }
@@ -269,7 +270,7 @@ export function CarouselBannerSlide({
   period: string;
 }) {
   return (
-    <a
+    <Link
       href="/categories/form"
       className="flex min-h-44 flex-col justify-between gap-6 rounded-xl border border-neutral-200 bg-neutral-900 p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:flex-row sm:items-center sm:p-10"
     >
@@ -280,7 +281,7 @@ export function CarouselBannerSlide({
       <span className="shrink-0 rounded-full border border-white/30 px-4 py-2 text-xs">
         {period}
       </span>
-    </a>
+    </Link>
   );
 }
 
