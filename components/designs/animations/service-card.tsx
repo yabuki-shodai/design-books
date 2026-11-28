@@ -1,0 +1,94 @@
+"use client";
+import { useRef, type CSSProperties, type ReactNode } from "react";
+import { ArrowUpRight, Layers } from "lucide-react";
+import { Photo } from "./content";
+import "./animations.css";
+export type ServiceCardProps = {
+  title: string;
+  description: string;
+  href: string;
+  children?: ReactNode;
+  className?: string;
+  duration?: number;
+  disabled?: boolean;
+  src?: string;
+  alt?: string;
+};
+export type CardEffect =
+  | "lift"
+  | "border"
+  | "icon"
+  | "arrow"
+  | "fill"
+  | "underline"
+  | "tilt"
+  | "spotlight"
+  | "content"
+  | "image";
+export function ServiceCard({
+  effect,
+  title,
+  description,
+  href,
+  children,
+  className = "",
+  duration = 350,
+  disabled = false,
+  src,
+  alt = "サービスのイメージ",
+}: ServiceCardProps & { effect: CardEffect }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  return (
+    <a
+      ref={ref}
+      href={href}
+      data-card-effect={effect}
+      data-disabled={disabled}
+      className={`animation-service-card group ${className}`}
+      style={{ "--animation-duration": `${duration}ms` } as CSSProperties}
+      onPointerMove={
+        effect === "tilt" || effect === "spotlight"
+          ? (event) => {
+              if (
+                disabled ||
+                event.pointerType !== "mouse" ||
+                matchMedia("(prefers-reduced-motion: reduce)").matches
+              )
+                return;
+              const node = ref.current;
+              if (!node) return;
+              const r = node.getBoundingClientRect();
+              const x = (event.clientX - r.left) / r.width,
+                y = (event.clientY - r.top) / r.height;
+              node.style.setProperty("--pointer-x", `${x * 100}%`);
+              node.style.setProperty("--pointer-y", `${y * 100}%`);
+              node.style.setProperty("--tilt-x", `${(y - 0.5) * -7}deg`);
+              node.style.setProperty("--tilt-y", `${(x - 0.5) * 7}deg`);
+            }
+          : undefined
+      }
+      onPointerLeave={() => {
+        ref.current?.style.setProperty("--tilt-x", "0deg");
+        ref.current?.style.setProperty("--tilt-y", "0deg");
+      }}
+    >
+      {src && (
+        <div className="animation-card-image mb-6 aspect-[16/9] overflow-hidden rounded-md">
+          <Photo src={src} alt={alt} />
+        </div>
+      )}
+      <Layers aria-hidden="true" className="animation-card-icon mb-7 size-8 text-teal-800" />
+      <h3 className="animation-card-title relative inline-block text-xl font-semibold leading-snug">
+        {title}
+      </h3>
+      <p className="mt-3 text-sm leading-7 text-slate-600">{description}</p>
+      {children && (
+        <div className="animation-card-extra mt-4 text-sm leading-7 text-slate-600">{children}</div>
+      )}
+      <span className="mt-7 flex items-center justify-between text-sm font-medium text-teal-800">
+        詳しく見る
+        <ArrowUpRight aria-hidden="true" className="animation-card-arrow size-5" />
+      </span>
+    </a>
+  );
+}
