@@ -7,6 +7,7 @@ export type Design = {
   name: string;
   githubUrl: string;
   preview: ComponentType;
+  thumbnail?: ComponentType;
   fullWidth?: boolean;
 };
 

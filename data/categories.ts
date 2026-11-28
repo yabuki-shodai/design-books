@@ -17,6 +17,7 @@ import {
   LayoutTemplate,
   ChartNoAxesCombined,
   Wallpaper,
+  Clapperboard,
 } from "lucide-react";
 
 export const categories = [
@@ -39,6 +40,7 @@ export const categories = [
   { slug: "badge", name: "ラベル・アイコン", icon: Tag },
   { slug: "layout", name: "レイアウト", icon: LayoutTemplate },
   { slug: "background", name: "背景", icon: Wallpaper },
+  { slug: "animation", name: "アニメーション", icon: Clapperboard },
 ] as const;
 
 export type CategorySlug = (typeof categories)[number]["slug"];

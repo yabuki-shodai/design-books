@@ -83,7 +83,7 @@ export default async function CategoryPage({ params }: Props) {
             }`}
           >
             {items.map((design) => {
-              const Preview = design.preview;
+              const Preview = design.thumbnail ?? design.preview;
 
               return (
                 <DesignCard
