@@ -4,13 +4,6 @@ import { SOURCE_URL, type Design } from "@/data/design/types";
 
 export const buttonDesigns: Design[] = [
   {
-    id: "primary-button",
-    category: "button",
-    name: "シンプルボタン",
-    githubUrl: `${SOURCE_URL}/buttions/primary-button/primary-button.tsx`,
-    preview: Buttons.PrimaryButton,
-  },
-  {
     id: "basic-button",
     category: "button",
     name: "基本ボタン",

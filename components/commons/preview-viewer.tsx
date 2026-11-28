@@ -1,14 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  Monitor,
-  Tablet,
-  Smartphone,
-  RefreshCw,
-  ExternalLink,
-  X,
-} from "lucide-react";
+import { Monitor, Tablet, Smartphone, RefreshCw, ExternalLink, X } from "lucide-react";
 
 const devices = [
   { name: "PC", width: 1280, icon: Monitor },
@@ -23,12 +16,7 @@ type Props = {
   onClose: () => void;
 };
 
-export function PreviewViewer({
-  id,
-  name,
-  githubUrl,
-  onClose,
-}: Props) {
+export function PreviewViewer({ id, name, githubUrl, onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const [width, setWidth] = useState(1280);
@@ -71,9 +59,7 @@ export function PreviewViewer({
       <div className="flex h-full flex-col">
         {/* ヘッダー */}
         <div className="flex items-center justify-between gap-4 border-b border-neutral-200 px-5 py-4">
-          <h2 className="text-sm font-medium">
-            {name}
-          </h2>
+          <h2 className="text-sm font-medium">{name}</h2>
 
           <div className="flex items-center gap-4">
             <a

@@ -11,10 +11,7 @@ export function SimpleHeader() {
   return (
     <header className="w-full border-b border-neutral-200 bg-white">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <a
-          href="#home"
-          className="text-xl font-semibold tracking-tight"
-        >
+        <a href="#home" className="text-xl font-semibold tracking-tight">
           Logo.
         </a>
 
