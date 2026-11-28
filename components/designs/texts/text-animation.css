@@ -1,0 +1,162 @@
+.typography-motion-root {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.typography-motion-visual {
+  white-space: pre-wrap;
+}
+.typography-motion-root[data-enabled="true"] .typography-motion-visual,
+.typography-motion-root[data-enabled="true"] .typography-motion-glyph {
+  animation-duration: var(--duration);
+  animation-delay: var(--delay);
+  animation-iteration-count: var(--iterations);
+  animation-fill-mode: both;
+  animation-play-state: var(--play-state);
+}
+.typography-motion-root[data-enabled="true"].typography-motion-fade .typography-motion-visual {
+  display: inline-block;
+  animation-name: typography-motion-fade;
+}
+.typography-motion-root[data-enabled="true"].typography-motion-slide .typography-motion-visual {
+  display: inline-block;
+  animation-name: typography-motion-slide;
+}
+.typography-motion-root[data-enabled="true"].typography-motion-blur .typography-motion-visual {
+  display: inline-block;
+  animation-name: typography-motion-blur;
+}
+.typography-motion-root[data-enabled="true"].typography-motion-gradient .typography-motion-visual {
+  animation-name: typography-motion-gradient;
+}
+.typography-motion-gradient .typography-motion-visual {
+  color: transparent;
+  background: linear-gradient(110deg, var(--gradient));
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.typography-motion-glyph {
+  display: inline-block;
+  white-space: pre;
+}
+.typography-motion-root[data-enabled="true"].typography-motion-wave .typography-motion-glyph {
+  animation-name: typography-motion-wave;
+  animation-delay: calc(var(--delay) + var(--index) * 65ms);
+}
+.typography-motion-root[data-enabled="true"].typography-motion-typing .typography-motion-glyph {
+  animation-name: typography-motion-typing;
+  animation-timing-function: var(--reveal);
+}
+.typography-motion-root[data-enabled="true"].typography-motion-glitch .typography-motion-visual {
+  display: inline-block;
+  animation-name: typography-motion-glitch;
+}
+.typography-motion-root[data-enabled="true"].typography-motion-marquee .typography-motion-visual {
+  display: inline-block;
+  animation-name: typography-motion-marquee;
+  white-space: nowrap;
+}
+.typography-motion-marquee {
+  overflow: hidden;
+  width: 100%;
+}
+@keyframes typography-motion-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes typography-motion-slide {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes typography-motion-blur {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes typography-motion-gradient {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0% 50%;
+  }
+}
+@keyframes typography-motion-wave {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-0.2em);
+  }
+}
+@keyframes typography-motion-typing {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes typography-motion-glitch {
+  0%,
+  35%,
+  43%,
+  100% {
+    transform: translateX(0);
+    text-shadow: none;
+  }
+  38% {
+    transform: translateX(1px);
+    text-shadow:
+      -2px 0 #0e7490,
+      2px 0 #be185d;
+  }
+  40% {
+    transform: translateX(-1px);
+    text-shadow:
+      2px 0 #0e7490,
+      -2px 0 #be185d;
+  }
+}
+@keyframes typography-motion-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-35%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typography-motion-root .typography-motion-visual,
+  .typography-motion-root .typography-motion-glyph {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .typography-motion-gradient .typography-motion-visual {
+    background: none;
+    color: CanvasText;
+  }
+}
