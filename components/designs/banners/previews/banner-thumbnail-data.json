@@ -1,0 +1,298 @@
+{
+  "simple-banner": {
+    "width": 1280,
+    "height": 102
+  },
+  "centered-banner": {
+    "width": 1280,
+    "height": 188
+  },
+  "split-banner": {
+    "width": 1280,
+    "height": 226
+  },
+  "outline-banner": {
+    "width": 1280,
+    "height": 104
+  },
+  "icon-banner": {
+    "width": 1280,
+    "height": 102
+  },
+  "image-banner": {
+    "width": 1280,
+    "height": 192
+  },
+  "full-image-banner": {
+    "width": 1280,
+    "height": 256
+  },
+  "gradient-banner": {
+    "width": 1280,
+    "height": 116
+  },
+  "dark-banner": {
+    "width": 1280,
+    "height": 108
+  },
+  "minimal-banner": {
+    "width": 1280,
+    "height": 117
+  },
+  "campaign-banner": {
+    "width": 1280,
+    "height": 116
+  },
+  "discount-banner": {
+    "width": 1280,
+    "height": 118
+  },
+  "coupon-banner": {
+    "width": 1280,
+    "height": 118
+  },
+  "limited-time-banner": {
+    "width": 1280,
+    "height": 116
+  },
+  "countdown-banner": {
+    "width": 1280,
+    "height": 124
+  },
+  "new-product-banner": {
+    "width": 1280,
+    "height": 224
+  },
+  "free-trial-banner": {
+    "width": 1280,
+    "height": 150
+  },
+  "referral-banner": {
+    "width": 1280,
+    "height": 124
+  },
+  "point-reward-banner": {
+    "width": 1280,
+    "height": 124
+  },
+  "free-shipping-banner": {
+    "width": 1280,
+    "height": 110
+  },
+  "early-bird-banner": {
+    "width": 1280,
+    "height": 124
+  },
+  "seasonal-sale-banner": {
+    "width": 1280,
+    "height": 136
+  },
+  "notice-banner": {
+    "width": 1280,
+    "height": 86
+  },
+  "news-banner": {
+    "width": 1280,
+    "height": 90
+  },
+  "release-banner": {
+    "width": 1280,
+    "height": 118
+  },
+  "maintenance-banner": {
+    "width": 1280,
+    "height": 112
+  },
+  "event-banner": {
+    "width": 1280,
+    "height": 144
+  },
+  "alert-banner": {
+    "width": 1280,
+    "height": 118
+  },
+  "policy-update-banner": {
+    "width": 1280,
+    "height": 114
+  },
+  "anniversary-banner": {
+    "width": 1280,
+    "height": 130
+  },
+  "recruitment-banner": {
+    "width": 1280,
+    "height": 124
+  },
+  "press-release-banner": {
+    "width": 1280,
+    "height": 112
+  },
+  "contact-banner": {
+    "width": 1280,
+    "height": 130
+  },
+  "document-banner": {
+    "width": 1280,
+    "height": 134
+  },
+  "signup-banner": {
+    "width": 1280,
+    "height": 124
+  },
+  "app-download-banner": {
+    "width": 1280,
+    "height": 186
+  },
+  "newsletter-banner": {
+    "width": 1280,
+    "height": 124
+  },
+  "reservation-banner": {
+    "width": 1280,
+    "height": 136
+  },
+  "upgrade-banner": {
+    "width": 1280,
+    "height": 124
+  },
+  "membership-banner": {
+    "width": 1280,
+    "height": 134
+  },
+  "demo-request-banner": {
+    "width": 1280,
+    "height": 126
+  },
+  "consultation-banner": {
+    "width": 1280,
+    "height": 124
+  },
+  "horizontal-banner": {
+    "width": 1280,
+    "height": 118
+  },
+  "vertical-banner": {
+    "width": 320,
+    "height": 360
+  },
+  "square-banner": {
+    "width": 384,
+    "height": 384
+  },
+  "rectangle-banner": {
+    "width": 480,
+    "height": 400
+  },
+  "strip-banner": {
+    "width": 1280,
+    "height": 70
+  },
+  "floating-banner": {
+    "width": 285,
+    "height": 135
+  },
+  "sticky-top-banner": {
+    "width": 1280,
+    "height": 65
+  },
+  "sticky-bottom-banner": {
+    "width": 1280,
+    "height": 69
+  },
+  "sidebar-banner": {
+    "width": 384,
+    "height": 158
+  },
+  "article-banner": {
+    "width": 1280,
+    "height": 120
+  },
+  "new-year-banner": {
+    "width": 1280,
+    "height": 176
+  },
+  "valentine-banner": {
+    "width": 1280,
+    "height": 124
+  },
+  "spring-banner": {
+    "width": 1280,
+    "height": 192
+  },
+  "golden-week-banner": {
+    "width": 1280,
+    "height": 132
+  },
+  "summer-banner": {
+    "width": 1280,
+    "height": 144
+  },
+  "autumn-banner": {
+    "width": 1280,
+    "height": 132
+  },
+  "halloween-banner": {
+    "width": 1280,
+    "height": 192
+  },
+  "black-friday-banner": {
+    "width": 1280,
+    "height": 128
+  },
+  "christmas-banner": {
+    "width": 1280,
+    "height": 132
+  },
+  "year-end-banner": {
+    "width": 1280,
+    "height": 126
+  },
+  "dismissible-banner": {
+    "width": 1280,
+    "height": 104
+  },
+  "expandable-banner": {
+    "width": 1280,
+    "height": 94
+  },
+  "marquee-banner": {
+    "width": 1280,
+    "height": 74
+  },
+  "rotating-banner": {
+    "width": 1280,
+    "height": 78
+  },
+  "animated-gradient-banner": {
+    "width": 1280,
+    "height": 104
+  },
+  "shine-banner": {
+    "width": 1280,
+    "height": 104
+  },
+  "slide-in-banner": {
+    "width": 1280,
+    "height": 124
+  },
+  "parallax-banner": {
+    "width": 1280,
+    "height": 256
+  },
+  "video-banner": {
+    "width": 1280,
+    "height": 256
+  },
+  "interactive-banner": {
+    "width": 1280,
+    "height": 126
+  },
+  "progress-banner": {
+    "width": 1280,
+    "height": 150
+  },
+  "copy-coupon-banner": {
+    "width": 1280,
+    "height": 120
+  }
+}
