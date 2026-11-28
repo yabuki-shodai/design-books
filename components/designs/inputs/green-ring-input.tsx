@@ -1,0 +1,14 @@
+export const GreenRingInput = () => {
+  return (
+    <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
+      <label className="flex flex-col gap-2 text-sm text-gray-700">
+        メールアドレス
+        <input
+          type="email"
+          placeholder="example@example.com"
+          className="h-11 rounded-lg border border-gray-300 px-3 text-sm text-gray-900 outline-none transition focus:border-green-500 focus:ring-4 focus:ring-green-100"
+        />
+      </label>
+    </div>
+  );
+};

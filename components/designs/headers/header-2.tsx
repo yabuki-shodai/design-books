@@ -1,0 +1,46 @@
+import Link from "next/link";
+
+const navigationItems = [
+  { href: "/", label: "プロダクト" },
+  { href: "/pricing", label: "料金" },
+  { href: "/docs", label: "ドキュメント" },
+];
+
+export const Header2 = () => {
+  return (
+    <header className="w-full border border-gray-200 bg-white px-5 py-4 shadow-sm">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-gray-900">SDI UI Books</p>
+            <p className="text-xs text-gray-500">UI パターン集</p>
+          </div>
+
+          <button
+            type="button"
+            className="inline-flex h-9 items-center justify-center rounded-full border border-gray-200 px-4 text-sm text-gray-700 transition hover:bg-gray-50 md:hidden"
+          >
+            メニュー
+          </button>
+        </div>
+
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
+          <nav className="hidden items-center gap-5 text-sm text-gray-600 md:flex">
+            {navigationItems.map((item) => (
+              <Link key={item.href} href={item.href} className="transition hover:text-gray-900">
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            className="inline-flex h-9 items-center justify-center rounded-full bg-gray-900 px-4 text-sm font-medium text-white transition hover:bg-black"
+          >
+            お問い合わせ
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+};
