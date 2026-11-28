@@ -15,7 +15,7 @@ export function generateStaticParams() {
   return categories.map(({ slug }) => ({ slug }));
 }
 
-const wideCategories = ["header", "footer", "carousel", "table", "layout", "hero"];
+const wideCategories = ["header", "footer", "carousel", "table", "layout", "hero", "banner"];
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
