@@ -14,7 +14,6 @@ import { feedbackDesigns } from "@/data/design/feedback";
 import { bannerDesigns } from "@/data/design/banner";
 import { carouselDesigns } from "@/data/design/carousel";
 import { dataDisplayDesigns } from "@/data/design/data-display";
-import { badgeDesigns } from "@/data/design/badge";
 import { layoutDesigns } from "@/data/design/layout";
 import { backgroundDesigns } from "@/data/design/background";
 import { animationDesigns } from "@/data/design/animation";
@@ -40,7 +39,6 @@ export const designs: Design[] = [
   ...bannerDesigns,
   ...carouselDesigns,
   ...dataDisplayDesigns,
-  ...badgeDesigns,
   ...layoutDesigns,
   ...backgroundDesigns,
   ...animationDesigns,
