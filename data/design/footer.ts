@@ -1,3 +1,4 @@
+import { DesignCategory } from "@/data/categories";
 import * as FooterPreviews from "@/components/designs/footers/previews";
 import * as Footers from "@/components/designs/footers";
 import { SOURCE_URL, type Design } from "@/data/design/types";
@@ -5,7 +6,7 @@ import { SOURCE_URL, type Design } from "@/data/design/types";
 export const footerDesigns: Design[] = [
   {
     id: "footer-1",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "上下2段フッター",
     githubUrl: `${SOURCE_URL}/footers/two-row-footer.tsx`,
     preview: Footers.Footer1,
@@ -13,7 +14,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "footer-2",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "ダークフッター",
     githubUrl: `${SOURCE_URL}/footers/dark-footer.tsx`,
     preview: Footers.Footer2,
@@ -21,7 +22,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "footer-3",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "コーポレートフッター",
     githubUrl: `${SOURCE_URL}/footers/corporate-footer.tsx`,
     preview: Footers.Footer3,
@@ -29,7 +30,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "simple-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "シンプルフッター",
     githubUrl: `${SOURCE_URL}/footers/simple-footer.tsx`,
     preview: FooterPreviews.SimpleFooterPreview,
@@ -37,7 +38,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "centered-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "中央配置フッター",
     githubUrl: `${SOURCE_URL}/footers/centered-footer.tsx`,
     preview: FooterPreviews.CenteredFooterPreview,
@@ -45,7 +46,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "split-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "左右分割フッター",
     githubUrl: `${SOURCE_URL}/footers/split-footer.tsx`,
     preview: FooterPreviews.SplitFooterPreview,
@@ -53,7 +54,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "bordered-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "境界線付きフッター",
     githubUrl: `${SOURCE_URL}/footers/bordered-footer.tsx`,
     preview: FooterPreviews.BorderedFooterPreview,
@@ -61,7 +62,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "three-column-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "3カラムフッター",
     githubUrl: `${SOURCE_URL}/footers/three-column-footer.tsx`,
     preview: FooterPreviews.ThreeColumnFooterPreview,
@@ -69,7 +70,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "four-column-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "4カラムフッター",
     githubUrl: `${SOURCE_URL}/footers/four-column-footer.tsx`,
     preview: FooterPreviews.FourColumnFooterPreview,
@@ -77,7 +78,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "mega-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "メガフッター",
     githubUrl: `${SOURCE_URL}/footers/mega-footer.tsx`,
     preview: FooterPreviews.MegaFooterPreview,
@@ -85,7 +86,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "social-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "SNS付きフッター",
     githubUrl: `${SOURCE_URL}/footers/social-footer.tsx`,
     preview: FooterPreviews.SocialFooterPreview,
@@ -93,7 +94,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "newsletter-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "ニュースレターフッター",
     githubUrl: `${SOURCE_URL}/footers/newsletter-footer.tsx`,
     preview: FooterPreviews.NewsletterFooterPreview,
@@ -101,7 +102,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "cta-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "CTAフッター",
     githubUrl: `${SOURCE_URL}/footers/cta-footer.tsx`,
     preview: FooterPreviews.CtaFooterPreview,
@@ -109,7 +110,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "ecommerce-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "ECサイトフッター",
     githubUrl: `${SOURCE_URL}/footers/ecommerce-footer.tsx`,
     preview: FooterPreviews.EcommerceFooterPreview,
@@ -117,7 +118,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "saas-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "SaaSフッター",
     githubUrl: `${SOURCE_URL}/footers/saas-footer.tsx`,
     preview: FooterPreviews.SaasFooterPreview,
@@ -125,7 +126,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "portfolio-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "ポートフォリオフッター",
     githubUrl: `${SOURCE_URL}/footers/portfolio-footer.tsx`,
     preview: FooterPreviews.PortfolioFooterPreview,
@@ -133,7 +134,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "blog-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "ブログフッター",
     githubUrl: `${SOURCE_URL}/footers/blog-footer.tsx`,
     preview: FooterPreviews.BlogFooterPreview,
@@ -141,7 +142,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "media-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "メディアフッター",
     githubUrl: `${SOURCE_URL}/footers/media-footer.tsx`,
     preview: FooterPreviews.MediaFooterPreview,
@@ -149,7 +150,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "restaurant-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "飲食店フッター",
     githubUrl: `${SOURCE_URL}/footers/restaurant-footer.tsx`,
     preview: FooterPreviews.RestaurantFooterPreview,
@@ -157,7 +158,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "contact-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "連絡先フッター",
     githubUrl: `${SOURCE_URL}/footers/contact-footer.tsx`,
     preview: FooterPreviews.ContactFooterPreview,
@@ -165,7 +166,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "app-download-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "アプリダウンロードフッター",
     githubUrl: `${SOURCE_URL}/footers/app-download-footer.tsx`,
     preview: FooterPreviews.AppDownloadFooterPreview,
@@ -173,7 +174,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "documentation-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "ドキュメントフッター",
     githubUrl: `${SOURCE_URL}/footers/documentation-footer.tsx`,
     preview: FooterPreviews.DocumentationFooterPreview,
@@ -181,7 +182,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "legal-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "法的情報フッター",
     githubUrl: `${SOURCE_URL}/footers/legal-footer.tsx`,
     preview: FooterPreviews.LegalFooterPreview,
@@ -189,7 +190,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "language-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "言語・地域選択フッター",
     githubUrl: `${SOURCE_URL}/footers/language-footer.tsx`,
     preview: FooterPreviews.LanguageFooterPreview,
@@ -197,7 +198,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "accordion-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "アコーディオンフッター",
     githubUrl: `${SOURCE_URL}/footers/accordion-footer.tsx`,
     preview: FooterPreviews.AccordionFooterPreview,
@@ -205,7 +206,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "gradient-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "グラデーションフッター",
     githubUrl: `${SOURCE_URL}/footers/gradient-footer.tsx`,
     preview: FooterPreviews.GradientFooterPreview,
@@ -213,7 +214,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "wave-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "波形フッター",
     githubUrl: `${SOURCE_URL}/footers/wave-footer.tsx`,
     preview: FooterPreviews.WaveFooterPreview,
@@ -221,7 +222,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "large-logo-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "大きなロゴのフッター",
     githubUrl: `${SOURCE_URL}/footers/large-logo-footer.tsx`,
     preview: FooterPreviews.LargeLogoFooterPreview,
@@ -229,7 +230,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "illustration-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "イラスト付きフッター",
     githubUrl: `${SOURCE_URL}/footers/illustration-footer.tsx`,
     preview: FooterPreviews.IllustrationFooterPreview,
@@ -237,7 +238,7 @@ export const footerDesigns: Design[] = [
   },
   {
     id: "floating-footer",
-    category: "footer",
+    category: DesignCategory.footer,
     name: "フローティングフッター",
     githubUrl: `${SOURCE_URL}/footers/floating-footer.tsx`,
     preview: FooterPreviews.FloatingFooterPreview,

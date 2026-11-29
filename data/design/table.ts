@@ -1,3 +1,4 @@
+import { DesignCategory } from "@/data/categories";
 import * as TablePreviews from "@/components/designs/tables/previews";
 import * as Tables from "@/components/designs/tables";
 import { SOURCE_URL, type Design } from "@/data/design/types";
@@ -5,63 +6,63 @@ import { SOURCE_URL, type Design } from "@/data/design/types";
 export const tableDesigns: Design[] = [
   {
     id: "action-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "操作付きテーブル",
     githubUrl: `${SOURCE_URL}/tables/action-table.tsx`,
     preview: Tables.ActionTable,
   },
   {
     id: "basic-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "基本テーブル",
     githubUrl: `${SOURCE_URL}/tables/basic-table.tsx`,
     preview: Tables.BasicTable,
   },
   {
     id: "company-overview-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "会社概要テーブル",
     githubUrl: `${SOURCE_URL}/tables/company-overview-table.tsx`,
     preview: Tables.CompanyOverviewTable,
   },
   {
     id: "horizontal-scroll-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "横スクロールテーブル",
     githubUrl: `${SOURCE_URL}/tables/horizontal-scroll-table.tsx`,
     preview: Tables.HorizontalScrollTable,
   },
   {
     id: "product-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "商品テーブル",
     githubUrl: `${SOURCE_URL}/tables/product-table.tsx`,
     preview: Tables.ProductTable,
   },
   {
     id: "reservation-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "予約テーブル",
     githubUrl: `${SOURCE_URL}/tables/reservation-table.tsx`,
     preview: Tables.ReservationTable,
   },
   {
     id: "status-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "ステータステーブル",
     githubUrl: `${SOURCE_URL}/tables/status-table.tsx`,
     preview: Tables.StatusTable,
   },
   {
     id: "user-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "ユーザーテーブル",
     githubUrl: `${SOURCE_URL}/tables/user-table.tsx`,
     preview: Tables.UserTable,
   },
   {
     id: "striped-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "ストライプテーブル",
     githubUrl: `${SOURCE_URL}/tables/striped-table.tsx`,
     preview: TablePreviews.StripedTablePreview,
@@ -69,7 +70,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "bordered-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "罫線付きテーブル",
     githubUrl: `${SOURCE_URL}/tables/bordered-table.tsx`,
     preview: TablePreviews.BorderedTablePreview,
@@ -77,7 +78,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "hover-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "ホバーテーブル",
     githubUrl: `${SOURCE_URL}/tables/hover-table.tsx`,
     preview: TablePreviews.HoverTablePreview,
@@ -85,7 +86,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "compact-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "コンパクトテーブル",
     githubUrl: `${SOURCE_URL}/tables/compact-table.tsx`,
     preview: TablePreviews.CompactTablePreview,
@@ -93,7 +94,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "vertical-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "縦型テーブル",
     githubUrl: `${SOURCE_URL}/tables/vertical-table.tsx`,
     preview: TablePreviews.VerticalTablePreview,
@@ -101,7 +102,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "sticky-header-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "ヘッダー固定テーブル",
     githubUrl: `${SOURCE_URL}/tables/sticky-header-table.tsx`,
     preview: TablePreviews.StickyHeaderTablePreview,
@@ -109,7 +110,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "sticky-column-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "列固定テーブル",
     githubUrl: `${SOURCE_URL}/tables/sticky-column-table.tsx`,
     preview: TablePreviews.StickyColumnTablePreview,
@@ -117,7 +118,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "sortable-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "ソート可能テーブル",
     githubUrl: `${SOURCE_URL}/tables/sortable-table.tsx`,
     preview: TablePreviews.SortableTablePreview,
@@ -125,7 +126,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "selectable-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "行選択テーブル",
     githubUrl: `${SOURCE_URL}/tables/selectable-table.tsx`,
     preview: TablePreviews.SelectableTablePreview,
@@ -133,7 +134,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "filterable-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "検索・絞り込みテーブル",
     githubUrl: `${SOURCE_URL}/tables/filterable-table.tsx`,
     preview: TablePreviews.FilterableTablePreview,
@@ -141,7 +142,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "paginated-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "ページ付きテーブル",
     githubUrl: `${SOURCE_URL}/tables/paginated-table.tsx`,
     preview: TablePreviews.PaginatedTablePreview,
@@ -149,7 +150,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "expandable-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "行展開テーブル",
     githubUrl: `${SOURCE_URL}/tables/expandable-table.tsx`,
     preview: TablePreviews.ExpandableTablePreview,
@@ -157,7 +158,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "editable-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "セル編集テーブル",
     githubUrl: `${SOURCE_URL}/tables/editable-table.tsx`,
     preview: TablePreviews.EditableTablePreview,
@@ -165,7 +166,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "tree-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "ツリーテーブル",
     githubUrl: `${SOURCE_URL}/tables/tree-table.tsx`,
     preview: TablePreviews.TreeTablePreview,
@@ -173,7 +174,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "comparison-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "サービス比較表",
     githubUrl: `${SOURCE_URL}/tables/comparison-table.tsx`,
     preview: TablePreviews.ComparisonTablePreview,
@@ -181,7 +182,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "pricing-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "料金プラン比較表",
     githubUrl: `${SOURCE_URL}/tables/pricing-table.tsx`,
     preview: TablePreviews.PricingTablePreview,
@@ -189,7 +190,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "specification-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "製品仕様表",
     githubUrl: `${SOURCE_URL}/tables/specification-table.tsx`,
     preview: TablePreviews.SpecificationTablePreview,
@@ -197,7 +198,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "transaction-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "取引履歴テーブル",
     githubUrl: `${SOURCE_URL}/tables/transaction-table.tsx`,
     preview: TablePreviews.TransactionTablePreview,
@@ -205,7 +206,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "ranking-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "ランキングテーブル",
     githubUrl: `${SOURCE_URL}/tables/ranking-table.tsx`,
     preview: TablePreviews.RankingTablePreview,
@@ -213,7 +214,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "schedule-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "スケジュールテーブル",
     githubUrl: `${SOURCE_URL}/tables/schedule-table.tsx`,
     preview: TablePreviews.ScheduleTablePreview,
@@ -221,7 +222,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "matrix-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "権限マトリクス",
     githubUrl: `${SOURCE_URL}/tables/matrix-table.tsx`,
     preview: TablePreviews.MatrixTablePreview,
@@ -229,7 +230,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "grouped-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "グループ化テーブル",
     githubUrl: `${SOURCE_URL}/tables/grouped-table.tsx`,
     preview: TablePreviews.GroupedTablePreview,
@@ -237,7 +238,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "summary-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "集計テーブル",
     githubUrl: `${SOURCE_URL}/tables/summary-table.tsx`,
     preview: TablePreviews.SummaryTablePreview,
@@ -245,7 +246,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "responsive-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "レスポンシブテーブル",
     githubUrl: `${SOURCE_URL}/tables/responsive-table.tsx`,
     preview: TablePreviews.ResponsiveTablePreview,
@@ -253,7 +254,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "resume-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "履歴書",
     githubUrl: `${SOURCE_URL}/tables/resume-table.tsx`,
     preview: TablePreviews.ResumeTablePreview,
@@ -261,7 +262,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "application-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "申請書",
     githubUrl: `${SOURCE_URL}/tables/application-table.tsx`,
     preview: TablePreviews.ApplicationTablePreview,
@@ -269,7 +270,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "quotation-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "見積書",
     githubUrl: `${SOURCE_URL}/tables/quotation-table.tsx`,
     preview: TablePreviews.QuotationTablePreview,
@@ -277,7 +278,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "invoice-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "請求書",
     githubUrl: `${SOURCE_URL}/tables/invoice-table.tsx`,
     preview: TablePreviews.InvoiceTablePreview,
@@ -285,7 +286,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "receipt-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "領収書",
     githubUrl: `${SOURCE_URL}/tables/receipt-table.tsx`,
     preview: TablePreviews.ReceiptTablePreview,
@@ -293,7 +294,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "profile-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "個人・会社情報票",
     githubUrl: `${SOURCE_URL}/tables/profile-table.tsx`,
     preview: TablePreviews.ProfileTablePreview,
@@ -301,7 +302,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "merged-cell-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "セル結合テーブル",
     githubUrl: `${SOURCE_URL}/tables/merged-cell-table.tsx`,
     preview: TablePreviews.MergedCellTablePreview,
@@ -309,7 +310,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "multi-header-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "複数段見出しテーブル",
     githubUrl: `${SOURCE_URL}/tables/multi-header-table.tsx`,
     preview: TablePreviews.MultiHeaderTablePreview,
@@ -317,7 +318,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "timetable",
-    category: "table",
+    category: DesignCategory.table,
     name: "時間割",
     githubUrl: `${SOURCE_URL}/tables/timetable.tsx`,
     preview: TablePreviews.TimetablePreview,
@@ -325,7 +326,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "inspection-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "点検・検査表",
     githubUrl: `${SOURCE_URL}/tables/inspection-table.tsx`,
     preview: TablePreviews.InspectionTablePreview,
@@ -333,7 +334,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "attendance-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "勤怠表",
     githubUrl: `${SOURCE_URL}/tables/attendance-table.tsx`,
     preview: TablePreviews.AttendanceTablePreview,
@@ -341,7 +342,7 @@ export const tableDesigns: Design[] = [
   },
   {
     id: "report-table",
-    category: "table",
+    category: DesignCategory.table,
     name: "報告書",
     githubUrl: `${SOURCE_URL}/tables/report-table.tsx`,
     preview: TablePreviews.ReportTablePreview,

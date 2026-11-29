@@ -1,9 +1,10 @@
+import { DesignCategory } from "@/data/categories";
 import * as Heroes from "@/components/designs/heroes";
 import { SOURCE_URL, type Design } from "@/data/design/types";
 export const heroDesigns: Design[] = [
   {
     id: "slider-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "宿だより・写真スライドショー",
     githubUrl: `${SOURCE_URL}/heroes/slider-hero.tsx`,
     preview: Heroes.SliderHeroPreview,
@@ -12,7 +13,7 @@ export const heroDesigns: Design[] = [
   },
   {
     id: "corporate-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "街と建築・全面写真",
     githubUrl: `${SOURCE_URL}/heroes/corporate-hero.tsx`,
     preview: Heroes.CorporateHeroPreview,
@@ -21,7 +22,7 @@ export const heroDesigns: Design[] = [
   },
   {
     id: "corporate-message-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "経営相談・写真とメッセージ",
     githubUrl: `${SOURCE_URL}/heroes/corporate-message-hero.tsx`,
     preview: Heroes.CorporateMessageHeroPreview,
@@ -30,7 +31,7 @@ export const heroDesigns: Design[] = [
   },
   {
     id: "manufacturing-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "金属加工・現場写真",
     githubUrl: `${SOURCE_URL}/heroes/manufacturing-hero.tsx`,
     preview: Heroes.ManufacturingHeroPreview,
@@ -39,7 +40,7 @@ export const heroDesigns: Design[] = [
   },
   {
     id: "recruitment-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "採用・人物とブランドカラー",
     githubUrl: `${SOURCE_URL}/heroes/recruitment-hero.tsx`,
     preview: Heroes.RecruitmentHeroPreview,
@@ -48,7 +49,7 @@ export const heroDesigns: Design[] = [
   },
   {
     id: "real-estate-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "住宅・写真と明朝体",
     githubUrl: `${SOURCE_URL}/heroes/real-estate-hero.tsx`,
     preview: Heroes.RealEstateHeroPreview,
@@ -57,7 +58,7 @@ export const heroDesigns: Design[] = [
   },
   {
     id: "healthcare-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "クリニック・診察写真と予約",
     githubUrl: `${SOURCE_URL}/heroes/healthcare-hero.tsx`,
     preview: Heroes.HealthcareHeroPreview,
@@ -66,7 +67,7 @@ export const heroDesigns: Design[] = [
   },
   {
     id: "education-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "社会人講座・入学相談",
     githubUrl: `${SOURCE_URL}/heroes/education-hero.tsx`,
     preview: Heroes.EducationHeroPreview,
@@ -75,7 +76,7 @@ export const heroDesigns: Design[] = [
   },
   {
     id: "hotel-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "和の宿・縦書き",
     githubUrl: `${SOURCE_URL}/heroes/hotel-hero.tsx`,
     preview: Heroes.HotelHeroPreview,
@@ -84,7 +85,7 @@ export const heroDesigns: Design[] = [
   },
   {
     id: "restaurant-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "食堂・料理写真",
     githubUrl: `${SOURCE_URL}/heroes/restaurant-hero.tsx`,
     preview: Heroes.RestaurantHeroPreview,
@@ -93,7 +94,7 @@ export const heroDesigns: Design[] = [
   },
   {
     id: "product-launch-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "商品紹介・製品ビジュアル",
     githubUrl: `${SOURCE_URL}/heroes/product-launch-hero.tsx`,
     preview: Heroes.ProductLaunchHeroPreview,
@@ -102,7 +103,7 @@ export const heroDesigns: Design[] = [
   },
   {
     id: "announcement-hero",
-    category: "hero",
+    category: DesignCategory.hero,
     name: "観光・季節のお知らせ",
     githubUrl: `${SOURCE_URL}/heroes/announcement-hero.tsx`,
     preview: Heroes.AnnouncementHeroPreview,

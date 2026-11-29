@@ -1,10 +1,11 @@
+import { DesignCategory } from "@/data/categories";
 import * as Layouts from "@/components/designs/layouts/previews";
 import { SOURCE_URL, type Design } from "@/data/design/types";
 
 export const layoutDesigns: Design[] = [
   {
     id: "single-column-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "1カラムレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/single-column-layout.tsx`,
     preview: Layouts.SingleColumnLayoutPreview,
@@ -12,7 +13,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "two-column-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "2カラムレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/two-column-layout.tsx`,
     preview: Layouts.TwoColumnLayoutPreview,
@@ -20,7 +21,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "three-column-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "3カラムレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/three-column-layout.tsx`,
     preview: Layouts.ThreeColumnLayoutPreview,
@@ -28,7 +29,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "sidebar-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "サイドバー付きレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/sidebar-layout.tsx`,
     preview: Layouts.SidebarLayoutPreview,
@@ -36,7 +37,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "split-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "左右分割レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/split-layout.tsx`,
     preview: Layouts.SplitLayoutPreview,
@@ -44,7 +45,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "centered-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "中央配置レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/centered-layout.tsx`,
     preview: Layouts.CenteredLayoutPreview,
@@ -52,7 +53,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "grid-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "均等グリッドレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/grid-layout.tsx`,
     preview: Layouts.GridLayoutPreview,
@@ -60,7 +61,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "bento-grid-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "ベンタグリッドレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/bento-grid-layout.tsx`,
     preview: Layouts.BentoGridLayoutPreview,
@@ -68,7 +69,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "masonry-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "メイソンリーレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/masonry-layout.tsx`,
     preview: Layouts.MasonryLayoutPreview,
@@ -76,7 +77,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "container-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "コンテナレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/container-layout.tsx`,
     preview: Layouts.ContainerLayoutPreview,
@@ -84,7 +85,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "dashboard-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "ダッシュボードレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/dashboard-layout.tsx`,
     preview: Layouts.DashboardLayoutPreview,
@@ -92,7 +93,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "admin-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "管理画面レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/admin-layout.tsx`,
     preview: Layouts.AdminLayoutPreview,
@@ -100,7 +101,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "article-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "記事ページレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/article-layout.tsx`,
     preview: Layouts.ArticleLayoutPreview,
@@ -108,7 +109,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "chat-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "チャット画面レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/chat-layout.tsx`,
     preview: Layouts.ChatLayoutPreview,
@@ -116,7 +117,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "settings-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "設定画面レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/settings-layout.tsx`,
     preview: Layouts.SettingsLayoutPreview,
@@ -124,7 +125,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "product-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "商品詳細画面レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/product-layout.tsx`,
     preview: Layouts.ProductLayoutPreview,
@@ -132,7 +133,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "mail-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "メールクライアントレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/mail-layout.tsx`,
     preview: Layouts.MailLayoutPreview,
@@ -140,7 +141,7 @@ export const layoutDesigns: Design[] = [
   },
   {
     id: "documentation-layout",
-    category: "layout",
+    category: DesignCategory.layout,
     name: "ドキュメントページレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/documentation-layout.tsx`,
     preview: Layouts.DocumentationLayoutPreview,

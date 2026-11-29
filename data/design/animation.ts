@@ -1,10 +1,11 @@
+import { DesignCategory } from "@/data/categories";
 import * as Animations from "@/components/designs/animations";
 import { SOURCE_URL, type Design } from "@/data/design/types";
 
 export const animationDesigns: Design[] = [
   {
     id: "fade-in-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "フェードイン",
     githubUrl: `${SOURCE_URL}/animations/fade-in-animation.tsx`,
     preview: Animations.FadeInAnimationPreview,
@@ -13,7 +14,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "fade-up-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "フェードアップ",
     githubUrl: `${SOURCE_URL}/animations/fade-up-animation.tsx`,
     preview: Animations.FadeUpAnimationPreview,
@@ -22,7 +23,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "slide-left-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "左から出現",
     githubUrl: `${SOURCE_URL}/animations/slide-left-animation.tsx`,
     preview: Animations.SlideLeftAnimationPreview,
@@ -31,7 +32,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "slide-right-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "右から出現",
     githubUrl: `${SOURCE_URL}/animations/slide-right-animation.tsx`,
     preview: Animations.SlideRightAnimationPreview,
@@ -40,7 +41,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "zoom-in-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ズームイン",
     githubUrl: `${SOURCE_URL}/animations/zoom-in-animation.tsx`,
     preview: Animations.ZoomInAnimationPreview,
@@ -49,7 +50,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "mask-reveal-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "マスク解除",
     githubUrl: `${SOURCE_URL}/animations/mask-reveal-animation.tsx`,
     preview: Animations.MaskRevealAnimationPreview,
@@ -58,7 +59,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "blur-reveal-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ぼかし解除",
     githubUrl: `${SOURCE_URL}/animations/blur-reveal-animation.tsx`,
     preview: Animations.BlurRevealAnimationPreview,
@@ -67,7 +68,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "stagger-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "順次表示",
     githubUrl: `${SOURCE_URL}/animations/stagger-animation.tsx`,
     preview: Animations.StaggerAnimationPreview,
@@ -76,7 +77,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "scale-reveal-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "スケール出現",
     githubUrl: `${SOURCE_URL}/animations/scale-reveal-animation.tsx`,
     preview: Animations.ScaleRevealAnimationPreview,
@@ -85,7 +86,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "line-reveal-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ライン出現",
     githubUrl: `${SOURCE_URL}/animations/line-reveal-animation.tsx`,
     preview: Animations.LineRevealAnimationPreview,
@@ -94,7 +95,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "hero-text-reveal",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ヒーロー文字出現",
     githubUrl: `${SOURCE_URL}/animations/hero-text-reveal.tsx`,
     preview: Animations.HeroTextRevealPreview,
@@ -103,7 +104,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "hero-image-reveal",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ヒーロー画像出現",
     githubUrl: `${SOURCE_URL}/animations/hero-image-reveal.tsx`,
     preview: Animations.HeroImageRevealPreview,
@@ -112,7 +113,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "hero-background-zoom",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ヒーロー背景ズーム",
     githubUrl: `${SOURCE_URL}/animations/hero-background-zoom.tsx`,
     preview: Animations.HeroBackgroundZoomPreview,
@@ -121,7 +122,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "hero-layer-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ヒーローレイヤー",
     githubUrl: `${SOURCE_URL}/animations/hero-layer-animation.tsx`,
     preview: Animations.HeroLayerAnimationPreview,
@@ -130,7 +131,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "hero-line-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ヒーローライン",
     githubUrl: `${SOURCE_URL}/animations/hero-line-animation.tsx`,
     preview: Animations.HeroLineAnimationPreview,
@@ -139,7 +140,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "hero-split-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ヒーロー分割出現",
     githubUrl: `${SOURCE_URL}/animations/hero-split-animation.tsx`,
     preview: Animations.HeroSplitAnimationPreview,
@@ -148,7 +149,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "hero-curtain-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ヒーローカーテン",
     githubUrl: `${SOURCE_URL}/animations/hero-curtain-animation.tsx`,
     preview: Animations.HeroCurtainAnimationPreview,
@@ -157,7 +158,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "hero-logo-reveal",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ヒーローロゴ出現",
     githubUrl: `${SOURCE_URL}/animations/hero-logo-reveal.tsx`,
     preview: Animations.HeroLogoRevealPreview,
@@ -166,7 +167,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "hero-catchphrase-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "キャッチコピー切り替え",
     githubUrl: `${SOURCE_URL}/animations/hero-catchphrase-animation.tsx`,
     preview: Animations.HeroCatchphraseAnimationPreview,
@@ -175,7 +176,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "scroll-indicator-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "スクロール誘導",
     githubUrl: `${SOURCE_URL}/animations/scroll-indicator-animation.tsx`,
     preview: Animations.ScrollIndicatorAnimationPreview,
@@ -184,7 +185,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-zoom-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真のズーム",
     githubUrl: `${SOURCE_URL}/animations/image-zoom-animation.tsx`,
     preview: Animations.ImageZoomAnimationPreview,
@@ -193,7 +194,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-mask-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真のマスク解除",
     githubUrl: `${SOURCE_URL}/animations/image-mask-animation.tsx`,
     preview: Animations.ImageMaskAnimationPreview,
@@ -202,7 +203,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-overlay-reveal",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真の幕移動",
     githubUrl: `${SOURCE_URL}/animations/image-overlay-reveal.tsx`,
     preview: Animations.ImageOverlayRevealPreview,
@@ -211,7 +212,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-circle-reveal",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真の円形出現",
     githubUrl: `${SOURCE_URL}/animations/image-circle-reveal.tsx`,
     preview: Animations.ImageCircleRevealPreview,
@@ -220,7 +221,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-focus-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真のフォーカス",
     githubUrl: `${SOURCE_URL}/animations/image-focus-animation.tsx`,
     preview: Animations.ImageFocusAnimationPreview,
@@ -229,7 +230,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-pan-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真のパン",
     githubUrl: `${SOURCE_URL}/animations/image-pan-animation.tsx`,
     preview: Animations.ImagePanAnimationPreview,
@@ -238,7 +239,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-parallax-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真のパララックス",
     githubUrl: `${SOURCE_URL}/animations/image-parallax-animation.tsx`,
     preview: Animations.ImageParallaxAnimationPreview,
@@ -247,7 +248,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-curtain-reveal",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真のカーテン",
     githubUrl: `${SOURCE_URL}/animations/image-curtain-reveal.tsx`,
     preview: Animations.ImageCurtainRevealPreview,
@@ -256,7 +257,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-split-reveal",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真の分割合成",
     githubUrl: `${SOURCE_URL}/animations/image-split-reveal.tsx`,
     preview: Animations.ImageSplitRevealPreview,
@@ -265,7 +266,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-crossfade",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真のクロスフェード",
     githubUrl: `${SOURCE_URL}/animations/image-crossfade.tsx`,
     preview: Animations.ImageCrossfadePreview,
@@ -274,7 +275,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-hover-zoom",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真のホバーズーム",
     githubUrl: `${SOURCE_URL}/animations/image-hover-zoom.tsx`,
     preview: Animations.ImageHoverZoomPreview,
@@ -283,7 +284,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "image-grayscale-reveal",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真のカラー出現",
     githubUrl: `${SOURCE_URL}/animations/image-grayscale-reveal.tsx`,
     preview: Animations.ImageGrayscaleRevealPreview,
@@ -292,7 +293,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "sticky-section-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "固定セクション",
     githubUrl: `${SOURCE_URL}/animations/sticky-section-animation.tsx`,
     preview: Animations.StickySectionAnimationPreview,
@@ -301,7 +302,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "horizontal-scroll-section",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "スクロール連動の横移動",
     githubUrl: `${SOURCE_URL}/animations/horizontal-scroll-section.tsx`,
     preview: Animations.HorizontalScrollSectionPreview,
@@ -310,7 +311,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "parallax-section",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "前景と背景の視差",
     githubUrl: `${SOURCE_URL}/animations/parallax-section.tsx`,
     preview: Animations.ParallaxSectionPreview,
@@ -319,7 +320,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "scroll-progress-bar",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "閲覧プログレス",
     githubUrl: `${SOURCE_URL}/animations/scroll-progress-bar.tsx`,
     preview: Animations.ScrollProgressBarPreview,
@@ -328,7 +329,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "scroll-scale-section",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "セクションのスケール",
     githubUrl: `${SOURCE_URL}/animations/scroll-scale-section.tsx`,
     preview: Animations.ScrollScaleSectionPreview,
@@ -337,7 +338,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "stacking-cards-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "重なるカード",
     githubUrl: `${SOURCE_URL}/animations/stacking-cards-animation.tsx`,
     preview: Animations.StackingCardsAnimationPreview,
@@ -346,7 +347,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "scroll-story-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "スクロールストーリー",
     githubUrl: `${SOURCE_URL}/animations/scroll-story-animation.tsx`,
     preview: Animations.ScrollStoryAnimationPreview,
@@ -355,7 +356,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "scroll-image-switch",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "スクロール画像切り替え",
     githubUrl: `${SOURCE_URL}/animations/scroll-image-switch.tsx`,
     preview: Animations.ScrollImageSwitchPreview,
@@ -364,7 +365,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "scroll-color-transition",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "背景色の連続変化",
     githubUrl: `${SOURCE_URL}/animations/scroll-color-transition.tsx`,
     preview: Animations.ScrollColorTransitionPreview,
@@ -373,7 +374,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "scroll-timeline-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "スクロール年表",
     githubUrl: `${SOURCE_URL}/animations/scroll-timeline-animation.tsx`,
     preview: Animations.ScrollTimelineAnimationPreview,
@@ -382,7 +383,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "scroll-video-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "スクロール連動動画",
     githubUrl: `${SOURCE_URL}/animations/scroll-video-animation.tsx`,
     preview: Animations.ScrollVideoAnimationPreview,
@@ -391,7 +392,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "scroll-zoom-image",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "スクロール画像ズーム",
     githubUrl: `${SOURCE_URL}/animations/scroll-zoom-image.tsx`,
     preview: Animations.ScrollZoomImagePreview,
@@ -400,7 +401,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "card-lift-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "浮き上がるサービスカード",
     githubUrl: `${SOURCE_URL}/animations/card-lift-animation.tsx`,
     preview: Animations.CardLiftAnimationPreview,
@@ -409,7 +410,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "card-border-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "枠線を強調するカード",
     githubUrl: `${SOURCE_URL}/animations/card-border-animation.tsx`,
     preview: Animations.CardBorderAnimationPreview,
@@ -418,7 +419,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "card-icon-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "アイコンが動くカード",
     githubUrl: `${SOURCE_URL}/animations/card-icon-animation.tsx`,
     preview: Animations.CardIconAnimationPreview,
@@ -427,7 +428,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "card-arrow-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "矢印が動くカード",
     githubUrl: `${SOURCE_URL}/animations/card-arrow-animation.tsx`,
     preview: Animations.CardArrowAnimationPreview,
@@ -436,7 +437,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "card-fill-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "背景が広がるカード",
     githubUrl: `${SOURCE_URL}/animations/card-fill-animation.tsx`,
     preview: Animations.CardFillAnimationPreview,
@@ -445,7 +446,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "card-underline-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "下線が伸びるカード",
     githubUrl: `${SOURCE_URL}/animations/card-underline-animation.tsx`,
     preview: Animations.CardUnderlineAnimationPreview,
@@ -454,7 +455,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "card-tilt-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "傾くサービスカード",
     githubUrl: `${SOURCE_URL}/animations/card-tilt-animation.tsx`,
     preview: Animations.CardTiltAnimationPreview,
@@ -463,7 +464,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "card-spotlight-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "光が追従するカード",
     githubUrl: `${SOURCE_URL}/animations/card-spotlight-animation.tsx`,
     preview: Animations.CardSpotlightAnimationPreview,
@@ -472,7 +473,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "card-content-reveal",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "補足情報が現れるカード",
     githubUrl: `${SOURCE_URL}/animations/card-content-reveal.tsx`,
     preview: Animations.CardContentRevealPreview,
@@ -481,7 +482,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "card-image-expand",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "写真が拡大するカード",
     githubUrl: `${SOURCE_URL}/animations/card-image-expand.tsx`,
     preview: Animations.CardImageExpandPreview,
@@ -490,7 +491,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "achievement-count-up",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "導入実績カウントアップ",
     githubUrl: `${SOURCE_URL}/animations/achievement-count-up.tsx`,
     preview: Animations.AchievementCountUpPreview,
@@ -499,7 +500,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "logo-marquee-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "導入企業ロゴスクロール",
     githubUrl: `${SOURCE_URL}/animations/logo-marquee-animation.tsx`,
     preview: Animations.LogoMarqueeAnimationPreview,
@@ -508,7 +509,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "logo-fade-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "導入企業ロゴ出現",
     githubUrl: `${SOURCE_URL}/animations/logo-fade-animation.tsx`,
     preview: Animations.LogoFadeAnimationPreview,
@@ -517,7 +518,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "statistics-bar-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "伸びる棒グラフ",
     githubUrl: `${SOURCE_URL}/animations/statistics-bar-animation.tsx`,
     preview: Animations.StatisticsBarAnimationPreview,
@@ -526,7 +527,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "statistics-circle-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "満足度の円形グラフ",
     githubUrl: `${SOURCE_URL}/animations/statistics-circle-animation.tsx`,
     preview: Animations.StatisticsCircleAnimationPreview,
@@ -535,7 +536,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "statistics-line-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "成長率の折れ線グラフ",
     githubUrl: `${SOURCE_URL}/animations/statistics-line-animation.tsx`,
     preview: Animations.StatisticsLineAnimationPreview,
@@ -544,7 +545,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "milestone-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "沿革の順次表示",
     githubUrl: `${SOURCE_URL}/animations/milestone-animation.tsx`,
     preview: Animations.MilestoneAnimationPreview,
@@ -553,7 +554,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "product-mockup-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "製品画面の順次表示",
     githubUrl: `${SOURCE_URL}/animations/product-mockup-animation.tsx`,
     preview: Animations.ProductMockupAnimationPreview,
@@ -562,7 +563,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "device-mockup-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "PCとスマートフォン",
     githubUrl: `${SOURCE_URL}/animations/device-mockup-animation.tsx`,
     preview: Animations.DeviceMockupAnimationPreview,
@@ -571,7 +572,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "feature-switch-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "機能画面の切り替え",
     githubUrl: `${SOURCE_URL}/animations/feature-switch-animation.tsx`,
     preview: Animations.FeatureSwitchAnimationPreview,
@@ -580,7 +581,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "workflow-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "利用手順の順次表示",
     githubUrl: `${SOURCE_URL}/animations/workflow-animation.tsx`,
     preview: Animations.WorkflowAnimationPreview,
@@ -589,7 +590,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "connection-line-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "機能間の接続線",
     githubUrl: `${SOURCE_URL}/animations/connection-line-animation.tsx`,
     preview: Animations.ConnectionLineAnimationPreview,
@@ -598,7 +599,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "data-flow-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "システム間のデータ移動",
     githubUrl: `${SOURCE_URL}/animations/data-flow-animation.tsx`,
     preview: Animations.DataFlowAnimationPreview,
@@ -607,7 +608,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "before-after-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "導入前後の比較",
     githubUrl: `${SOURCE_URL}/animations/before-after-animation.tsx`,
     preview: Animations.BeforeAfterAnimationPreview,
@@ -616,7 +617,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "product-layer-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "製品レイヤー分解",
     githubUrl: `${SOURCE_URL}/animations/product-layer-animation.tsx`,
     preview: Animations.ProductLayerAnimationPreview,
@@ -625,7 +626,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "feature-highlight-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "製品機能の強調",
     githubUrl: `${SOURCE_URL}/animations/feature-highlight-animation.tsx`,
     preview: Animations.FeatureHighlightAnimationPreview,
@@ -634,7 +635,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "integration-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "外部サービス連携",
     githubUrl: `${SOURCE_URL}/animations/integration-animation.tsx`,
     preview: Animations.IntegrationAnimationPreview,
@@ -643,7 +644,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "header-appearance-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ヘッダーの出現",
     githubUrl: `${SOURCE_URL}/animations/header-appearance-animation.tsx`,
     preview: Animations.HeaderAppearanceAnimationPreview,
@@ -652,7 +653,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "header-scroll-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "スクロール時のヘッダー",
     githubUrl: `${SOURCE_URL}/animations/header-scroll-animation.tsx`,
     preview: Animations.HeaderScrollAnimationPreview,
@@ -661,7 +662,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "menu-reveal-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "メニューの順次表示",
     githubUrl: `${SOURCE_URL}/animations/menu-reveal-animation.tsx`,
     preview: Animations.MenuRevealAnimationPreview,
@@ -670,7 +671,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "fullscreen-menu-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "全画面メニュー",
     githubUrl: `${SOURCE_URL}/animations/fullscreen-menu-animation.tsx`,
     preview: Animations.FullscreenMenuAnimationPreview,
@@ -679,7 +680,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "navigation-underline-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "移動するナビ下線",
     githubUrl: `${SOURCE_URL}/animations/navigation-underline-animation.tsx`,
     preview: Animations.NavigationUnderlineAnimationPreview,
@@ -688,7 +689,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "page-fade-transition",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "フェード画面切り替え",
     githubUrl: `${SOURCE_URL}/animations/page-fade-transition.tsx`,
     preview: Animations.PageFadeTransitionPreview,
@@ -697,7 +698,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "page-slide-transition",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "スライド画面切り替え",
     githubUrl: `${SOURCE_URL}/animations/page-slide-transition.tsx`,
     preview: Animations.PageSlideTransitionPreview,
@@ -706,7 +707,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "page-curtain-transition",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "カーテン画面切り替え",
     githubUrl: `${SOURCE_URL}/animations/page-curtain-transition.tsx`,
     preview: Animations.PageCurtainTransitionPreview,
@@ -715,7 +716,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "page-mask-transition",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "マスク画面切り替え",
     githubUrl: `${SOURCE_URL}/animations/page-mask-transition.tsx`,
     preview: Animations.PageMaskTransitionPreview,
@@ -724,7 +725,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "back-to-top-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ページ上部へ戻る",
     githubUrl: `${SOURCE_URL}/animations/back-to-top-animation.tsx`,
     preview: Animations.BackToTopAnimationPreview,
@@ -733,7 +734,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "svg-line-drawing",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "SVG線画描画",
     githubUrl: `${SOURCE_URL}/animations/svg-line-drawing.tsx`,
     preview: Animations.SvgLineDrawingPreview,
@@ -742,7 +743,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "logo-drawing-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ロゴ線画描画",
     githubUrl: `${SOURCE_URL}/animations/logo-drawing-animation.tsx`,
     preview: Animations.LogoDrawingAnimationPreview,
@@ -751,7 +752,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "gradient-flow-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ブランドグラデーション",
     githubUrl: `${SOURCE_URL}/animations/gradient-flow-animation.tsx`,
     preview: Animations.GradientFlowAnimationPreview,
@@ -760,7 +761,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "geometric-float-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "幾何学装飾の浮遊",
     githubUrl: `${SOURCE_URL}/animations/geometric-float-animation.tsx`,
     preview: Animations.GeometricFloatAnimationPreview,
@@ -769,7 +770,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "decorative-line-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "装飾ラインの伸縮",
     githubUrl: `${SOURCE_URL}/animations/decorative-line-animation.tsx`,
     preview: Animations.DecorativeLineAnimationPreview,
@@ -778,7 +779,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "circle-expand-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "円形装飾の拡張",
     githubUrl: `${SOURCE_URL}/animations/circle-expand-animation.tsx`,
     preview: Animations.CircleExpandAnimationPreview,
@@ -787,7 +788,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "blob-morph-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "有機的な装飾の変形",
     githubUrl: `${SOURCE_URL}/animations/blob-morph-animation.tsx`,
     preview: Animations.BlobMorphAnimationPreview,
@@ -796,7 +797,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "wave-line-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "波状ライン",
     githubUrl: `${SOURCE_URL}/animations/wave-line-animation.tsx`,
     preview: Animations.WaveLineAnimationPreview,
@@ -805,7 +806,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "light-sweep-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "光のスイープ",
     githubUrl: `${SOURCE_URL}/animations/light-sweep-animation.tsx`,
     preview: Animations.LightSweepAnimationPreview,
@@ -814,7 +815,7 @@ export const animationDesigns: Design[] = [
   },
   {
     id: "text-marquee-animation",
-    category: "animation",
+    category: DesignCategory.animation,
     name: "ブランドメッセージスクロール",
     githubUrl: `${SOURCE_URL}/animations/text-marquee-animation.tsx`,
     preview: Animations.TextMarqueeAnimationPreview,

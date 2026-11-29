@@ -12,10 +12,13 @@ export function Header() {
             <span className="text-xl font-bold tracking-tight text-neutral-900">デザイン帳</span>
           </Link>
 
-          <nav aria-label="メインナビゲーション" className="flex items-center gap-6">
+          <nav aria-label="メインナビゲーション" className="flex items-center gap-3 sm:gap-6">
+            <Link href="/templates" className="text-sm text-neutral-600 hover:text-black">
+              ページテンプレート
+            </Link>
             <Link
               href="/about"
-              className="text-sm text-neutral-600 transition-colors hover:text-black"
+              className="hidden text-sm text-neutral-600 transition-colors hover:text-black sm:block"
             >
               このサイトについて
             </Link>

@@ -1,0 +1,60 @@
+{
+  "checked": "2026-11-29",
+  "license": "https://www.pexels.com/license/",
+  "usage": "商用利用・加工可、クレジット任意。無加工素材の販売、素材集としての再配布、人物・ブランドによる推奨の暗示は禁止。各写真はページデザインの一部として利用し、WebPに変換。",
+  "fiction": "企業・施設・サービス・人物名、所在地、業務データ、料金は架空の設定です。写真は架空の企業や施設そのもの、従業員、医師を撮影したものではなく、その推薦・実績を示しません。公開サイトへの転用時には実際の事業情報と自社写真に差し替えてください。",
+  "photos": [
+    {
+      "file": "tsumugi-kikaku/images/building.webp",
+      "photographer": "Dylan Bueltel",
+      "source": "https://www.pexels.com/photo/architectural-design-of-a-modern-building-5233311/",
+      "download": "https://images.pexels.com/photos/5233311/pexels-photo-5233311.jpeg?auto=compress&cs=tinysrgb&w=1440&q=82",
+      "alt": "青空に向かって伸びる現代建築"
+    },
+    {
+      "file": "tsumugi-kikaku/images/team.webp",
+      "photographer": "Thirdman",
+      "source": "https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-7652178/",
+      "download": "https://images.pexels.com/photos/7652178/pexels-photo-7652178.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80",
+      "alt": "オフィスで資料を囲んで話し合う人たち"
+    },
+    {
+      "file": "men-to-dashi-ito/images/noodles.webp",
+      "photographer": "Ken Sawai",
+      "source": "https://www.pexels.com/photo/close-up-shot-of-a-ramen-in-a-bowl-5825678/",
+      "download": "https://images.pexels.com/photos/5825678/pexels-photo-5825678.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80",
+      "alt": "卵と海苔を添えたラーメン"
+    },
+    {
+      "file": "men-to-dashi-ito/images/room.webp",
+      "photographer": "Ariyan",
+      "source": "https://www.pexels.com/photo/traditional-japanese-room-with-tatami-and-shoji-34985823/",
+      "download": "https://images.pexels.com/photos/34985823/pexels-photo-34985823.jpeg?auto=compress&cs=tinysrgb&w=1440&q=80",
+      "alt": "障子越しに紅葉と庭を望む和室"
+    },
+    {
+      "file": "tonari-no-soumu/images/meeting.webp",
+      "photographer": "Vlada Karpovich",
+      "source": "https://www.pexels.com/photo/business-partners-having-a-meeting-at-the-office-7433848/",
+      "download": "https://images.pexels.com/photos/7433848/pexels-photo-7433848.jpeg?auto=compress&cs=tinysrgb&w=1440&q=82",
+      "alt": "資料を確認するビジネスチーム"
+    },
+    {
+      "file": "komorebi-clinic/images/waiting.webp",
+      "photographer": "Tetrakis Sphericon",
+      "source": "https://www.pexels.com/photo/quiet-hospital-waiting-area-in-tokyo-31377751/",
+      "download": "https://images.pexels.com/photos/31377751/pexels-photo-31377751.jpeg?auto=compress&cs=tinysrgb&w=1600&q=85",
+      "alt": "東京都内の医療施設の待合スペース"
+    }
+  ],
+  "thumbnails": {
+    "source": "実際のローカルページをChromeで1440px幅・高さ1000pxで表示した全ページスクリーンショット。その先頭1080pxを900×675px WebPに変換。開発用インジケーターのみ非表示。",
+    "files": [
+      "tsumugi-kikaku/thumbnail.webp",
+      "komorebi-clinic/thumbnail.webp",
+      "men-to-dashi-ito/thumbnail.webp",
+      "tonari-no-soumu/thumbnail.webp",
+      "shigoto-daicho/thumbnail.webp"
+    ]
+  }
+}
