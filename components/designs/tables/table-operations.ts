@@ -1,6 +1,24 @@
-import type { TableColumn, TableRecord } from "./table-types";
+"use client";
 
-export function sortTableRows<T>(
+import { type ReactNode } from "react";
+
+/**
+ * table-operations.ts
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type TableColumn<T> = {
+  key: string;
+  label: string;
+  value: (row: T) => string | number;
+  render?: (row: T) => ReactNode;
+  header?: ReactNode;
+  align?: "left" | "center" | "right";
+  rowHeader?: boolean;
+};
+
+function sortTableRows<T>(
   rows: readonly T[],
   column: TableColumn<T>,
   direction: "ascending" | "descending",
@@ -17,7 +35,7 @@ export function sortTableRows<T>(
   });
 }
 
-export function filterTableRows<T>(
+function filterTableRows<T>(
   rows: readonly T[],
   columns: readonly TableColumn<T>[],
   query: string,
@@ -35,7 +53,11 @@ export function filterTableRows<T>(
   );
 }
 
-export function paginateTableRows<T extends TableRecord>(
+type TableRecord = {
+  id: string;
+};
+
+function paginateTableRows<T extends TableRecord>(
   rows: readonly T[],
   page: number,
   requestedPageSize: number,
@@ -57,3 +79,7 @@ export function paginateTableRows<T extends TableRecord>(
     total: rows.length,
   };
 }
+
+export { sortTableRows };
+export { filterTableRows };
+export { paginateTableRows };

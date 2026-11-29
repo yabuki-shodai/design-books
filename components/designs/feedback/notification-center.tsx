@@ -1,15 +1,32 @@
 "use client";
+
 import { useState } from "react";
 import { Bell, Check } from "lucide-react";
-export type CenterNotification = { id: string; title: string; time: string; read: boolean };
-export function NotificationCenter({
+
+/**
+ * 通知センター
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type CenterNotification = {
+  id: string;
+  title: string;
+  time: string;
+  read: boolean;
+};
+
+function NotificationCenter({
   initialNotifications = [
     { id: "1", title: "田中さんが資料にコメントしました", time: "5分前", read: false },
     { id: "2", title: "月次レポートの準備ができました", time: "1時間前", read: false },
     { id: "3", title: "プロフィールを更新しました", time: "昨日", read: true },
   ],
   className = "",
-}: { initialNotifications?: CenterNotification[]; className?: string } = {}) {
+}: {
+  initialNotifications?: CenterNotification[];
+  className?: string;
+} = {}) {
   const [items, setItems] = useState(initialNotifications);
   const unread = items.filter((x) => !x.read).length;
   return (
@@ -66,3 +83,15 @@ export function NotificationCenter({
     </section>
   );
 }
+
+function NotificationCenterPreview() {
+  return (
+    <div className="relative isolate w-full max-w-2xl space-y-4 p-1">
+      <NotificationCenter />
+    </div>
+  );
+}
+
+export { NotificationCenter };
+export type { CenterNotification };
+export { NotificationCenterPreview as Example };

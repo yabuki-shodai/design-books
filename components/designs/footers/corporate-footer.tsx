@@ -1,4 +1,12 @@
+"use client";
+
 import Link from "next/link";
+
+/**
+ * コーポレートフッター
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 const companyLinks = [
   { href: "/company", label: "会社概要" },
@@ -7,7 +15,7 @@ const companyLinks = [
   { href: "/contact", label: "お問い合わせ" },
 ];
 
-export const CorporateFooter = () => {
+const CorporateFooter = () => {
   return (
     <footer className="w-full border border-gray-200 bg-white px-6 py-6">
       <div className="flex flex-col gap-8 md:flex-row md:justify-between">
@@ -59,3 +67,6 @@ export const CorporateFooter = () => {
     </footer>
   );
 };
+
+export { CorporateFooter };
+export { CorporateFooter as Example };

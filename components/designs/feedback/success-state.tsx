@@ -1,12 +1,26 @@
-import Link from "next/link";
+"use client";
+
+import { type ReactNode } from "react";
 import { CircleCheck } from "lucide-react";
-import type { ReactNode } from "react";
-export function SuccessState({
+import Link from "next/link";
+
+/**
+ * 登録完了
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react, next。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function SuccessState({
   title = "登録が完了しました",
   message = "入力いただいた内容を受け付けました。",
   action,
   className = "",
-}: { title?: ReactNode; message?: ReactNode; action?: ReactNode; className?: string } = {}) {
+}: {
+  title?: ReactNode;
+  message?: ReactNode;
+  action?: ReactNode;
+  className?: string;
+} = {}) {
   return (
     <section
       role="status"
@@ -32,3 +46,16 @@ export function SuccessState({
     </section>
   );
 }
+
+function SuccessStatePreview() {
+  return (
+    <div className="relative isolate w-full max-w-2xl space-y-4 p-1">
+      <div className="">
+        <SuccessState />
+      </div>
+    </div>
+  );
+}
+
+export { SuccessState };
+export { SuccessStatePreview as Example };

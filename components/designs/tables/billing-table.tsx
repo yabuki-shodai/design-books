@@ -1,18 +1,45 @@
-import { ReportFrame, reportCell as cell, reportHead as head } from "./report-frame";
+"use client";
 
-export type BillingDocument = {
+import { type ReactNode } from "react";
+
+/**
+ * billing-table.tsx
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type BillingDocument = {
   number: string;
   date: string;
   recipient: string;
   issuer: string;
   issuerAddress: string;
   note: string;
-  items: readonly { id: string; name: string; quantity: number; unitPrice: number }[];
+  items: readonly {
+    id: string;
+    name: string;
+    quantity: number;
+    unitPrice: number;
+  }[];
   taxRate?: number;
 };
+
+function ReportFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full max-w-4xl overflow-x-auto border border-neutral-200 bg-white p-4 text-sm text-neutral-900 sm:p-8 print:max-w-none print:overflow-visible print:border-0 print:p-0 print:text-[10pt] [&_table]:w-full [&_table]:min-w-[36rem] [&_table]:border-collapse print:[&_table]:min-w-0 [&_tr]:break-inside-avoid">
+      {children}
+    </div>
+  );
+}
+
 const yen = (value: number) => `¥${value.toLocaleString("ja-JP")}`;
 
-export function BillingTable({
+const reportCell =
+  "border border-neutral-400 px-3 py-3 align-top break-words print:px-2 print:py-2";
+
+const reportHead = `${reportCell} bg-neutral-50 text-left font-medium print:bg-white`;
+
+function BillingTable({
   document,
   kind,
 }: {
@@ -44,16 +71,16 @@ export function BillingTable({
         <caption className="sr-only">{kind}明細</caption>
         <thead>
           <tr>
-            <th scope="col" className={head}>
+            <th scope="col" className={reportHead}>
               品目
             </th>
-            <th scope="col" className={`${head} text-right`}>
+            <th scope="col" className={`${reportHead} text-right`}>
               数量
             </th>
-            <th scope="col" className={`${head} text-right`}>
+            <th scope="col" className={`${reportHead} text-right`}>
               単価
             </th>
-            <th scope="col" className={`${head} text-right`}>
+            <th scope="col" className={`${reportHead} text-right`}>
               金額
             </th>
           </tr>
@@ -61,12 +88,12 @@ export function BillingTable({
         <tbody>
           {document.items.map((item) => (
             <tr key={item.id}>
-              <th scope="row" className={`${cell} text-left font-normal`}>
+              <th scope="row" className={`${reportCell} text-left font-normal`}>
                 {item.name}
               </th>
-              <td className={`${cell} text-right tabular-nums`}>{item.quantity}</td>
-              <td className={`${cell} text-right tabular-nums`}>{yen(item.unitPrice)}</td>
-              <td className={`${cell} text-right tabular-nums`}>
+              <td className={`${reportCell} text-right tabular-nums`}>{item.quantity}</td>
+              <td className={`${reportCell} text-right tabular-nums`}>{yen(item.unitPrice)}</td>
+              <td className={`${reportCell} text-right tabular-nums`}>
                 {yen(item.quantity * item.unitPrice)}
               </td>
             </tr>
@@ -74,22 +101,22 @@ export function BillingTable({
         </tbody>
         <tfoot>
           <tr>
-            <th scope="row" colSpan={3} className={`${head} text-right`}>
+            <th scope="row" colSpan={3} className={`${reportHead} text-right`}>
               小計
             </th>
-            <td className={`${cell} text-right tabular-nums`}>{yen(subtotal)}</td>
+            <td className={`${reportCell} text-right tabular-nums`}>{yen(subtotal)}</td>
           </tr>
           <tr>
-            <th scope="row" colSpan={3} className={`${head} text-right`}>
+            <th scope="row" colSpan={3} className={`${reportHead} text-right`}>
               消費税（{Math.round(rate * 100)}%）
             </th>
-            <td className={`${cell} text-right tabular-nums`}>{yen(tax)}</td>
+            <td className={`${reportCell} text-right tabular-nums`}>{yen(tax)}</td>
           </tr>
           <tr>
-            <th scope="row" colSpan={3} className={`${head} text-right`}>
+            <th scope="row" colSpan={3} className={`${reportHead} text-right`}>
               合計
             </th>
-            <td className={`${cell} text-right font-semibold tabular-nums`}>
+            <td className={`${reportCell} text-right font-semibold tabular-nums`}>
               {yen(subtotal + tax)}
             </td>
           </tr>
@@ -101,3 +128,6 @@ export function BillingTable({
     </ReportFrame>
   );
 }
+
+export { BillingTable };
+export type { BillingDocument };

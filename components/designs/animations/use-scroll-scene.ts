@@ -1,6 +1,14 @@
 "use client";
-import { useEffect, useRef } from "react";
-export function useScrollScene({
+
+import { useRef, useEffect } from "react";
+
+/**
+ * use-scroll-scene.ts
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function useScrollScene({
   disabled = false,
   native = false,
   src,
@@ -105,3 +113,5 @@ export function useScrollScene({
   }, [disabled, native, src]);
   return ref;
 }
+
+export { useScrollScene };

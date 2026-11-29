@@ -1,9 +1,28 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { textStyle, type TextProps } from "./text-props";
-import { useTextPlayback } from "./use-text-playback";
 
-export type CountUpTextProps = Omit<TextProps, "children"> & {
+import { type ReactNode, type CSSProperties, useRef, useState, useEffect } from "react";
+import { Pause, Play, RotateCcw } from "lucide-react";
+import "./count-up-text.css";
+
+/**
+ * カウントアップ数値
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ * CSS: count-up-text.css を同じ階層に配置。
+ */
+
+type TextProps = {
+  children?: ReactNode;
+  className?: string;
+  fontSize?: CSSProperties["fontSize"];
+  fontWeight?: CSSProperties["fontWeight"];
+  color?: string;
+  decorationColor?: string;
+  align?: CSSProperties["textAlign"];
+  style?: CSSProperties;
+};
+
+type CountUpTextProps = Omit<TextProps, "children"> & {
   start?: number;
   end: number;
   duration?: number;
@@ -13,7 +32,55 @@ export type CountUpTextProps = Omit<TextProps, "children"> & {
   decimals?: number;
   suffix?: string;
 };
-export function CountUpText({
+
+// Inert gallery samples never create observers or visibility listeners.
+function useTextPlayback(playing = true) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [activity, setActivity] = useState({ enabled: false, visible: false });
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || element.closest("[inert]")) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let started = false;
+    const update = () => {
+      started ||= visible;
+      setActivity({
+        enabled: started && !media.matches,
+        visible: visible && document.visibilityState === "visible",
+      });
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    observer.observe(element);
+    media.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
+  return {
+    ref,
+    enabled: activity.enabled,
+    running: playing && activity.enabled && activity.visible,
+  };
+}
+
+function textStyle({ fontSize, fontWeight, color, align, style }: TextProps): CSSProperties {
+  return {
+    ...(fontSize !== undefined && { fontSize }),
+    ...(fontWeight !== undefined && { fontWeight }),
+    ...(color !== undefined && { color }),
+    ...(align !== undefined && { textAlign: align }),
+    ...style,
+  };
+}
+
+function CountUpText({
   start = 0,
   end,
   duration = 1800,
@@ -82,3 +149,206 @@ export function CountUpText({
     </span>
   );
 }
+
+type AnimatedTextProps = Omit<TextProps, "children"> & {
+  text: string;
+  duration?: number;
+  delay?: number;
+  repeat?: boolean;
+  playing?: boolean;
+  colors?: [string, string, ...string[]];
+};
+
+function AnimatedText({
+  text,
+  variant,
+  duration = 1600,
+  delay = 0,
+  repeat = false,
+  playing = true,
+  className = "",
+  colors = ["#1d4ed8", "#7e22ce", "#be185d"],
+  ...props
+}: AnimatedTextProps & {
+  variant: "fade" | "slide" | "wave" | "typing" | "gradient" | "blur" | "glitch" | "marquee";
+}) {
+  const { ref, enabled, running } = useTextPlayback(playing);
+  // Bound the number of character nodes. Longer copy remains a readable static string.
+  const split = (variant === "wave" || variant === "typing") && text.length <= 320;
+  const segments = split
+    ? Array.from(
+        new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text),
+        ({ segment }) => segment,
+      )
+    : [];
+  const bounded = segments.length <= 160;
+  return (
+    <span
+      ref={ref}
+      data-enabled={enabled && (!split || bounded)}
+      className={`typography-motion-root typography-motion-${variant} text-3xl font-semibold tracking-tight ${className}`}
+      style={
+        {
+          "--duration": `${Math.max(300, duration)}ms`,
+          "--delay": `${Math.max(0, delay)}ms`,
+          "--iterations": repeat ? "infinite" : 1,
+          "--play-state": running ? "running" : "paused",
+          "--gradient": colors.join(", "),
+          ...textStyle(props),
+        } as CSSProperties
+      }
+    >
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true" className="typography-motion-visual">
+        {split && bounded
+          ? segments.map((segment, index) => (
+              <span
+                key={index}
+                className="typography-motion-glyph"
+                style={
+                  {
+                    "--index": index,
+                    "--reveal": `linear(0, 0 ${((index + 1) / segments.length) * 75}%, 1 ${((index + 1) / segments.length) * 75}%, 1)`,
+                  } as CSSProperties
+                }
+              >
+                {segment}
+              </span>
+            ))
+          : text}
+      </span>
+    </span>
+  );
+}
+
+function TypingText(props: AnimatedTextProps) {
+  return <AnimatedText duration={2400} repeat={false} {...props} variant="typing" />;
+}
+
+function FadeInText(props: AnimatedTextProps) {
+  return <AnimatedText duration={1400} repeat={false} {...props} variant="fade" />;
+}
+
+function SlideInText(props: AnimatedTextProps) {
+  return <AnimatedText duration={1200} repeat={false} {...props} variant="slide" />;
+}
+
+function WaveText(props: AnimatedTextProps) {
+  return <AnimatedText duration={2000} repeat={true} {...props} variant="wave" />;
+}
+
+function AnimatedGradientText(props: AnimatedTextProps) {
+  return <AnimatedText duration={5000} repeat={true} {...props} variant="gradient" />;
+}
+
+function BlurRevealText(props: AnimatedTextProps) {
+  return <AnimatedText duration={1800} repeat={false} {...props} variant="blur" />;
+}
+
+function GlitchText(props: AnimatedTextProps) {
+  return <AnimatedText duration={4000} repeat={true} {...props} variant="glitch" />;
+}
+
+function MarqueeText(props: AnimatedTextProps) {
+  return <AnimatedText duration={14000} repeat={true} {...props} variant="marquee" />;
+}
+
+const components = {
+  typing: TypingText,
+  fade: FadeInText,
+  slide: SlideInText,
+  wave: WaveText,
+  gradient: AnimatedGradientText,
+  blur: BlurRevealText,
+  glitch: GlitchText,
+  marquee: MarqueeText,
+};
+
+function TextPreviewFrame({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
+  return (
+    <div
+      className={`mx-auto w-full min-w-0 ${wide ? "max-w-5xl px-6 py-12 sm:px-10" : "max-w-2xl p-4 sm:p-6"}`}
+    >
+      <div className="min-w-0 text-slate-900">{children}</div>
+    </div>
+  );
+}
+
+function AnimationPreview({ kind }: { kind: keyof typeof components | "count" }) {
+  const [playing, setPlaying] = useState(true);
+  const [revision, setRevision] = useState(0);
+  const [repeat, setRepeat] = useState(["wave", "gradient", "glitch", "marquee"].includes(kind));
+  const Component = kind === "count" ? null : components[kind];
+  const button =
+    "inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700";
+  return (
+    <TextPreviewFrame>
+      <div className="flex min-h-40 min-w-0 items-center justify-center overflow-hidden py-8">
+        {Component ? (
+          <Component
+            key={revision}
+            playing={playing}
+            repeat={repeat}
+            text={
+              kind === "typing"
+                ? "こんにちは、世界 🌿"
+                : kind === "glitch"
+                  ? "DIGITAL SIGNAL"
+                  : kind === "marquee"
+                    ? "ことばがつなぐ、次のアイデア。 Words bring ideas together."
+                    : "ことばで、伝わる。"
+            }
+          />
+        ) : (
+          <CountUpText
+            key={revision}
+            start={0}
+            end={12840}
+            suffix="+"
+            playing={playing}
+            repeat={repeat}
+          />
+        )}
+      </div>
+      <div
+        className={`typography-preview-controls mt-6 flex flex-wrap items-center justify-center gap-3`}
+      >
+        <button type="button" className={button} onClick={() => setPlaying(!playing)}>
+          {playing ? <Pause aria-hidden="true" size={16} /> : <Play aria-hidden="true" size={16} />}
+          {playing ? "一時停止" : "再生"}
+        </button>
+        <button
+          type="button"
+          className={button}
+          onClick={() => {
+            setRevision(revision + 1);
+            setPlaying(true);
+          }}
+        >
+          <RotateCcw aria-hidden="true" size={16} />
+          再実行
+        </button>
+        <label className="flex items-center gap-2 text-sm text-slate-700">
+          <input
+            type="checkbox"
+            checked={repeat}
+            onChange={(event) => {
+              setRepeat(event.target.checked);
+              setRevision(revision + 1);
+            }}
+            className="size-4 accent-teal-700"
+          />
+          繰り返す
+        </label>
+      </div>
+    </TextPreviewFrame>
+  );
+}
+
+function CountUpTextPreview() {
+  return <AnimationPreview kind="count" />;
+}
+
+export { CountUpText };
+export type { CountUpTextProps };
+export { CountUpTextPreview as Example };

@@ -1,5 +1,9 @@
+import { Example as SimpleHeaderExample } from "@/components/designs/headers/simple-header";
+import { Example as Header2Example } from "@/components/designs/headers/header-2";
+import { Example as Header3Example } from "@/components/designs/headers/header-3";
+import { Example as Header4Example } from "@/components/designs/headers/header-4";
 import { DesignCategory } from "@/data/categories";
-import * as Headers from "@/components/designs/headers";
+
 import { SOURCE_URL, type Design } from "@/data/design/types";
 
 export const headerDesigns: Design[] = [
@@ -8,7 +12,7 @@ export const headerDesigns: Design[] = [
     category: DesignCategory.header,
     name: "シンプルヘッダー",
     githubUrl: `${SOURCE_URL}/headers/simple-header.tsx`,
-    preview: Headers.SimpleHeader,
+    preview: SimpleHeaderExample,
     fullWidth: true,
   },
   {
@@ -16,7 +20,7 @@ export const headerDesigns: Design[] = [
     category: DesignCategory.header,
     name: "ヘッダー2",
     githubUrl: `${SOURCE_URL}/headers/header-2.tsx`,
-    preview: Headers.Header2,
+    preview: Header2Example,
     fullWidth: true,
   },
   {
@@ -24,7 +28,7 @@ export const headerDesigns: Design[] = [
     category: DesignCategory.header,
     name: "ヘッダー3",
     githubUrl: `${SOURCE_URL}/headers/header-3.tsx`,
-    preview: Headers.Header3,
+    preview: Header3Example,
     fullWidth: true,
   },
   {
@@ -32,7 +36,7 @@ export const headerDesigns: Design[] = [
     category: DesignCategory.header,
     name: "ヘッダー4",
     githubUrl: `${SOURCE_URL}/headers/header-4.tsx`,
-    preview: Headers.Header4,
+    preview: Header4Example,
     fullWidth: true,
   },
 ];

@@ -6,6 +6,7 @@ export type Design = {
   category: CategorySlug;
   name: string;
   githubUrl: string;
+  cssUrls?: string[];
   preview: ComponentType;
   thumbnail?: ComponentType;
   fullWidth?: boolean;

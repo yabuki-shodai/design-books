@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * ブログ記事リスト
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const articles = [
   {
     category: "機能追加",
@@ -23,7 +31,7 @@ const articles = [
   },
 ] as const;
 
-export const BlogArticleList = () => {
+const BlogArticleList = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white">
       {articles.map((article, index) => (
@@ -59,3 +67,6 @@ export const BlogArticleList = () => {
     </div>
   );
 };
+
+export { BlogArticleList };
+export { BlogArticleList as Example };

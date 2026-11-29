@@ -1,10 +1,22 @@
+"use client";
+
+/**
+ * 操作付きテーブル
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const rows = [
   { name: "会員情報", category: "アカウント" },
   { name: "支払い方法", category: "請求" },
   { name: "通知設定", category: "設定" },
 ] as const;
 
-export const ActionTable = () => {
+const ActionTable = ({
+  onAction,
+}: {
+  onAction?: (action: string) => void;
+} = {}) => {
   return (
     <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white">
       <table className="w-full text-left text-sm text-gray-600">
@@ -24,12 +36,14 @@ export const ActionTable = () => {
                 <div className="flex gap-2">
                   <button
                     type="button"
+                    onClick={() => onAction?.("詳細")}
                     className="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs text-gray-700 transition hover:bg-gray-50"
                   >
                     詳細
                   </button>
                   <button
                     type="button"
+                    onClick={() => onAction?.("編集")}
                     className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-blue-700"
                   >
                     編集
@@ -43,3 +57,6 @@ export const ActionTable = () => {
     </div>
   );
 };
+
+export { ActionTable };
+export { ActionTable as Example };

@@ -1,9 +1,34 @@
-import type { ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
-import { Globe, Mail, Rss } from "lucide-react";
+"use client";
 
-type FooterLink = { label: string; href: string };
-type FooterSocial = FooterLink & { icon: LucideIcon };
+import { Globe, Mail, Rss, type LucideIcon } from "lucide-react";
+import { type ReactNode } from "react";
+
+/**
+ * SNS付きフッター
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type FooterSocial = FooterLink & {
+  icon: LucideIcon;
+};
+
+type Props = {
+  brand?: ReactNode;
+  brandHref?: string;
+  links?: readonly FooterLink[];
+  copyright?: string;
+  className?: string;
+  socials?: readonly FooterSocial[];
+};
+
+const footerLinkClass =
+  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
 function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: string }) {
   return (
@@ -16,8 +41,25 @@ function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: str
   );
 }
 
-const footerLinkClass =
-  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
+function FooterSocials({ socials }: { socials: readonly FooterSocial[] }) {
+  return (
+    <nav aria-label="ソーシャルリンク">
+      <ul className="flex flex-wrap items-center gap-3">
+        {socials.map(({ label, href, icon: Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              aria-label={label}
+              className={`inline-flex size-10 items-center justify-center rounded-full border border-current/20 ${footerLinkClass}`}
+            >
+              <Icon aria-hidden="true" className="size-4" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 function FooterLinks({
   links,
@@ -43,36 +85,7 @@ function FooterLinks({
   );
 }
 
-function FooterSocials({ socials }: { socials: readonly FooterSocial[] }) {
-  return (
-    <nav aria-label="ソーシャルリンク">
-      <ul className="flex flex-wrap items-center gap-3">
-        {socials.map(({ label, href, icon: Icon }) => (
-          <li key={label}>
-            <a
-              href={href}
-              aria-label={label}
-              className={`inline-flex size-10 items-center justify-center rounded-full border border-current/20 ${footerLinkClass}`}
-            >
-              <Icon aria-hidden="true" className="size-4" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
-type Props = {
-  brand?: ReactNode;
-  brandHref?: string;
-  links?: readonly FooterLink[];
-  copyright?: string;
-  className?: string;
-  socials?: readonly FooterSocial[];
-};
-
-export function SocialFooter({
+function SocialFooter({
   brand = "SDIBlog",
   brandHref = "/",
   links = [
@@ -112,3 +125,20 @@ export function SocialFooter({
     </footer>
   );
 }
+
+function FooterPreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh w-full flex-col justify-end bg-white [[inert]_&]:min-h-0">
+      {children}
+    </div>
+  );
+}
+
+const SocialFooterPreview = () => (
+  <FooterPreviewFrame>
+    <SocialFooter />
+  </FooterPreviewFrame>
+);
+
+export { SocialFooter };
+export { SocialFooterPreview as Example };

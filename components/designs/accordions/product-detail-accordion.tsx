@@ -1,7 +1,31 @@
 "use client";
 
 import { useState } from "react";
-import { toggleAccordionIds } from "./accordion-state";
+
+/**
+ * 商品詳細アコーディオン
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function toggleAccordionIds<T extends string>(
+  current: readonly T[],
+  id: T,
+  {
+    mode = "multiple",
+    collapsible = true,
+  }: {
+    mode?: "single" | "multiple";
+    collapsible?: boolean;
+  } = {},
+): T[] {
+  if (current.includes(id)) {
+    return !collapsible && current.length === 1
+      ? [...current]
+      : current.filter((value) => value !== id);
+  }
+  return mode === "single" ? [id] : [...current, id];
+}
 
 const productItems = [
   {
@@ -23,18 +47,15 @@ const productItems = [
   },
 ] as const;
 
-export const ProductDetailAccordion = () => {
+const ProductDetailAccordion = () => {
   const [openIds, setOpenIds] = useState<string[]>(["description"]);
-
   const toggleItem = (itemId: string) => {
     setOpenIds((current) => toggleAccordionIds(current, itemId));
   };
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white">
       {productItems.map((item, index) => {
         const isOpen = openIds.includes(item.id);
-
         return (
           <div key={item.id} className={index === 0 ? "" : "border-t border-gray-100"}>
             <button
@@ -44,9 +65,7 @@ export const ProductDetailAccordion = () => {
             >
               <span className="text-sm font-medium text-gray-900">{item.title}</span>
               <span
-                className={`text-xs text-gray-400 transition-transform ${
-                  isOpen ? "rotate-180" : ""
-                }`}
+                className={`text-xs text-gray-400 transition-transform ${isOpen ? "rotate-180" : ""}`}
               >
                 ▼
               </span>
@@ -61,3 +80,6 @@ export const ProductDetailAccordion = () => {
     </div>
   );
 };
+
+export { ProductDetailAccordion };
+export { ProductDetailAccordion as Example };

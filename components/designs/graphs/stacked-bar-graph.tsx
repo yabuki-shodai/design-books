@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 積み上げ棒グラフ
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const monthlyReservationsByChannel = [
   { month: "4月", web: 82, line: 46, phone: 22 },
   { month: "5月", web: 95, line: 54, phone: 26 },
@@ -11,7 +19,7 @@ const channelColors = {
   phone: "#f59e0b",
 } as const;
 
-export const StackedBarGraph = () => {
+const StackedBarGraph = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -39,7 +47,6 @@ export const StackedBarGraph = () => {
       <div className="space-y-4">
         {monthlyReservationsByChannel.map((item) => {
           const total = item.web + item.line + item.phone;
-
           return (
             <div key={item.month} className="space-y-2">
               <div className="flex items-center justify-between text-sm">
@@ -83,3 +90,6 @@ export const StackedBarGraph = () => {
     </div>
   );
 };
+
+export { StackedBarGraph };
+export { StackedBarGraph as Example };

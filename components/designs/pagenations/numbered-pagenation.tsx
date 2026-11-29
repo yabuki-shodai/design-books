@@ -2,17 +2,21 @@
 
 import { useState } from "react";
 
+/**
+ * 番号付きページネーション
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const pages = [1, 2, 3, 4, 5] as const;
 
-export const NumberedPagenation = () => {
+const NumberedPagenation = () => {
   const [currentPage, setCurrentPage] = useState(2);
-
   return (
     <nav aria-label="Numbered pagination" className="flex w-full justify-center">
       <div className="flex items-center gap-2">
         {pages.map((page) => {
           const isActive = page === currentPage;
-
           return (
             <button
               key={page}
@@ -32,3 +36,6 @@ export const NumberedPagenation = () => {
     </nav>
   );
 };
+
+export { NumberedPagenation };
+export { NumberedPagenation as Example };

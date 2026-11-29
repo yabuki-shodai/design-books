@@ -2,9 +2,14 @@
 
 import { useState } from "react";
 
-export const DarkModeToggle = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+/**
+ * ダークモード切り替え
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
+const DarkModeToggle = () => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
   return (
     <button
       type="button"
@@ -20,3 +25,6 @@ export const DarkModeToggle = () => {
     </button>
   );
 };
+
+export { DarkModeToggle };
+export { DarkModeToggle as Example };

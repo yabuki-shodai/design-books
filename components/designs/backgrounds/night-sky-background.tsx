@@ -1,4 +1,44 @@
-import { BackgroundShell, type BackgroundProps } from "./background-shell";
+"use client";
+
+import { type ReactNode } from "react";
+
+/**
+ * 夜空の背景
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type BackgroundProps = {
+  children?: ReactNode;
+  className?: string;
+  contentClassName?: string;
+  emptyClassName?: string;
+};
+
+type BackgroundShellProps = BackgroundProps & {
+  backgroundClassName: string;
+  childrenLayer?: ReactNode;
+};
+
+const BackgroundShell = ({
+  children,
+  className = "w-full",
+  contentClassName = "p-6",
+  emptyClassName = "h-120",
+  backgroundClassName,
+  childrenLayer,
+}: BackgroundShellProps) => {
+  return (
+    <div className={`${backgroundClassName} ${className}`}>
+      {childrenLayer}
+      {children ? (
+        <div className={`relative z-10 ${contentClassName}`}>{children}</div>
+      ) : (
+        <div className={emptyClassName} />
+      )}
+    </div>
+  );
+};
 
 const stars = Array.from({ length: 60 }, (_, i) => ({
   left: `${((i * 137 + 23) % 1000) / 10}%`,
@@ -7,7 +47,7 @@ const stars = Array.from({ length: 60 }, (_, i) => ({
   opacity: 0.25 + (i % 5) * 0.15,
 }));
 
-export const NightSkyBackground = ({
+const NightSkyBackground = ({
   children,
   className = "w-full",
   contentClassName = "p-6",
@@ -58,3 +98,6 @@ export const NightSkyBackground = ({
     </BackgroundShell>
   );
 };
+
+export { NightSkyBackground };
+export { NightSkyBackground as Example };

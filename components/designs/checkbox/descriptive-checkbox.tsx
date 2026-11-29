@@ -1,4 +1,12 @@
-export const DescriptiveCheckbox = () => {
+"use client";
+
+/**
+ * 説明付きチェックボックス
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const DescriptiveCheckbox = () => {
   return (
     <label className="flex w-full items-start gap-3 rounded-xl border border-gray-200 bg-white p-4">
       <input type="checkbox" className="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600" />
@@ -11,3 +19,6 @@ export const DescriptiveCheckbox = () => {
     </label>
   );
 };
+
+export { DescriptiveCheckbox };
+export { DescriptiveCheckbox as Example };

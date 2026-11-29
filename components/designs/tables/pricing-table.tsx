@@ -1,11 +1,28 @@
-export type PricingPlan = { name: string; price: number; recommended?: boolean };
+"use client";
 
-export function PricingTable({
+import { type ReactNode } from "react";
+
+/**
+ * 料金プラン比較表
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type PricingPlan = {
+  name: string;
+  price: number;
+  recommended?: boolean;
+};
+
+function PricingTable({
   plans,
   features,
 }: {
   plans: readonly PricingPlan[];
-  features: readonly { name: string; values: readonly string[] }[];
+  features: readonly {
+    name: string;
+    values: readonly string[];
+  }[];
 }) {
   return (
     <div className="w-full overflow-x-auto rounded-lg border border-neutral-200 bg-white">
@@ -62,3 +79,32 @@ export function PricingTable({
     </div>
   );
 }
+
+function TablePreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full min-w-0 max-w-6xl p-4 sm:p-8 print:max-w-none print:p-0">
+      {children}
+    </div>
+  );
+}
+
+const PricingTablePreview = () => (
+  <TablePreviewFrame>
+    <PricingTable
+      plans={[
+        { name: "ライト", price: 1980 },
+        { name: "スタンダード", price: 4980, recommended: true },
+        { name: "ビジネス", price: 9800 },
+      ]}
+      features={[
+        { name: "利用人数", values: ["3名", "10名", "無制限"] },
+        { name: "保存容量", values: ["5GB", "50GB", "200GB"] },
+        { name: "サポート", values: ["メール", "メール・チャット", "専任担当者"] },
+      ]}
+    />
+  </TablePreviewFrame>
+);
+
+export { PricingTable };
+export type { PricingPlan };
+export { PricingTablePreview as Example };

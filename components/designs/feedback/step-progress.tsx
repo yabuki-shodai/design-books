@@ -1,13 +1,30 @@
-import { Check, Circle, CircleAlert } from "lucide-react";
-export type ProcessStep = { label: string; status: "pending" | "current" | "complete" | "error" };
-export function StepProgress({
+"use client";
+
+import { Check, CircleAlert, Circle } from "lucide-react";
+import { useState } from "react";
+
+/**
+ * 処理ステップ
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type ProcessStep = {
+  label: string;
+  status: "pending" | "current" | "complete" | "error";
+};
+
+function StepProgress({
   steps = [
     { label: "受付", status: "complete" },
     { label: "内容の確認", status: "current" },
     { label: "完了", status: "pending" },
   ],
   className = "",
-}: { steps?: ProcessStep[]; className?: string } = {}) {
+}: {
+  steps?: ProcessStep[];
+  className?: string;
+} = {}) {
   return (
     <ol
       aria-label="処理の進行状況"
@@ -43,3 +60,28 @@ export function StepProgress({
     </ol>
   );
 }
+
+function StepProgressPreview() {
+  const [current, setCurrent] = useState(1);
+  return (
+    <div className="w-full max-w-2xl space-y-6">
+      <StepProgress
+        steps={["受付", "内容の確認", "完了"].map((label, i) => ({
+          label,
+          status: i < current ? "complete" : i === current ? "current" : "pending",
+        }))}
+      />
+      <button
+        type="button"
+        onClick={() => setCurrent((current + 1) % 4)}
+        className="rounded-lg border border-neutral-300 px-4 py-2 text-sm focus-visible:outline-2 focus-visible:outline-blue-600"
+      >
+        {current === 3 ? "最初に戻る" : "次のステップへ"}
+      </button>
+    </div>
+  );
+}
+
+export { StepProgress };
+export type { ProcessStep };
+export { StepProgressPreview as Example };

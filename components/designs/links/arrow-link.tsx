@@ -1,6 +1,14 @@
+"use client";
+
 import Link from "next/link";
 
-export const ArrowLink = () => {
+/**
+ * 矢印付きリンク
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const ArrowLink = () => {
   return (
     <Link
       href="#"
@@ -11,3 +19,6 @@ export const ArrowLink = () => {
     </Link>
   );
 };
+
+export { ArrowLink };
+export { ArrowLink as Example };

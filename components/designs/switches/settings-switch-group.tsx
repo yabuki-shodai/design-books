@@ -2,6 +2,12 @@
 
 import { useState } from "react";
 
+/**
+ * 設定グループスイッチ
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 type Setting = {
   id: "email" | "browser" | "auto-update";
   label: string;
@@ -30,9 +36,8 @@ const initialSettings: Setting[] = [
   },
 ];
 
-export const SettingsSwitchGroup = () => {
+const SettingsSwitchGroup = () => {
   const [settings, setSettings] = useState(initialSettings);
-
   const toggleSetting = (id: Setting["id"]) => {
     setSettings((current) =>
       current.map((setting) =>
@@ -40,15 +45,12 @@ export const SettingsSwitchGroup = () => {
       ),
     );
   };
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white">
       {settings.map((setting, index) => (
         <div
           key={setting.id}
-          className={`flex items-center justify-between gap-4 px-4 py-4 ${
-            index === 0 ? "" : "border-t border-gray-100"
-          }`}
+          className={`flex items-center justify-between gap-4 px-4 py-4 ${index === 0 ? "" : "border-t border-gray-100"}`}
         >
           <div>
             <p className="text-sm font-medium text-gray-900">{setting.label}</p>
@@ -60,14 +62,10 @@ export const SettingsSwitchGroup = () => {
             role="switch"
             aria-checked={setting.enabled}
             onClick={() => toggleSetting(setting.id)}
-            className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition ${
-              setting.enabled ? "bg-green-600" : "bg-gray-300"
-            }`}
+            className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition ${setting.enabled ? "bg-green-600" : "bg-gray-300"}`}
           >
             <span
-              className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition ${
-                setting.enabled ? "translate-x-6" : "translate-x-1"
-              }`}
+              className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition ${setting.enabled ? "translate-x-6" : "translate-x-1"}`}
             />
           </button>
         </div>
@@ -75,3 +73,6 @@ export const SettingsSwitchGroup = () => {
     </div>
   );
 };
+
+export { SettingsSwitchGroup };
+export { SettingsSwitchGroup as Example };

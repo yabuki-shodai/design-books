@@ -54,7 +54,11 @@
   z-index: 0;
   inset: 0;
   content: "";
-  background: radial-gradient(180px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgb(255 255 255 / 20%), transparent 75%);
+  background: radial-gradient(
+    180px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    rgb(255 255 255 / 20%),
+    transparent 75%
+  );
   pointer-events: none;
 }
 
@@ -64,17 +68,29 @@
 }
 
 @keyframes banner-marquee {
-  to { transform: translateX(-50%); }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes banner-gradient {
-  from { background-position: 0% 50%; }
-  to { background-position: 100% 50%; }
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes banner-shine {
-  0%, 65%, 100% { transform: translateX(0) skewX(-18deg); }
-  78% { transform: translateX(650%) skewX(-18deg); }
+  0%,
+  65%,
+  100% {
+    transform: translateX(0) skewX(-18deg);
+  }
+  78% {
+    transform: translateX(650%) skewX(-18deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

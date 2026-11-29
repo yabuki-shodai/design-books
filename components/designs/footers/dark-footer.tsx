@@ -1,4 +1,12 @@
+"use client";
+
 import Link from "next/link";
+
+/**
+ * ダークフッター
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 const footerLinks = [
   {
@@ -15,7 +23,7 @@ const footerLinks = [
   },
 ];
 
-export const DarkFooter = () => {
+const DarkFooter = () => {
   return (
     <footer className="w-full border border-gray-200 bg-gray-900 px-5 py-5 text-white">
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
@@ -39,3 +47,6 @@ export const DarkFooter = () => {
     </footer>
   );
 };
+
+export { DarkFooter };
+export { DarkFooter as Example };

@@ -1,6 +1,32 @@
-import type { ReactNode } from "react";
+"use client";
 
-type FooterLink = { label: string; href: string };
+import { type ReactNode } from "react";
+
+/**
+ * 法的情報フッター
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type Props = {
+  brand?: ReactNode;
+  brandHref?: string;
+  links?: readonly FooterLink[];
+  copyright?: string;
+  className?: string;
+  disclosures?: readonly {
+    label: string;
+    value: string;
+  }[];
+};
+
+const footerLinkClass =
+  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
 function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: string }) {
   return (
@@ -12,9 +38,6 @@ function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: str
     </a>
   );
 }
-
-const footerLinkClass =
-  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
 function FooterLinks({
   links,
@@ -40,16 +63,7 @@ function FooterLinks({
   );
 }
 
-type Props = {
-  brand?: ReactNode;
-  brandHref?: string;
-  links?: readonly FooterLink[];
-  copyright?: string;
-  className?: string;
-  disclosures?: readonly { label: string; value: string }[];
-};
-
-export function LegalFooter({
+function LegalFooter({
   brand = "SDIBlog",
   brandHref = "/",
   links = [
@@ -109,3 +123,20 @@ export function LegalFooter({
     </footer>
   );
 }
+
+function FooterPreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh w-full flex-col justify-end bg-white [[inert]_&]:min-h-0">
+      {children}
+    </div>
+  );
+}
+
+const LegalFooterPreview = () => (
+  <FooterPreviewFrame>
+    <LegalFooter />
+  </FooterPreviewFrame>
+);
+
+export { LegalFooter };
+export { LegalFooterPreview as Example };

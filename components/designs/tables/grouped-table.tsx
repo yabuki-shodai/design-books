@@ -1,9 +1,24 @@
-export function GroupedTable({
+"use client";
+
+import { type ReactNode } from "react";
+
+/**
+ * グループ化テーブル
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function GroupedTable({
   groups,
 }: {
   groups: readonly {
     name: string;
-    rows: readonly { id: string; name: string; role: string; hours: number }[];
+    rows: readonly {
+      id: string;
+      name: string;
+      role: string;
+      hours: number;
+    }[];
   }[];
 }) {
   return (
@@ -57,3 +72,37 @@ export function GroupedTable({
     </div>
   );
 }
+
+function TablePreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full min-w-0 max-w-6xl p-4 sm:p-8 print:max-w-none print:p-0">
+      {children}
+    </div>
+  );
+}
+
+const GroupedTablePreview = () => (
+  <TablePreviewFrame>
+    <GroupedTable
+      groups={[
+        {
+          name: "営業部",
+          rows: [
+            { id: "g1", name: "山田 花子", role: "法人営業", hours: 160 },
+            { id: "g2", name: "伊藤 彩", role: "営業企画", hours: 152 },
+          ],
+        },
+        {
+          name: "開発部",
+          rows: [
+            { id: "g3", name: "佐藤 健", role: "フロントエンド", hours: 168 },
+            { id: "g4", name: "田中 直樹", role: "バックエンド", hours: 160 },
+          ],
+        },
+      ]}
+    />
+  </TablePreviewFrame>
+);
+
+export { GroupedTable };
+export { GroupedTablePreview as Example };

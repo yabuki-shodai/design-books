@@ -2,6 +2,12 @@
 
 import { useState } from "react";
 
+/**
+ * 絵文字リアクション
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const reactions = [
   { emoji: "👍", label: "いいね", count: 12 },
   { emoji: "👏", label: "拍手", count: 5 },
@@ -9,14 +15,12 @@ const reactions = [
   { emoji: "❤️", label: "共感", count: 8 },
 ] as const;
 
-export const EmojiReaction = () => {
+const EmojiReaction = () => {
   const [selectedReaction, setSelectedReaction] = useState<string | null>(null);
-
   return (
     <div className="flex w-full flex-wrap items-center justify-center gap-3">
       {reactions.map((reaction) => {
         const isSelected = selectedReaction === reaction.label;
-
         return (
           <button
             key={reaction.label}
@@ -38,3 +42,6 @@ export const EmojiReaction = () => {
     </div>
   );
 };
+
+export { EmojiReaction };
+export { EmojiReaction as Example };

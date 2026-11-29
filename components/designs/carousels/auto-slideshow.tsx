@@ -1,4 +1,13 @@
+"use client";
+
 import Image from "next/image";
+
+/**
+ * 自動スライドショー
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ * サンプル画像・動画はこのGitHubリポジトリの公開URLを使用。必要に応じてpropsで差し替え。
+ */
 
 type SlideshowItem = {
   id: number;
@@ -12,25 +21,28 @@ const slideshowItems: SlideshowItem[] = [
     id: 1,
     title: "コーポレートサイト案",
     description: "事業紹介ページのファーストビューを想定したダミー画像です。",
-    imageSrc: "/carousels/office-1.svg",
+    imageSrc:
+      "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/carousels/office-1.svg",
   },
   {
     id: 2,
     title: "採用ページ案",
     description: "働き方紹介ページのイメージとして使えるダミー画像です。",
-    imageSrc: "/carousels/office-2.svg",
+    imageSrc:
+      "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/carousels/office-2.svg",
   },
   {
     id: 3,
     title: "サービス紹介案",
     description: "サービス資料の表紙にも使えるダミー画像です。",
-    imageSrc: "/carousels/office-3.svg",
+    imageSrc:
+      "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/carousels/office-3.svg",
   },
 ];
 
 const loopedItems = [...slideshowItems, ...slideshowItems];
 
-export const AutoplaySlideshow = () => {
+const AutoplaySlideshow = () => {
   return (
     <div className="w-full space-y-4">
       <style>{`
@@ -67,6 +79,7 @@ export const AutoplaySlideshow = () => {
                   fill
                   className="object-cover"
                   sizes="288px"
+                  unoptimized
                 />
               </div>
 
@@ -81,3 +94,6 @@ export const AutoplaySlideshow = () => {
     </div>
   );
 };
+
+export { AutoplaySlideshow };
+export { AutoplaySlideshow as Example };

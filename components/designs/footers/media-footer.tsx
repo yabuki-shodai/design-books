@@ -1,7 +1,34 @@
-import type { ReactNode } from "react";
+"use client";
 
-type FooterLink = { label: string; href: string };
-type FooterLinkGroup = { title: string; links: readonly FooterLink[] };
+import { type ReactNode } from "react";
+
+/**
+ * メディアフッター
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type FooterLinkGroup = {
+  title: string;
+  links: readonly FooterLink[];
+};
+
+type Props = {
+  brand?: ReactNode;
+  brandHref?: string;
+  links?: readonly FooterLink[];
+  copyright?: string;
+  className?: string;
+  groups?: readonly FooterLinkGroup[];
+};
+
+const footerLinkClass =
+  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
 function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: string }) {
   return (
@@ -11,33 +38,6 @@ function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: str
     >
       {children}
     </a>
-  );
-}
-
-const footerLinkClass =
-  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
-
-function FooterLinks({
-  links,
-  label = "フッターナビゲーション",
-  className = "",
-}: {
-  links: readonly FooterLink[];
-  label?: string;
-  className?: string;
-}) {
-  return (
-    <nav aria-label={label}>
-      <ul className={`flex flex-wrap gap-x-6 gap-y-3 text-sm ${className}`}>
-        {links.map((link) => (
-          <li key={`${link.href}-${link.label}`}>
-            <a href={link.href} className={footerLinkClass}>
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   );
 }
 
@@ -68,16 +68,31 @@ function FooterGroups({
   );
 }
 
-type Props = {
-  brand?: ReactNode;
-  brandHref?: string;
-  links?: readonly FooterLink[];
-  copyright?: string;
+function FooterLinks({
+  links,
+  label = "フッターナビゲーション",
+  className = "",
+}: {
+  links: readonly FooterLink[];
+  label?: string;
   className?: string;
-  groups?: readonly FooterLinkGroup[];
-};
+}) {
+  return (
+    <nav aria-label={label}>
+      <ul className={`flex flex-wrap gap-x-6 gap-y-3 text-sm ${className}`}>
+        {links.map((link) => (
+          <li key={`${link.href}-${link.label}`}>
+            <a href={link.href} className={footerLinkClass}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
-export function MediaFooter({
+function MediaFooter({
   brand = "SDIBlog",
   brandHref = "/",
   groups = [
@@ -168,3 +183,20 @@ export function MediaFooter({
     </footer>
   );
 }
+
+function FooterPreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh w-full flex-col justify-end bg-white [[inert]_&]:min-h-0">
+      {children}
+    </div>
+  );
+}
+
+const MediaFooterPreview = () => (
+  <FooterPreviewFrame>
+    <MediaFooter />
+  </FooterPreviewFrame>
+);
+
+export { MediaFooter };
+export { MediaFooterPreview as Example };

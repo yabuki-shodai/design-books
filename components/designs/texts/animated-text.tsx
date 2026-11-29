@@ -1,10 +1,27 @@
 "use client";
-import type { CSSProperties } from "react";
-import { textStyle, type TextProps } from "./text-props";
-import { useTextPlayback } from "./use-text-playback";
-import "./text-animation.css";
 
-export type AnimatedTextProps = Omit<TextProps, "children"> & {
+import { type ReactNode, type CSSProperties, useRef, useState, useEffect } from "react";
+import "./animated-text.css";
+
+/**
+ * animated-text.tsx
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ * CSS: animated-text.css を同じ階層に配置。
+ */
+
+type TextProps = {
+  children?: ReactNode;
+  className?: string;
+  fontSize?: CSSProperties["fontSize"];
+  fontWeight?: CSSProperties["fontWeight"];
+  color?: string;
+  decorationColor?: string;
+  align?: CSSProperties["textAlign"];
+  style?: CSSProperties;
+};
+
+type AnimatedTextProps = Omit<TextProps, "children"> & {
   text: string;
   duration?: number;
   delay?: number;
@@ -12,7 +29,55 @@ export type AnimatedTextProps = Omit<TextProps, "children"> & {
   playing?: boolean;
   colors?: [string, string, ...string[]];
 };
-export function AnimatedText({
+
+// Inert gallery samples never create observers or visibility listeners.
+function useTextPlayback(playing = true) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [activity, setActivity] = useState({ enabled: false, visible: false });
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || element.closest("[inert]")) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let started = false;
+    const update = () => {
+      started ||= visible;
+      setActivity({
+        enabled: started && !media.matches,
+        visible: visible && document.visibilityState === "visible",
+      });
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    observer.observe(element);
+    media.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      media.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, []);
+  return {
+    ref,
+    enabled: activity.enabled,
+    running: playing && activity.enabled && activity.visible,
+  };
+}
+
+function textStyle({ fontSize, fontWeight, color, align, style }: TextProps): CSSProperties {
+  return {
+    ...(fontSize !== undefined && { fontSize }),
+    ...(fontWeight !== undefined && { fontWeight }),
+    ...(color !== undefined && { color }),
+    ...(align !== undefined && { textAlign: align }),
+    ...style,
+  };
+}
+
+function AnimatedText({
   text,
   variant,
   duration = 1600,
@@ -73,3 +138,6 @@ export function AnimatedText({
     </span>
   );
 }
+
+export { AnimatedText };
+export type { AnimatedTextProps };

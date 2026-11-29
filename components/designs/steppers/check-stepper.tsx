@@ -2,6 +2,12 @@
 
 import { useState } from "react";
 
+/**
+ * チェックステッパー
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const steps = [
   { title: "会員情報" },
   { title: "お届け先" },
@@ -9,17 +15,14 @@ const steps = [
   { title: "注文完了" },
 ] as const;
 
-export const CheckStepper = () => {
+const CheckStepper = () => {
   const [currentStep, setCurrentStep] = useState(3);
-
   const goToPreviousStep = () => {
     setCurrentStep((step) => Math.max(step - 1, 1));
   };
-
   const goToNextStep = () => {
     setCurrentStep((step) => Math.min(step + 1, steps.length));
   };
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="flex flex-col gap-4 md:flex-row md:items-center">
@@ -27,14 +30,11 @@ export const CheckStepper = () => {
           const stepNumber = index + 1;
           const isDone = stepNumber < currentStep;
           const isCurrent = stepNumber === currentStep;
-
           return (
             <div key={step.title} className="flex flex-1 items-center">
               <div className="flex items-center gap-3">
                 <div
-                  className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold ${
-                    isDone || isCurrent ? "bg-green-600 text-white" : "bg-gray-100 text-gray-500"
-                  }`}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold ${isDone || isCurrent ? "bg-green-600 text-white" : "bg-gray-100 text-gray-500"}`}
                 >
                   {isDone ? "✓" : stepNumber}
                 </div>
@@ -82,3 +82,6 @@ export const CheckStepper = () => {
     </div>
   );
 };
+
+export { CheckStepper };
+export { CheckStepper as Example };

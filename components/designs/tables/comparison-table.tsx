@@ -1,11 +1,22 @@
-import type { ReactNode } from "react";
+"use client";
 
-export function ComparisonTable({
+import { type ReactNode } from "react";
+
+/**
+ * サービス比較表
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function ComparisonTable({
   services,
   features,
 }: {
   services: readonly string[];
-  features: readonly { name: string; values: readonly ReactNode[] }[];
+  features: readonly {
+    name: string;
+    values: readonly ReactNode[];
+  }[];
 }) {
   return (
     <div className="w-full overflow-x-auto rounded-lg border border-neutral-200">
@@ -41,3 +52,28 @@ export function ComparisonTable({
     </div>
   );
 }
+
+function TablePreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full min-w-0 max-w-6xl p-4 sm:p-8 print:max-w-none print:p-0">
+      {children}
+    </div>
+  );
+}
+
+const ComparisonTablePreview = () => (
+  <TablePreviewFrame>
+    <ComparisonTable
+      services={["予約ノート", "受付クラウド", "店舗マネージャー"]}
+      features={[
+        { name: "オンライン予約", values: ["対応", "対応", "対応"] },
+        { name: "スタッフ別の予約", values: ["対応", "上位プランのみ", "対応"] },
+        { name: "LINE通知", values: ["対応", "—", "オプション"] },
+        { name: "データ出力", values: ["CSV・Excel", "CSV", "CSV"] },
+      ]}
+    />
+  </TablePreviewFrame>
+);
+
+export { ComparisonTable };
+export { ComparisonTablePreview as Example };

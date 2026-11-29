@@ -2,25 +2,27 @@
 
 import { useState } from "react";
 
+/**
+ * 省略付きページネーション
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const totalPages = 12;
 
 const getVisiblePages = (currentPage: number) => {
   if (currentPage <= 3) {
     return [1, 2, 3, "...", totalPages] as const;
   }
-
   if (currentPage >= totalPages - 2) {
     return [1, "...", totalPages - 2, totalPages - 1, totalPages] as const;
   }
-
   return [1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages] as const;
 };
 
-export const EllipsisPagenation = () => {
+const EllipsisPagenation = () => {
   const [currentPage, setCurrentPage] = useState(6);
-
   const visiblePages = getVisiblePages(currentPage);
-
   return (
     <nav aria-label="Ellipsis pagination" className="flex w-full justify-center">
       <div className="flex items-center gap-2">
@@ -74,3 +76,6 @@ export const EllipsisPagenation = () => {
     </nav>
   );
 };
+
+export { EllipsisPagenation };
+export { EllipsisPagenation as Example };

@@ -1,4 +1,44 @@
-import { BackgroundShell, type BackgroundProps } from "./background-shell";
+"use client";
+
+import { type ReactNode } from "react";
+
+/**
+ * 花の背景
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type BackgroundProps = {
+  children?: ReactNode;
+  className?: string;
+  contentClassName?: string;
+  emptyClassName?: string;
+};
+
+type BackgroundShellProps = BackgroundProps & {
+  backgroundClassName: string;
+  childrenLayer?: ReactNode;
+};
+
+const BackgroundShell = ({
+  children,
+  className = "w-full",
+  contentClassName = "p-6",
+  emptyClassName = "h-120",
+  backgroundClassName,
+  childrenLayer,
+}: BackgroundShellProps) => {
+  return (
+    <div className={`${backgroundClassName} ${className}`}>
+      {childrenLayer}
+      {children ? (
+        <div className={`relative z-10 ${contentClassName}`}>{children}</div>
+      ) : (
+        <div className={emptyClassName} />
+      )}
+    </div>
+  );
+};
 
 const flowers = [
   { left: "4%", size: 38, delay: "-2s", duration: "12s" },
@@ -8,17 +48,6 @@ const flowers = [
   { left: "64%", size: 36, delay: "-5s", duration: "13s" },
   { left: "80%", size: 26, delay: "-8s", duration: "12s" },
   { left: "94%", size: 42, delay: "-3s", duration: "14s" },
-];
-
-const petals = [
-  { left: "8%", size: 14, delay: "-1s", duration: "8s" },
-  { left: "16%", size: 10, delay: "-5s", duration: "10s" },
-  { left: "28%", size: 16, delay: "-3s", duration: "9s" },
-  { left: "40%", size: 12, delay: "-7s", duration: "11s" },
-  { left: "54%", size: 14, delay: "-2s", duration: "8s" },
-  { left: "66%", size: 10, delay: "-6s", duration: "10s" },
-  { left: "76%", size: 16, delay: "-4s", duration: "9s" },
-  { left: "88%", size: 12, delay: "-8s", duration: "12s" },
 ];
 
 const Sakura = () => {
@@ -61,6 +90,17 @@ const Sakura = () => {
   );
 };
 
+const petals = [
+  { left: "8%", size: 14, delay: "-1s", duration: "8s" },
+  { left: "16%", size: 10, delay: "-5s", duration: "10s" },
+  { left: "28%", size: 16, delay: "-3s", duration: "9s" },
+  { left: "40%", size: 12, delay: "-7s", duration: "11s" },
+  { left: "54%", size: 14, delay: "-2s", duration: "8s" },
+  { left: "66%", size: 10, delay: "-6s", duration: "10s" },
+  { left: "76%", size: 16, delay: "-4s", duration: "9s" },
+  { left: "88%", size: 12, delay: "-8s", duration: "12s" },
+];
+
 const SakuraPetal = () => {
   return (
     <svg viewBox="0 0 24 32" fill="none" className="h-full w-full" aria-hidden="true">
@@ -83,7 +123,7 @@ const SakuraPetal = () => {
   );
 };
 
-export const FlowerBackground = ({
+const FlowerBackground = ({
   children,
   className = "w-full",
   contentClassName = "p-6",
@@ -208,3 +248,6 @@ export const FlowerBackground = ({
     </>
   );
 };
+
+export { FlowerBackground };
+export { FlowerBackground as Example };

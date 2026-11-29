@@ -1,8 +1,45 @@
+"use client";
+
+import { type ReactNode } from "react";
 import Image from "next/image";
 import { ChevronDown, Plus, Minus } from "lucide-react";
-import type { AccordionItem, AccordionVariant } from "./accordion-types";
 
-export function AccordionHeading({
+/**
+ * accordion-heading.tsx
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next, lucide-react。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type AccordionItem = {
+  id: string;
+  title: ReactNode;
+  content: ReactNode;
+  description?: ReactNode;
+  icon?: ReactNode;
+  meta?: ReactNode;
+  image?: {
+    src: string;
+    alt: string;
+  };
+  disabled?: boolean;
+};
+
+type AccordionVariant =
+  | "simple"
+  | "bordered"
+  | "card"
+  | "borderless"
+  | "plus-minus"
+  | "chevron"
+  | "filled"
+  | "rounded"
+  | "gradient"
+  | "timeline"
+  | "timeline-card"
+  | "horizontal"
+  | "image";
+
+function AccordionHeading({
   item,
   variant,
   open,
@@ -23,6 +60,7 @@ export function AccordionHeading({
             width={640}
             height={320}
             className="h-52 w-full rounded-t-xl object-cover"
+            unoptimized
           />
         ) : (
           <span
@@ -50,6 +88,7 @@ export function AccordionHeading({
           width={80}
           height={56}
           className="h-14 w-20 shrink-0 rounded-md object-cover"
+          unoptimized
         />
       )}
       {item.icon && (
@@ -86,3 +125,5 @@ export function AccordionHeading({
     </span>
   );
 }
+
+export { AccordionHeading };

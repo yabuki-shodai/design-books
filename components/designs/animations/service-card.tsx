@@ -1,9 +1,19 @@
 "use client";
-import { useRef, type CSSProperties, type ReactNode } from "react";
-import { ArrowUpRight, Layers } from "lucide-react";
-import { Photo } from "./content";
-import "./animations.css";
-export type ServiceCardProps = {
+
+import { type ReactNode, useRef, type CSSProperties } from "react";
+import Image from "next/image";
+import { Layers, ArrowUpRight } from "lucide-react";
+import "./service-card.css";
+
+/**
+ * service-card.tsx
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next, lucide-react。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ * CSS: service-card.css を同じ階層に配置。
+ * サンプル画像・動画はこのGitHubリポジトリの公開URLを使用。必要に応じてpropsで差し替え。
+ */
+
+type ServiceCardProps = {
   title: string;
   description: string;
   href: string;
@@ -14,7 +24,8 @@ export type ServiceCardProps = {
   src?: string;
   alt?: string;
 };
-export type CardEffect =
+
+type CardEffect =
   | "lift"
   | "border"
   | "icon"
@@ -25,7 +36,36 @@ export type CardEffect =
   | "spotlight"
   | "content"
   | "image";
-export function ServiceCard({
+
+const sampleImages = [
+  "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/images/backgrounds/images.jpeg",
+  "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/animations/studio.svg",
+  "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/animations/teamspace.svg",
+];
+
+function Photo({
+  src = sampleImages[0],
+  alt = "自然と働く場を表現したブランドビジュアル",
+  className = "",
+}: {
+  src?: string;
+  alt?: string;
+  className?: string;
+}) {
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={1200}
+      height={800}
+      sizes="(max-width: 768px) 100vw, 70vw"
+      className={`h-full w-full object-cover ${className}`}
+      unoptimized
+    />
+  );
+}
+
+function ServiceCard({
   effect,
   title,
   description,
@@ -36,7 +76,9 @@ export function ServiceCard({
   disabled = false,
   src,
   alt = "サービスのイメージ",
-}: ServiceCardProps & { effect: CardEffect }) {
+}: ServiceCardProps & {
+  effect: CardEffect;
+}) {
   const ref = useRef<HTMLAnchorElement>(null);
   return (
     <a
@@ -92,3 +134,7 @@ export function ServiceCard({
     </a>
   );
 }
+
+export { ServiceCard };
+export type { ServiceCardProps };
+export type { CardEffect };

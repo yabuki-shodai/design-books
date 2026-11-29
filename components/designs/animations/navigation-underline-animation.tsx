@@ -1,6 +1,14 @@
 "use client";
-import { useState } from "react";
-export function NavigationUnderlineAnimation({
+
+import { useState, type ReactNode } from "react";
+
+/**
+ * 移動するナビ下線
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function NavigationUnderlineAnimation({
   items,
   onSelect,
 }: {
@@ -39,3 +47,47 @@ export function NavigationUnderlineAnimation({
     </nav>
   );
 }
+
+function PreviewFrame({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
+  return (
+    <div
+      className={`mx-auto w-full min-w-0 text-slate-900 ${wide ? "max-w-6xl px-6 py-14 sm:px-10" : "max-w-3xl p-6 sm:p-10"}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function CompanyCopy({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="space-y-5">
+      <p className="text-xs font-semibold tracking-[.18em] text-teal-800">
+        SAMPLE STUDIO · 架空の企業
+      </p>
+      <h2
+        className={`${compact ? "text-2xl" : "text-3xl sm:text-5xl"} font-semibold leading-[1.4] tracking-tight [text-wrap:balance]`}
+      >
+        働く時間に、
+        <br />
+        新しい余白を。
+      </h2>
+      <p className="max-w-lg text-sm leading-7 text-slate-600">
+        日々の業務をひとつにつなぎ、チームの可能性を広げる。私たちは、心地よく働ける仕組みをつくります。
+      </p>
+    </div>
+  );
+}
+
+function NavigationUnderlineAnimationPreview() {
+  return (
+    <PreviewFrame>
+      <NavigationUnderlineAnimation items={["会社紹介", "サービス", "採用情報"]} />
+      <div className="mt-10">
+        <CompanyCopy compact />
+      </div>
+    </PreviewFrame>
+  );
+}
+
+export { NavigationUnderlineAnimation };
+export { NavigationUnderlineAnimationPreview as Example };

@@ -1,6 +1,48 @@
+import { Example as SimpleCarouselExample } from "@/components/designs/carousels/simple-carousel";
+import { Example as AutoSlideshowExample } from "@/components/designs/carousels/auto-slideshow";
+import { Example as ImageCarouselExample } from "@/components/designs/carousels/image-carousel";
+import { Example as SlideCarouselExample } from "@/components/designs/carousels/slide-carousel";
+import { Example as TagCarouselExample } from "@/components/designs/carousels/tag-carousel";
+import { Example as SingleSlideCarouselExample } from "@/components/designs/carousels/single-slide-carousel";
+import { Example as MultiSlideCarouselExample } from "@/components/designs/carousels/multi-slide-carousel";
+import { Example as CenteredCarouselExample } from "@/components/designs/carousels/centered-carousel";
+import { Example as PeekCarouselExample } from "@/components/designs/carousels/peek-carousel";
+import { Example as FullWidthCarouselExample } from "@/components/designs/carousels/full-width-carousel";
+import { Example as VerticalCarouselExample } from "@/components/designs/carousels/vertical-carousel";
+import { Example as ThumbnailCarouselExample } from "@/components/designs/carousels/thumbnail-carousel";
+import { Example as CardCarouselExample } from "@/components/designs/carousels/card-carousel";
+import { Example as ArrowCarouselExample } from "@/components/designs/carousels/arrow-carousel";
+import { Example as DotCarouselExample } from "@/components/designs/carousels/dot-carousel";
+import { Example as ProgressCarouselExample } from "@/components/designs/carousels/progress-carousel";
+import { Example as PaginationCarouselExample } from "@/components/designs/carousels/pagination-carousel";
+import { Example as AutoplayCarouselExample } from "@/components/designs/carousels/autoplay-carousel";
+import { Example as InfiniteCarouselExample } from "@/components/designs/carousels/infinite-carousel";
+import { Example as DraggableCarouselExample } from "@/components/designs/carousels/draggable-carousel";
+import { Example as ScrollSnapCarouselExample } from "@/components/designs/carousels/scroll-snap-carousel";
+import { Example as FadeCarouselExample } from "@/components/designs/carousels/fade-carousel";
+import { Example as CoverflowCarouselExample } from "@/components/designs/carousels/coverflow-carousel";
+import { Example as Rotate3dCarouselExample } from "@/components/designs/carousels/rotate-3d-carousel";
+import { Example as ScaleCarouselExample } from "@/components/designs/carousels/scale-carousel";
+import { Example as StackCarouselExample } from "@/components/designs/carousels/stack-carousel";
+import { Example as ParallaxCarouselExample } from "@/components/designs/carousels/parallax-carousel";
+import { Example as HeroCarouselExample } from "@/components/designs/carousels/hero-carousel";
+import { Example as BannerCarouselExample } from "@/components/designs/carousels/banner-carousel";
+import { Example as ProductCarouselExample } from "@/components/designs/carousels/product-carousel";
+import { Example as ProductGalleryCarouselExample } from "@/components/designs/carousels/product-gallery-carousel";
+import { Example as ArticleCarouselExample } from "@/components/designs/carousels/article-carousel";
+import { Example as ReviewCarouselExample } from "@/components/designs/carousels/review-carousel";
+import { Example as LogoCarouselExample } from "@/components/designs/carousels/logo-carousel";
+import { Example as TeamCarouselExample } from "@/components/designs/carousels/team-carousel";
+import { Example as PortfolioCarouselExample } from "@/components/designs/carousels/portfolio-carousel";
+import { Example as CategoryCarouselExample } from "@/components/designs/carousels/category-carousel";
+import { Example as VideoCarouselExample } from "@/components/designs/carousels/video-carousel";
+import { Example as OnboardingCarouselExample } from "@/components/designs/carousels/onboarding-carousel";
+import { Example as StoryCarouselExample } from "@/components/designs/carousels/story-carousel";
+import { Example as RankingCarouselExample } from "@/components/designs/carousels/ranking-carousel";
+import { Example as EventCarouselExample } from "@/components/designs/carousels/event-carousel";
+import { Example as MarqueeCarouselExample } from "@/components/designs/carousels/marquee-carousel";
 import { DesignCategory } from "@/data/categories";
-import * as CarouselPreviews from "@/components/designs/carousels/previews";
-import * as Carousels from "@/components/designs/carousels";
+
 import { SOURCE_URL, type Design } from "@/data/design/types";
 
 export const carouselDesigns: Design[] = [
@@ -9,7 +51,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "シンプルカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/simple-carousel.tsx`,
-    preview: Carousels.SimpleCarousel,
+    preview: SimpleCarouselExample,
     fullWidth: true,
   },
   {
@@ -17,7 +59,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "自動スライドショー",
     githubUrl: `${SOURCE_URL}/carousels/auto-slideshow.tsx`,
-    preview: Carousels.AutoplaySlideshow,
+    preview: AutoSlideshowExample,
     fullWidth: true,
   },
   {
@@ -25,7 +67,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "画像カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/image-carousel.tsx`,
-    preview: Carousels.ImageCarousel,
+    preview: ImageCarouselExample,
     fullWidth: true,
   },
   {
@@ -33,7 +75,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "スライドカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/slide-carousel.tsx`,
-    preview: Carousels.SlideCarousel,
+    preview: SlideCarouselExample,
     fullWidth: true,
   },
   {
@@ -41,7 +83,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "タグカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/tag-carousel.tsx`,
-    preview: Carousels.TagCarousel,
+    preview: TagCarouselExample,
     fullWidth: true,
   },
   {
@@ -49,7 +91,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "1枚表示カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/single-slide-carousel.tsx`,
-    preview: CarouselPreviews.SingleSlideCarouselPreview,
+    preview: SingleSlideCarouselExample,
     fullWidth: true,
   },
   {
@@ -57,7 +99,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "複数表示カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/multi-slide-carousel.tsx`,
-    preview: CarouselPreviews.MultiSlideCarouselPreview,
+    preview: MultiSlideCarouselExample,
     fullWidth: true,
   },
   {
@@ -65,7 +107,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "中央強調カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/centered-carousel.tsx`,
-    preview: CarouselPreviews.CenteredCarouselPreview,
+    preview: CenteredCarouselExample,
     fullWidth: true,
   },
   {
@@ -73,7 +115,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "見切れ型カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/peek-carousel.tsx`,
-    preview: CarouselPreviews.PeekCarouselPreview,
+    preview: PeekCarouselExample,
     fullWidth: true,
   },
   {
@@ -81,7 +123,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "全幅カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/full-width-carousel.tsx`,
-    preview: CarouselPreviews.FullWidthCarouselPreview,
+    preview: FullWidthCarouselExample,
     fullWidth: true,
   },
   {
@@ -89,7 +131,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "縦方向カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/vertical-carousel.tsx`,
-    preview: CarouselPreviews.VerticalCarouselPreview,
+    preview: VerticalCarouselExample,
     fullWidth: true,
   },
   {
@@ -97,7 +139,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "サムネイルカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/thumbnail-carousel.tsx`,
-    preview: CarouselPreviews.ThumbnailCarouselPreview,
+    preview: ThumbnailCarouselExample,
     fullWidth: true,
   },
   {
@@ -105,7 +147,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "カードカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/card-carousel.tsx`,
-    preview: CarouselPreviews.CardCarouselPreview,
+    preview: CardCarouselExample,
     fullWidth: true,
   },
   {
@@ -113,7 +155,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "矢印カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/arrow-carousel.tsx`,
-    preview: CarouselPreviews.ArrowCarouselPreview,
+    preview: ArrowCarouselExample,
     fullWidth: true,
   },
   {
@@ -121,7 +163,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "ドットカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/dot-carousel.tsx`,
-    preview: CarouselPreviews.DotCarouselPreview,
+    preview: DotCarouselExample,
     fullWidth: true,
   },
   {
@@ -129,7 +171,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "プログレスカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/progress-carousel.tsx`,
-    preview: CarouselPreviews.ProgressCarouselPreview,
+    preview: ProgressCarouselExample,
     fullWidth: true,
   },
   {
@@ -137,7 +179,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "ページ番号カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/pagination-carousel.tsx`,
-    preview: CarouselPreviews.PaginationCarouselPreview,
+    preview: PaginationCarouselExample,
     fullWidth: true,
   },
   {
@@ -145,7 +187,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "自動再生カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/autoplay-carousel.tsx`,
-    preview: CarouselPreviews.AutoplayCarouselPreview,
+    preview: AutoplayCarouselExample,
     fullWidth: true,
   },
   {
@@ -153,7 +195,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "無限ループカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/infinite-carousel.tsx`,
-    preview: CarouselPreviews.InfiniteCarouselPreview,
+    preview: InfiniteCarouselExample,
     fullWidth: true,
   },
   {
@@ -161,7 +203,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "ドラッグ・スワイプカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/draggable-carousel.tsx`,
-    preview: CarouselPreviews.DraggableCarouselPreview,
+    preview: DraggableCarouselExample,
     fullWidth: true,
   },
   {
@@ -169,7 +211,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "Scroll Snapカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/scroll-snap-carousel.tsx`,
-    preview: CarouselPreviews.ScrollSnapCarouselPreview,
+    preview: ScrollSnapCarouselExample,
     fullWidth: true,
   },
   {
@@ -177,7 +219,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "フェードカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/fade-carousel.tsx`,
-    preview: CarouselPreviews.FadeCarouselPreview,
+    preview: FadeCarouselExample,
     fullWidth: true,
   },
   {
@@ -185,7 +227,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "カバーフローカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/coverflow-carousel.tsx`,
-    preview: CarouselPreviews.CoverflowCarouselPreview,
+    preview: CoverflowCarouselExample,
     fullWidth: true,
   },
   {
@@ -193,7 +235,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "3D回転カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/rotate-3d-carousel.tsx`,
-    preview: CarouselPreviews.Rotate3DCarouselPreview,
+    preview: Rotate3dCarouselExample,
     fullWidth: true,
   },
   {
@@ -201,7 +243,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "拡大・縮小カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/scale-carousel.tsx`,
-    preview: CarouselPreviews.ScaleCarouselPreview,
+    preview: ScaleCarouselExample,
     fullWidth: true,
   },
   {
@@ -209,7 +251,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "スタックカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/stack-carousel.tsx`,
-    preview: CarouselPreviews.StackCarouselPreview,
+    preview: StackCarouselExample,
     fullWidth: true,
   },
   {
@@ -217,7 +259,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "パララックスカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/parallax-carousel.tsx`,
-    preview: CarouselPreviews.ParallaxCarouselPreview,
+    preview: ParallaxCarouselExample,
     fullWidth: true,
   },
   {
@@ -225,7 +267,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "ヒーローカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/hero-carousel.tsx`,
-    preview: CarouselPreviews.HeroCarouselPreview,
+    preview: HeroCarouselExample,
     fullWidth: true,
   },
   {
@@ -233,7 +275,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "バナーカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/banner-carousel.tsx`,
-    preview: CarouselPreviews.BannerCarouselPreview,
+    preview: BannerCarouselExample,
     fullWidth: true,
   },
   {
@@ -241,7 +283,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "商品一覧カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/product-carousel.tsx`,
-    preview: CarouselPreviews.ProductCarouselPreview,
+    preview: ProductCarouselExample,
     fullWidth: true,
   },
   {
@@ -249,7 +291,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "商品画像ギャラリー",
     githubUrl: `${SOURCE_URL}/carousels/product-gallery-carousel.tsx`,
-    preview: CarouselPreviews.ProductGalleryCarouselPreview,
+    preview: ProductGalleryCarouselExample,
     fullWidth: true,
   },
   {
@@ -257,7 +299,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "記事・ニュースカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/article-carousel.tsx`,
-    preview: CarouselPreviews.ArticleCarouselPreview,
+    preview: ArticleCarouselExample,
     fullWidth: true,
   },
   {
@@ -265,7 +307,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "レビューカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/review-carousel.tsx`,
-    preview: CarouselPreviews.ReviewCarouselPreview,
+    preview: ReviewCarouselExample,
     fullWidth: true,
   },
   {
@@ -273,7 +315,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "企業ロゴカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/logo-carousel.tsx`,
-    preview: CarouselPreviews.LogoCarouselPreview,
+    preview: LogoCarouselExample,
     fullWidth: true,
   },
   {
@@ -281,7 +323,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "メンバー紹介カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/team-carousel.tsx`,
-    preview: CarouselPreviews.TeamCarouselPreview,
+    preview: TeamCarouselExample,
     fullWidth: true,
   },
   {
@@ -289,7 +331,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "制作実績カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/portfolio-carousel.tsx`,
-    preview: CarouselPreviews.PortfolioCarouselPreview,
+    preview: PortfolioCarouselExample,
     fullWidth: true,
   },
   {
@@ -297,7 +339,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "カテゴリカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/category-carousel.tsx`,
-    preview: CarouselPreviews.CategoryCarouselPreview,
+    preview: CategoryCarouselExample,
     fullWidth: true,
   },
   {
@@ -305,7 +347,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "動画カルーセル",
     githubUrl: `${SOURCE_URL}/carousels/video-carousel.tsx`,
-    preview: CarouselPreviews.VideoCarouselPreview,
+    preview: VideoCarouselExample,
     fullWidth: true,
   },
   {
@@ -313,7 +355,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "オンボーディングカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/onboarding-carousel.tsx`,
-    preview: CarouselPreviews.OnboardingCarouselPreview,
+    preview: OnboardingCarouselExample,
     fullWidth: true,
   },
   {
@@ -321,7 +363,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "ストーリーカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/story-carousel.tsx`,
-    preview: CarouselPreviews.StoryCarouselPreview,
+    preview: StoryCarouselExample,
     fullWidth: true,
   },
   {
@@ -329,7 +371,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "ランキングカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/ranking-carousel.tsx`,
-    preview: CarouselPreviews.RankingCarouselPreview,
+    preview: RankingCarouselExample,
     fullWidth: true,
   },
   {
@@ -337,7 +379,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "イベントカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/event-carousel.tsx`,
-    preview: CarouselPreviews.EventCarouselPreview,
+    preview: EventCarouselExample,
     fullWidth: true,
   },
   {
@@ -345,7 +387,7 @@ export const carouselDesigns: Design[] = [
     category: DesignCategory.carousel,
     name: "マーキーカルーセル",
     githubUrl: `${SOURCE_URL}/carousels/marquee-carousel.tsx`,
-    preview: CarouselPreviews.MarqueeCarouselPreview,
+    preview: MarqueeCarouselExample,
     fullWidth: true,
   },
 ];

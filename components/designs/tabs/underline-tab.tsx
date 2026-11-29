@@ -2,22 +2,26 @@
 
 import { useState } from "react";
 
+/**
+ * 下線タブ
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const tabs = [
   { id: "news", label: "お知らせ", content: "サービスからのお知らせを表示します。" },
   { id: "update", label: "更新情報", content: "機能追加や改善内容を表示します。" },
   { id: "maintenance", label: "メンテナンス", content: "定期メンテナンスの予定を表示します。" },
 ] as const;
 
-export const UnderlineTab = () => {
+const UnderlineTab = () => {
   const [activeTabId, setActiveTabId] = useState<(typeof tabs)[number]["id"]>("news");
   const activeTab = tabs.find((tab) => tab.id === activeTabId) ?? tabs[0];
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
       <div role="tablist" aria-label="下線付きタブ" className="flex gap-6 border-b border-gray-200">
         {tabs.map((tab) => {
           const isActive = tab.id === activeTab.id;
-
           return (
             <button
               key={tab.id}
@@ -41,3 +45,6 @@ export const UnderlineTab = () => {
     </div>
   );
 };
+
+export { UnderlineTab };
+export { UnderlineTab as Example };

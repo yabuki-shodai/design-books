@@ -1,36 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 
-import { padTime } from "./clock-utils";
+/**
+ * ストップウォッチ
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const padTime = (value: number) => {
+  return value.toString().padStart(2, "0");
+};
 
 const formatElapsedTime = (elapsedMilliseconds: number) => {
   const totalSeconds = Math.floor(elapsedMilliseconds / 1000);
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
   const centiseconds = Math.floor((elapsedMilliseconds % 1000) / 10);
-
   return `${padTime(minutes)}:${padTime(seconds)}.${padTime(centiseconds)}`;
 };
 
-export const Stopwatch = () => {
+const Stopwatch = () => {
   const [elapsedMilliseconds, setElapsedMilliseconds] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
-
   useEffect(() => {
     if (!isRunning) {
       return;
     }
-
     const timerId = window.setInterval(() => {
       setElapsedMilliseconds((current) => current + 10);
     }, 10);
-
     return () => {
       window.clearInterval(timerId);
     };
   }, [isRunning]);
-
   return (
     <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-gray-200 bg-white px-6 py-8">
       <p className="text-sm text-gray-500">経過時間</p>
@@ -59,3 +62,6 @@ export const Stopwatch = () => {
     </div>
   );
 };
+
+export { Stopwatch };
+export { Stopwatch as Example };

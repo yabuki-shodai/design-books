@@ -93,6 +93,7 @@ export default async function CategoryPage({ params }: Props) {
                     id={design.id}
                     name={design.name}
                     githubUrl={design.githubUrl}
+                    cssUrls={design.cssUrls}
                     previewSize={design.category === "layout" ? "large" : "default"}
                   >
                     <Preview />

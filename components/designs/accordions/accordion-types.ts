@@ -1,17 +1,28 @@
-import type { ReactNode } from "react";
+"use client";
 
-export type AccordionItem = {
+import { type ReactNode } from "react";
+
+/**
+ * accordion-types.ts
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type AccordionItem = {
   id: string;
   title: ReactNode;
   content: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
   meta?: ReactNode;
-  image?: { src: string; alt: string };
+  image?: {
+    src: string;
+    alt: string;
+  };
   disabled?: boolean;
 };
 
-export type AccordionProps = {
+type AccordionProps = {
   items?: readonly AccordionItem[];
   mode?: "single" | "multiple";
   defaultOpenIds?: readonly string[];
@@ -19,7 +30,7 @@ export type AccordionProps = {
   className?: string;
 };
 
-export type AccordionVariant =
+type AccordionVariant =
   | "simple"
   | "bordered"
   | "card"
@@ -33,3 +44,7 @@ export type AccordionVariant =
   | "timeline-card"
   | "horizontal"
   | "image";
+
+export type { AccordionItem };
+export type { AccordionProps };
+export type { AccordionVariant };

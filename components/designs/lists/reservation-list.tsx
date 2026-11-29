@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 予約リスト
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const reservations = [
   {
     title: "カウンセリング予約",
@@ -28,7 +36,7 @@ const getStatusClassName = (status: string) => {
   return "bg-green-50 text-green-700";
 };
 
-export const ReservationList = () => {
+const ReservationList = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white">
       {reservations.map((reservation, index) => (
@@ -55,3 +63,6 @@ export const ReservationList = () => {
     </div>
   );
 };
+
+export { ReservationList };
+export { ReservationList as Example };

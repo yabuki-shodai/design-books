@@ -1,6 +1,21 @@
-export type SummaryRow = { id: string; name: string; quantity: number; price: number };
+"use client";
 
-export function SummaryTable({ rows }: { rows: readonly SummaryRow[] }) {
+import { type ReactNode } from "react";
+
+/**
+ * 集計テーブル
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type SummaryRow = {
+  id: string;
+  name: string;
+  quantity: number;
+  price: number;
+};
+
+function SummaryTable({ rows }: { rows: readonly SummaryRow[] }) {
   const totalQuantity = rows.reduce((sum, row) => sum + row.quantity, 0);
   const total = rows.reduce((sum, row) => sum + row.quantity * row.price, 0);
   return (
@@ -62,3 +77,27 @@ export function SummaryTable({ rows }: { rows: readonly SummaryRow[] }) {
     </div>
   );
 }
+
+function TablePreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full min-w-0 max-w-6xl p-4 sm:p-8 print:max-w-none print:p-0">
+      {children}
+    </div>
+  );
+}
+
+const SummaryTablePreview = () => (
+  <TablePreviewFrame>
+    <SummaryTable
+      rows={[
+        { id: "p1", name: "レザーショルダーバッグ", quantity: 12, price: 12800 },
+        { id: "p2", name: "キャンバストート", quantity: 28, price: 4800 },
+        { id: "p3", name: "コットンポーチ", quantity: 36, price: 1800 },
+      ]}
+    />
+  </TablePreviewFrame>
+);
+
+export { SummaryTable };
+export type { SummaryRow };
+export { SummaryTablePreview as Example };

@@ -1,8 +1,16 @@
-import Link from "next/link";
-import { Bell } from "lucide-react";
-import type { ReactNode } from "react";
+"use client";
 
-export function NotificationBanner({
+import Link from "next/link";
+import { type ReactNode } from "react";
+import { Bell } from "lucide-react";
+
+/**
+ * 通知バナー
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next, lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function NotificationBanner({
   message = "利用規約を更新しました。変更内容をご確認ください。",
   action = (
     <Link
@@ -13,7 +21,11 @@ export function NotificationBanner({
     </Link>
   ),
   className = "",
-}: { message?: ReactNode; action?: ReactNode; className?: string } = {}) {
+}: {
+  message?: ReactNode;
+  action?: ReactNode;
+  className?: string;
+} = {}) {
   return (
     <div
       role="status"
@@ -27,3 +39,14 @@ export function NotificationBanner({
     </div>
   );
 }
+
+function NotificationBannerPreview() {
+  return (
+    <div className="relative isolate w-full">
+      <NotificationBanner />
+    </div>
+  );
+}
+
+export { NotificationBanner };
+export { NotificationBannerPreview as Example };

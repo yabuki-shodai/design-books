@@ -2,11 +2,16 @@
 
 import { useState } from "react";
 
+/**
+ * 矢印ページネーション
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const totalPages = 6;
 
-export const SimpleArrowPagenation = () => {
+const SimpleArrowPagenation = () => {
   const [currentPage, setCurrentPage] = useState(3);
-
   return (
     <nav
       aria-label="Simple pagination"
@@ -44,3 +49,6 @@ export const SimpleArrowPagenation = () => {
     </nav>
   );
 };
+
+export { SimpleArrowPagenation };
+export { SimpleArrowPagenation as Example };

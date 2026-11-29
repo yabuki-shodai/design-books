@@ -1,12 +1,72 @@
 "use client";
 
-import { useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { Globe } from "lucide-react";
-import type { ReactNode } from "react";
 
-type FooterLink = { label: string; href: string };
+/**
+ * 言語・地域選択フッター
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
-type FooterLocale = { value: string; label: string; lang: string; copyright: string };
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type FooterLocale = {
+  value: string;
+  label: string;
+  lang: string;
+  copyright: string;
+};
+
+type Props = {
+  links?: readonly FooterLink[];
+  className?: string;
+  brand?: ReactNode;
+  brandHref?: string;
+  locales?: readonly FooterLocale[];
+  defaultLocale?: string;
+};
+
+const footerLinkClass =
+  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
+
+function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: string }) {
+  return (
+    <a
+      href={href}
+      className={`inline-block text-xl font-semibold tracking-tight ${footerLinkClass}`}
+    >
+      {children}
+    </a>
+  );
+}
+
+function FooterLinks({
+  links,
+  label = "フッターナビゲーション",
+  className = "",
+}: {
+  links: readonly FooterLink[];
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <nav aria-label={label}>
+      <ul className={`flex flex-wrap gap-x-6 gap-y-3 text-sm ${className}`}>
+        {links.map((link) => (
+          <li key={`${link.href}-${link.label}`}>
+            <a href={link.href} className={footerLinkClass}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 function LanguageSwitcher({
   locales,
@@ -46,54 +106,7 @@ function LanguageSwitcher({
   );
 }
 
-function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: string }) {
-  return (
-    <a
-      href={href}
-      className={`inline-block text-xl font-semibold tracking-tight ${footerLinkClass}`}
-    >
-      {children}
-    </a>
-  );
-}
-
-const footerLinkClass =
-  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
-
-function FooterLinks({
-  links,
-  label = "フッターナビゲーション",
-  className = "",
-}: {
-  links: readonly FooterLink[];
-  label?: string;
-  className?: string;
-}) {
-  return (
-    <nav aria-label={label}>
-      <ul className={`flex flex-wrap gap-x-6 gap-y-3 text-sm ${className}`}>
-        {links.map((link) => (
-          <li key={`${link.href}-${link.label}`}>
-            <a href={link.href} className={footerLinkClass}>
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
-type Props = {
-  links?: readonly FooterLink[];
-  className?: string;
-  brand?: ReactNode;
-  brandHref?: string;
-  locales?: readonly FooterLocale[];
-  defaultLocale?: string;
-};
-
-export function LanguageFooter({
+function LanguageFooter({
   brand = "SDIBlog",
   brandHref = "/",
   links = [
@@ -147,3 +160,20 @@ export function LanguageFooter({
     </footer>
   );
 }
+
+function FooterPreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh w-full flex-col justify-end bg-white [[inert]_&]:min-h-0">
+      {children}
+    </div>
+  );
+}
+
+const LanguageFooterPreview = () => (
+  <FooterPreviewFrame>
+    <LanguageFooter />
+  </FooterPreviewFrame>
+);
+
+export { LanguageFooter };
+export { LanguageFooterPreview as Example };

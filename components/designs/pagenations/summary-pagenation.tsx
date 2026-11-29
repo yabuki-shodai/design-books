@@ -2,16 +2,22 @@
 
 import { useState } from "react";
 
-const totalPages = 5;
-const totalItems = 96;
+/**
+ * 件数表示付きページネーション
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const itemsPerPage = 20;
 
-export const SummaryPagenation = () => {
-  const [currentPage, setCurrentPage] = useState(2);
+const totalItems = 96;
 
+const totalPages = 5;
+
+const SummaryPagenation = () => {
+  const [currentPage, setCurrentPage] = useState(2);
   const startItem = (currentPage - 1) * itemsPerPage + 1;
   const endItem = Math.min(currentPage * itemsPerPage, totalItems);
-
   return (
     <div className="flex w-full flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 md:flex-row md:items-center md:justify-between">
       <p className="text-sm text-gray-600">
@@ -52,3 +58,6 @@ export const SummaryPagenation = () => {
     </div>
   );
 };
+
+export { SummaryPagenation };
+export { SummaryPagenation as Example };

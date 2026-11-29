@@ -2,23 +2,26 @@
 
 import { useState } from "react";
 
+/**
+ * 縦型ステッパー
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const steps = [
   { title: "申し込み内容の入力", description: "プランやご利用人数を選択します" },
   { title: "申込者情報の確認", description: "会社名や連絡先を確認します" },
   { title: "受付完了", description: "登録メールアドレスに完了通知を送信します" },
 ] as const;
 
-export const VerticalStepper = () => {
+const VerticalStepper = () => {
   const [currentStep, setCurrentStep] = useState(2);
-
   const goToPreviousStep = () => {
     setCurrentStep((step) => Math.max(step - 1, 1));
   };
-
   const goToNextStep = () => {
     setCurrentStep((step) => Math.min(step + 1, steps.length));
   };
-
   return (
     <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-5">
       <div className="space-y-5">
@@ -27,7 +30,6 @@ export const VerticalStepper = () => {
           const stepNumber = index + 1;
           const isActive = stepNumber === currentStep;
           const isDone = stepNumber < currentStep;
-
           return (
             <div key={step.title} className="flex items-start gap-4">
               <div className="flex flex-col items-center">
@@ -46,9 +48,7 @@ export const VerticalStepper = () => {
               </div>
 
               <div
-                className={`flex-1 rounded-full px-4 py-3 ${
-                  isActive ? "bg-blue-50" : isDone ? "bg-green-50" : "bg-gray-50"
-                }`}
+                className={`flex-1 rounded-full px-4 py-3 ${isActive ? "bg-blue-50" : isDone ? "bg-green-50" : "bg-gray-50"}`}
               >
                 <p
                   className={`text-sm ${isActive ? "font-medium text-gray-900" : "text-gray-700"}`}
@@ -91,3 +91,6 @@ export const VerticalStepper = () => {
     </div>
   );
 };
+
+export { VerticalStepper };
+export { VerticalStepper as Example };

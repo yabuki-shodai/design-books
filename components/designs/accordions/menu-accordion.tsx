@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { toggleAccordionIds } from "./accordion-state";
+
+/**
+ * メニューアコーディオン
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 const menuItems = [
   {
@@ -21,22 +26,38 @@ const menuItems = [
   },
 ] as const;
 
-export const MenuAccordion = () => {
-  const [openId, setOpenId] = useState<(typeof menuItems)[number]["id"] | null>("account");
+function toggleAccordionIds<T extends string>(
+  current: readonly T[],
+  id: T,
+  {
+    mode = "multiple",
+    collapsible = true,
+  }: {
+    mode?: "single" | "multiple";
+    collapsible?: boolean;
+  } = {},
+): T[] {
+  if (current.includes(id)) {
+    return !collapsible && current.length === 1
+      ? [...current]
+      : current.filter((value) => value !== id);
+  }
+  return mode === "single" ? [id] : [...current, id];
+}
 
+const MenuAccordion = () => {
+  const [openId, setOpenId] = useState<(typeof menuItems)[number]["id"] | null>("account");
   const toggleItem = (itemId: (typeof menuItems)[number]["id"]) => {
     setOpenId(
       (current) =>
         toggleAccordionIds(current ? [current] : [], itemId, { mode: "single" })[0] ?? null,
     );
   };
-
   return (
     <nav className="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-3">
       <div className="space-y-2">
         {menuItems.map((item) => {
           const isOpen = item.id === openId;
-
           return (
             <div key={item.id} className="rounded-lg border border-gray-100 bg-gray-50">
               <button
@@ -46,9 +67,7 @@ export const MenuAccordion = () => {
               >
                 <span className="text-sm font-medium text-gray-900">{item.title}</span>
                 <span
-                  className={`text-xs text-gray-400 transition-transform ${
-                    isOpen ? "rotate-180" : ""
-                  }`}
+                  className={`text-xs text-gray-400 transition-transform ${isOpen ? "rotate-180" : ""}`}
                 >
                   ▼
                 </span>
@@ -76,3 +95,6 @@ export const MenuAccordion = () => {
     </nav>
   );
 };
+
+export { MenuAccordion };
+export { MenuAccordion as Example };

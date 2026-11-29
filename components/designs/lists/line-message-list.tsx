@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * LINE風メッセージリスト
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const conversations = [
   {
     name: "予約サポート",
@@ -29,15 +37,13 @@ const conversations = [
   },
 ] as const;
 
-export const LineMessageList = () => {
+const LineMessageList = () => {
   return (
     <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white">
       {conversations.map((conversation, index) => (
         <div
           key={`${conversation.name}-${conversation.time}`}
-          className={`flex items-center gap-4 px-5 py-4 ${
-            index === 0 ? "" : "border-t border-gray-100"
-          }`}
+          className={`flex items-center gap-4 px-5 py-4 ${index === 0 ? "" : "border-t border-gray-100"}`}
         >
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-100 text-sm font-semibold text-green-700">
             {conversation.avatarLabel}
@@ -64,3 +70,6 @@ export const LineMessageList = () => {
     </div>
   );
 };
+
+export { LineMessageList };
+export { LineMessageList as Example };

@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * タグカルーセル
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const tagItems = [
   "React",
   "Next.js",
@@ -13,7 +21,7 @@ const tagItems = [
 
 const loopedTagItems = [...tagItems, ...tagItems];
 
-export const TagCarousel = () => {
+const TagCarousel = () => {
   return (
     <div className="w-full space-y-4">
       <style>{`
@@ -51,3 +59,6 @@ export const TagCarousel = () => {
     </div>
   );
 };
+
+export { TagCarousel };
+export { TagCarousel as Example };

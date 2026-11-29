@@ -1,7 +1,29 @@
-import { ChevronRight } from "lucide-react";
-import type { ReactNode } from "react";
+"use client";
 
-type FooterLink = { label: string; href: string };
+import { type ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
+
+/**
+ * ドキュメントフッター
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type Props = {
+  brand?: ReactNode;
+  brandHref?: string;
+  links?: readonly FooterLink[];
+  copyright?: string;
+  className?: string;
+  previous?: FooterLink;
+  next?: FooterLink;
+  version?: string;
+};
 
 const footerLinkClass =
   "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
@@ -41,18 +63,7 @@ function FooterLinks({
   );
 }
 
-type Props = {
-  brand?: ReactNode;
-  brandHref?: string;
-  links?: readonly FooterLink[];
-  copyright?: string;
-  className?: string;
-  previous?: FooterLink;
-  next?: FooterLink;
-  version?: string;
-};
-
-export function DocumentationFooter({
+function DocumentationFooter({
   brand = "SDIBlog",
   brandHref = "/",
   links = [
@@ -120,3 +131,20 @@ export function DocumentationFooter({
     </footer>
   );
 }
+
+function FooterPreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh w-full flex-col justify-end bg-white [[inert]_&]:min-h-0">
+      {children}
+    </div>
+  );
+}
+
+const DocumentationFooterPreview = () => (
+  <FooterPreviewFrame>
+    <DocumentationFooter />
+  </FooterPreviewFrame>
+);
+
+export { DocumentationFooter };
+export { DocumentationFooterPreview as Example };

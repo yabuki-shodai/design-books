@@ -1,9 +1,17 @@
 "use client";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowRight, Database, FileInput, Pause, Play } from "lucide-react";
-import "./animations.css";
 
-export function DataFlowAnimation({
+import { useRef, useState, useEffect, type CSSProperties, type ReactNode } from "react";
+import { FileInput, ArrowRight, Database, Play, Pause } from "lucide-react";
+import "./data-flow-animation.css";
+
+/**
+ * システム間のデータ移動
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ * CSS: data-flow-animation.css を同じ階層に配置。
+ */
+
+function DataFlowAnimation({
   from,
   to,
   disabled = false,
@@ -105,3 +113,27 @@ export function DataFlowAnimation({
     </div>
   );
 }
+
+function PreviewFrame({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
+  return (
+    <div
+      className={`mx-auto w-full min-w-0 text-slate-900 ${wide ? "max-w-6xl px-6 py-14 sm:px-10" : "max-w-3xl p-6 sm:p-10"}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function DataFlowAnimationPreview() {
+  return (
+    <PreviewFrame wide>
+      <DataFlowAnimation from="チームの入力" to="集約レポート" />
+      <p className="mt-7 text-sm leading-7 text-slate-600">
+        日々の入力を自動でまとめ、チームの状況を把握しやすくします。
+      </p>
+    </PreviewFrame>
+  );
+}
+
+export { DataFlowAnimation };
+export { DataFlowAnimationPreview as Example };

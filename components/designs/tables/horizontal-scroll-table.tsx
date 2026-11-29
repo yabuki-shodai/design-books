@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 横スクロールテーブル
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const orders = [
   {
     orderId: "OD-240329-001",
@@ -31,7 +39,7 @@ const orders = [
   },
 ] as const;
 
-export const HorizontalScrollTable = () => {
+const HorizontalScrollTable = () => {
   return (
     <div className="w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
       <table className="w-full min-w-[68rem] text-left text-sm text-gray-600">
@@ -65,3 +73,6 @@ export const HorizontalScrollTable = () => {
     </div>
   );
 };
+
+export { HorizontalScrollTable };
+export { HorizontalScrollTable as Example };

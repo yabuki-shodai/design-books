@@ -1,9 +1,18 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { Star, UserRound, FolderOpen, CircleCheck, CalendarDays } from "lucide-react";
-import type { ReactNode } from "react";
+import { Star, CalendarDays, UserRound, FolderOpen, CircleCheck } from "lucide-react";
+import { type ReactNode } from "react";
 
-export function CarouselImageSlide({
+/**
+ * carousel-content.tsx
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next, lucide-react。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ * サンプル画像・動画はこのGitHubリポジトリの公開URLを使用。必要に応じてpropsで差し替え。
+ */
+
+function CarouselImageSlide({
   src,
   title,
   subtitle,
@@ -33,6 +42,7 @@ export function CarouselImageSlide({
             fill
             className="object-cover"
             sizes="(max-width: 768px) 100vw, 960px"
+            unoptimized
           />
         </div>
         {overlay && (
@@ -71,7 +81,7 @@ export function CarouselImageSlide({
   );
 }
 
-export function ProductIllustration({ detail = false }: { detail?: boolean }) {
+function ProductIllustration({ detail = false }: { detail?: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 320 240" className="h-full w-full">
       <rect width="320" height="240" fill="#f5f5f4" />
@@ -83,7 +93,7 @@ export function ProductIllustration({ detail = false }: { detail?: boolean }) {
   );
 }
 
-export function CarouselProductSlide({
+function CarouselProductSlide({
   name,
   price,
   rank,
@@ -116,7 +126,7 @@ export function CarouselProductSlide({
   );
 }
 
-export function CarouselReviewSlide({
+function CarouselReviewSlide({
   name,
   role,
   text,
@@ -149,7 +159,7 @@ export function CarouselReviewSlide({
   );
 }
 
-export function CarouselTeamSlide({
+function CarouselTeamSlide({
   name,
   initials,
   role,
@@ -172,7 +182,7 @@ export function CarouselTeamSlide({
   );
 }
 
-export function CarouselLogoSlide({ name }: { name: string }) {
+function CarouselLogoSlide({ name }: { name: string }) {
   return (
     <div className="flex min-h-32 items-center justify-center rounded-xl border border-neutral-200 bg-white px-6 py-8 text-center text-xl font-semibold tracking-wide text-neutral-600">
       {name}
@@ -180,7 +190,7 @@ export function CarouselLogoSlide({ name }: { name: string }) {
   );
 }
 
-export function CarouselCategorySlide({
+function CarouselCategorySlide({
   title,
   href,
   icon,
@@ -202,7 +212,7 @@ export function CarouselCategorySlide({
   );
 }
 
-export function CarouselEventSlide({
+function CarouselEventSlide({
   month,
   day,
   title,
@@ -239,7 +249,7 @@ export function CarouselEventSlide({
   );
 }
 
-export function CarouselOnboardingSlide({
+function CarouselOnboardingSlide({
   step,
   title,
   text,
@@ -260,7 +270,7 @@ export function CarouselOnboardingSlide({
   );
 }
 
-export function CarouselBannerSlide({
+function CarouselBannerSlide({
   label,
   title,
   period,
@@ -285,7 +295,7 @@ export function CarouselBannerSlide({
   );
 }
 
-export function CarouselVideoSlide({ title, poster }: { title: string; poster: string }) {
+function CarouselVideoSlide({ title, poster }: { title: string; poster: string }) {
   return (
     <figure className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
       <video
@@ -297,12 +307,15 @@ export function CarouselVideoSlide({ title, poster }: { title: string; poster: s
         height={720}
         className="aspect-video w-full bg-neutral-950"
       >
-        <source src="/video/ambient-video.mp4" type="video/mp4" />
+        <source
+          src="https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/video/ambient-video.mp4"
+          type="video/mp4"
+        />
         <track
           kind="captions"
           srcLang="ja"
           label="日本語"
-          src="/video/ambient-video-ja.vtt"
+          src="https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/video/ambient-video-ja.vtt"
           default
         />
         動画を再生できるブラウザでご覧ください。
@@ -311,3 +324,15 @@ export function CarouselVideoSlide({ title, poster }: { title: string; poster: s
     </figure>
   );
 }
+
+export { CarouselImageSlide };
+export { ProductIllustration };
+export { CarouselProductSlide };
+export { CarouselReviewSlide };
+export { CarouselTeamSlide };
+export { CarouselLogoSlide };
+export { CarouselCategorySlide };
+export { CarouselEventSlide };
+export { CarouselOnboardingSlide };
+export { CarouselBannerSlide };
+export { CarouselVideoSlide };

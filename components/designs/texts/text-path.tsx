@@ -1,13 +1,43 @@
 "use client";
-import { useId } from "react";
-import type { TextProps } from "./text-props";
-import { textStyle } from "./text-props";
-export function TextPath({
+
+import { type ReactNode, type CSSProperties, useId } from "react";
+
+/**
+ * text-path.tsx
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type TextProps = {
+  children?: ReactNode;
+  className?: string;
+  fontSize?: CSSProperties["fontSize"];
+  fontWeight?: CSSProperties["fontWeight"];
+  color?: string;
+  decorationColor?: string;
+  align?: CSSProperties["textAlign"];
+  style?: CSSProperties;
+};
+
+function textStyle({ fontSize, fontWeight, color, align, style }: TextProps): CSSProperties {
+  return {
+    ...(fontSize !== undefined && { fontSize }),
+    ...(fontWeight !== undefined && { fontWeight }),
+    ...(color !== undefined && { color }),
+    ...(align !== undefined && { textAlign: align }),
+    ...style,
+  };
+}
+
+function TextPath({
   text,
   circular = false,
   className = "",
   ...props
-}: Omit<TextProps, "children"> & { text: string; circular?: boolean }) {
+}: Omit<TextProps, "children"> & {
+  text: string;
+  circular?: boolean;
+}) {
   const id = useId();
   return (
     <svg
@@ -41,3 +71,5 @@ export function TextPath({
     </svg>
   );
 }
+
+export { TextPath };

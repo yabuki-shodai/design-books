@@ -1,10 +1,12 @@
+import { useId } from "react";
 import { BackToTopAnimation } from "../back-to-top-animation";
 import { PreviewFrame, CompanyCopy, ServiceContent } from "./preview-parts";
 export function BackToTopAnimationPreview() {
+  const instanceId = useId();
   return (
     <PreviewFrame wide>
       <section
-        id="animation-page-top"
+        id={`${instanceId}-animation-page-top`}
         tabIndex={-1}
         className="rounded focus-visible:outline-2 focus-visible:outline-teal-700"
       >
@@ -14,7 +16,7 @@ export function BackToTopAnimationPreview() {
         <ServiceContent title="チームの変化を、ともにつくる。" />
       </section>
       <div className="flex justify-end">
-        <BackToTopAnimation targetId="animation-page-top" />
+        <BackToTopAnimation targetId={`${instanceId}-animation-page-top`} />
       </div>
     </PreviewFrame>
   );

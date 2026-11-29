@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 番号付き目次
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const chapters = [
   {
     number: "01",
@@ -16,7 +24,7 @@ const chapters = [
   },
 ] as const;
 
-export const NumberedToc = () => {
+const NumberedToc = () => {
   return (
     <nav className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <p className="text-sm font-medium text-gray-900">目次</p>
@@ -41,3 +49,6 @@ export const NumberedToc = () => {
     </nav>
   );
 };
+
+export { NumberedToc };
+export { NumberedToc as Example };

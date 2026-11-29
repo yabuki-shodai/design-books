@@ -1,12 +1,26 @@
-import Link from "next/link";
+"use client";
+
+import { type ReactNode } from "react";
 import { Wrench } from "lucide-react";
-import type { ReactNode } from "react";
-export function MaintenanceState({
+import Link from "next/link";
+
+/**
+ * メンテナンス状態
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react, next。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function MaintenanceState({
   title = "メンテナンス中です",
   message = "終了予定：12月1日 06:00（日本時間）",
   action,
   className = "",
-}: { title?: ReactNode; message?: ReactNode; action?: ReactNode; className?: string } = {}) {
+}: {
+  title?: ReactNode;
+  message?: ReactNode;
+  action?: ReactNode;
+  className?: string;
+} = {}) {
   return (
     <section
       role="status"
@@ -32,3 +46,16 @@ export function MaintenanceState({
     </section>
   );
 }
+
+function MaintenanceStatePreview() {
+  return (
+    <div className="relative isolate w-full max-w-2xl space-y-4 p-1">
+      <div className="">
+        <MaintenanceState />
+      </div>
+    </div>
+  );
+}
+
+export { MaintenanceState };
+export { MaintenanceStatePreview as Example };

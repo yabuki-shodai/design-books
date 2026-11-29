@@ -1,15 +1,24 @@
 "use client";
 
-import { Bookmark, Heart, Share2 } from "lucide-react";
 import { useState } from "react";
+import { Heart, Bookmark, Share2 } from "lucide-react";
+
+/**
+ * 記事リアクション
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 const buttonClassName =
   "flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition";
 
-export const ArticleReaction = () => {
+const ArticleReaction = ({
+  onAction,
+}: {
+  onAction?: (action: string) => void;
+} = {}) => {
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
-
   return (
     <div className="flex w-full flex-wrap items-center justify-center gap-3">
       <button
@@ -40,6 +49,7 @@ export const ArticleReaction = () => {
 
       <button
         type="button"
+        onClick={() => onAction?.("共有")}
         className={`${buttonClassName} border-gray-200 bg-white text-gray-700 hover:bg-gray-50`}
       >
         <Share2 className="h-4 w-4" strokeWidth={2} />
@@ -48,3 +58,6 @@ export const ArticleReaction = () => {
     </div>
   );
 };
+
+export { ArticleReaction };
+export { ArticleReaction as Example };

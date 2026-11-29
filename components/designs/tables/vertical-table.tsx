@@ -1,12 +1,23 @@
-import type { ReactNode } from "react";
+"use client";
 
-export type VerticalTableProps = {
-  rows: readonly { label: string; value: ReactNode }[];
+import { type ReactNode } from "react";
+
+/**
+ * 縦型テーブル
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type VerticalTableProps = {
+  rows: readonly {
+    label: string;
+    value: ReactNode;
+  }[];
   label: string;
   className?: string;
 };
 
-export function VerticalTable({ rows, label, className = "" }: VerticalTableProps) {
+function VerticalTable({ rows, label, className = "" }: VerticalTableProps) {
   return (
     <div
       className={`w-full overflow-x-auto rounded-lg border border-neutral-200 bg-white ${className}`}
@@ -30,3 +41,29 @@ export function VerticalTable({ rows, label, className = "" }: VerticalTableProp
     </div>
   );
 }
+
+function TablePreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full min-w-0 max-w-6xl p-4 sm:p-8 print:max-w-none print:p-0">
+      {children}
+    </div>
+  );
+}
+
+const VerticalTablePreview = () => (
+  <TablePreviewFrame>
+    <VerticalTable
+      label="契約情報"
+      rows={[
+        { label: "契約者", value: "株式会社青山企画" },
+        { label: "プラン", value: "スタンダード" },
+        { label: "契約期間", value: "2026年4月1日〜2027年3月31日" },
+        { label: "担当者", value: "山田 花子" },
+      ]}
+    />
+  </TablePreviewFrame>
+);
+
+export { VerticalTable };
+export type { VerticalTableProps };
+export { VerticalTablePreview as Example };

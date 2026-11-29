@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * チャットメッセージリスト
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const messages = [
   {
     name: "サポート窓口",
@@ -19,7 +27,7 @@ const messages = [
   },
 ] as const;
 
-export const ChatMessageList = () => {
+const ChatMessageList = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white">
       {messages.map((message, index) => (
@@ -47,3 +55,6 @@ export const ChatMessageList = () => {
     </div>
   );
 };
+
+export { ChatMessageList };
+export { ChatMessageList as Example };

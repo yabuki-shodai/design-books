@@ -1,4 +1,26 @@
-type FooterLink = { label: string; href: string };
+"use client";
+
+import { type ReactNode } from "react";
+
+/**
+ * シンプルフッター
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type Props = {
+  links?: readonly FooterLink[];
+  copyright?: string;
+  className?: string;
+};
+
+const footerLinkClass =
+  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
 function FooterLinks({
   links,
@@ -24,16 +46,7 @@ function FooterLinks({
   );
 }
 
-const footerLinkClass =
-  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
-
-type Props = {
-  links?: readonly FooterLink[];
-  copyright?: string;
-  className?: string;
-};
-
-export function SimpleFooter({
+function SimpleFooter({
   links = [
     {
       label: "会社概要",
@@ -60,3 +73,20 @@ export function SimpleFooter({
     </footer>
   );
 }
+
+function FooterPreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh w-full flex-col justify-end bg-white [[inert]_&]:min-h-0">
+      {children}
+    </div>
+  );
+}
+
+const SimpleFooterPreview = () => (
+  <FooterPreviewFrame>
+    <SimpleFooter />
+  </FooterPreviewFrame>
+);
+
+export { SimpleFooter };
+export { SimpleFooterPreview as Example };

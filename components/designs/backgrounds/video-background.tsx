@@ -1,4 +1,20 @@
-import { BackgroundShell, type BackgroundProps } from "./background-shell";
+"use client";
+
+import { type ReactNode } from "react";
+
+/**
+ * 動画背景
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ * サンプル画像・動画はこのGitHubリポジトリの公開URLを使用。必要に応じてpropsで差し替え。
+ */
+
+type BackgroundProps = {
+  children?: ReactNode;
+  className?: string;
+  contentClassName?: string;
+  emptyClassName?: string;
+};
 
 type VideoBackgroundProps = BackgroundProps & {
   src?: string;
@@ -8,11 +24,36 @@ type VideoBackgroundProps = BackgroundProps & {
   playbackRate?: number;
 };
 
-export const VideoBackground = ({
+type BackgroundShellProps = BackgroundProps & {
+  backgroundClassName: string;
+  childrenLayer?: ReactNode;
+};
+
+const BackgroundShell = ({
   children,
   className = "w-full",
   contentClassName = "p-6",
-  src = "/video/ambient-video.mp4",
+  emptyClassName = "h-120",
+  backgroundClassName,
+  childrenLayer,
+}: BackgroundShellProps) => {
+  return (
+    <div className={`${backgroundClassName} ${className}`}>
+      {childrenLayer}
+      {children ? (
+        <div className={`relative z-10 ${contentClassName}`}>{children}</div>
+      ) : (
+        <div className={emptyClassName} />
+      )}
+    </div>
+  );
+};
+
+const VideoBackground = ({
+  children,
+  className = "w-full",
+  contentClassName = "p-6",
+  src = "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/video/ambient-video.mp4",
   poster,
   objectPosition = "center",
   overlayOpacity = 0.25,
@@ -56,3 +97,6 @@ export const VideoBackground = ({
     </BackgroundShell>
   );
 };
+
+export { VideoBackground };
+export { VideoBackground as Example };

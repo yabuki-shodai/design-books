@@ -1,8 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type FocusEvent, type RefObject } from "react";
+import { type RefObject, useState, useRef, useEffect, type FocusEvent } from "react";
 
-export function useCarouselPlayback(
+/**
+ * use-carousel-playback.ts
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function useCarouselPlayback(
   root: RefObject<HTMLElement | null>,
   {
     enabled = false,
@@ -108,3 +114,5 @@ export function useCarouselPlayback(
     },
   };
 }
+
+export { useCarouselPlayback };

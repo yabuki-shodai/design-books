@@ -1,7 +1,28 @@
-import { ArrowUpRight } from "lucide-react";
-import type { ReactNode } from "react";
+"use client";
 
-type FooterLink = { label: string; href: string };
+import { type ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
+
+/**
+ * ポートフォリオフッター
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type Props = {
+  brand?: ReactNode;
+  brandHref?: string;
+  links?: readonly FooterLink[];
+  copyright?: string;
+  className?: string;
+  role?: string;
+  socialLinks?: readonly FooterLink[];
+};
 
 const footerLinkClass =
   "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
@@ -41,17 +62,7 @@ function FooterLinks({
   );
 }
 
-type Props = {
-  brand?: ReactNode;
-  brandHref?: string;
-  links?: readonly FooterLink[];
-  copyright?: string;
-  className?: string;
-  role?: string;
-  socialLinks?: readonly FooterLink[];
-};
-
-export function PortfolioFooter({
+function PortfolioFooter({
   brand = "yabuki shodai",
   brandHref = "/",
   role = "UIデザイナー・フロントエンドエンジニア",
@@ -122,3 +133,20 @@ export function PortfolioFooter({
     </footer>
   );
 }
+
+function FooterPreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh w-full flex-col justify-end bg-white [[inert]_&]:min-h-0">
+      {children}
+    </div>
+  );
+}
+
+const PortfolioFooterPreview = () => (
+  <FooterPreviewFrame>
+    <PortfolioFooter />
+  </FooterPreviewFrame>
+);
+
+export { PortfolioFooter };
+export { PortfolioFooterPreview as Example };

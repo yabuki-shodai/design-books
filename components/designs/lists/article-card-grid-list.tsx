@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 記事カードグリッドリスト
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const articles = [
   {
     category: "機能追加",
@@ -36,7 +44,7 @@ const articles = [
   },
 ] as const;
 
-export const ArticleCardGridList = () => {
+const ArticleCardGridList = () => {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
       {articles.map((article) => (
@@ -71,3 +79,6 @@ export const ArticleCardGridList = () => {
     </div>
   );
 };
+
+export { ArticleCardGridList };
+export { ArticleCardGridList as Example };

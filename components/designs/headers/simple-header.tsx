@@ -1,13 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { X, Menu } from "lucide-react";
+
+/**
+ * シンプルヘッダー
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 const links = ["Home", "About", "Contact"];
 
-export function SimpleHeader() {
+function SimpleHeader() {
   const [open, setOpen] = useState(false);
-
   return (
     <header className="w-full border-b border-neutral-200 bg-white">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
@@ -55,3 +60,6 @@ export function SimpleHeader() {
     </header>
   );
 }
+
+export { SimpleHeader };
+export { SimpleHeader as Example };

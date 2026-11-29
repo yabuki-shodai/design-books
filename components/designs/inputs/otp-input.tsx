@@ -1,34 +1,34 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
-import { useRef, useState } from "react";
+import { useState, useRef, type KeyboardEvent } from "react";
+
+/**
+ * 認証コード入力欄
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 const inputLength = 6;
 
-export const OtpInput = () => {
+const OtpInput = () => {
   const [values, setValues] = useState(Array.from({ length: inputLength }, () => ""));
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
-
   const updateValue = (index: number, value: string) => {
     const next = value.replace(/[^0-9]/g, "").slice(-1);
-
     setValues((current) => {
       const copied = [...current];
       copied[index] = next;
       return copied;
     });
-
     if (next && index < inputLength - 1) {
       inputRefs.current[index + 1]?.focus();
     }
   };
-
   const handleKeyDown = (index: number, event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Backspace" && !values[index] && index > 0) {
       inputRefs.current[index - 1]?.focus();
     }
   };
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
       <div className="space-y-3">
@@ -60,3 +60,6 @@ export const OtpInput = () => {
     </div>
   );
 };
+
+export { OtpInput };
+export { OtpInput as Example };

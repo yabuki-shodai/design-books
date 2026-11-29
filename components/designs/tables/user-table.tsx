@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * ユーザーテーブル
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const users = [
   {
     name: "山田 花子",
@@ -19,7 +27,7 @@ const users = [
   },
 ] as const;
 
-export const UserTable = () => {
+const UserTable = () => {
   return (
     <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white">
       <table className="w-full text-left text-sm text-gray-600">
@@ -45,3 +53,6 @@ export const UserTable = () => {
     </div>
   );
 };
+
+export { UserTable };
+export { UserTable as Example };

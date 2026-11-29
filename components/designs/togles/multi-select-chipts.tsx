@@ -1,5 +1,13 @@
 "use client";
 
+import { useState } from "react";
+
+/**
+ * 複数選択チップ
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 type Option = {
   label: string;
   value: string;
@@ -44,12 +52,7 @@ const chipColorClasses: Record<
   },
 };
 
-export const MultiSelectChips = ({
-  options,
-  value,
-  onChange,
-  color = "green",
-}: MultiSelectChipsProps) => {
+const MultiSelectChips = ({ options, value, onChange, color = "green" }: MultiSelectChipsProps) => {
   const toggle = (val: string) => {
     if (value.includes(val)) {
       onChange(value.filter((v) => v !== val));
@@ -57,17 +60,14 @@ export const MultiSelectChips = ({
       onChange([...value, val]);
     }
   };
-
   // 1つでも選ばれているか？
   const hasSelected = value.length > 0;
   const currentColorClasses = chipColorClasses[color];
-
   return (
     <div className="flex flex-wrap gap-2">
       {options.map((opt) => {
         const isSelected = value.includes(opt.value);
         const baseClass = "px-3 py-1 rounded-full text-sm border transition ";
-
         let stateClass: string;
         if (!hasSelected) {
           // 何も選ばれていないとき → 全部「薄い色」
@@ -76,7 +76,6 @@ export const MultiSelectChips = ({
           // 一つでも選択されている場合
           stateClass = isSelected ? currentColorClasses.selected : currentColorClasses.unselected;
         }
-
         return (
           <button
             key={opt.value}
@@ -91,3 +90,17 @@ export const MultiSelectChips = ({
     </div>
   );
 };
+
+const options = [
+  { label: "デザイン", value: "design" },
+  { label: "開発", value: "development" },
+  { label: "マーケティング", value: "marketing" },
+];
+
+const MultiSelectChipsPreview = () => {
+  const [value, setValue] = useState<string[]>([]);
+  return <MultiSelectChips options={options} value={value} onChange={setValue} />;
+};
+
+export { MultiSelectChips };
+export { MultiSelectChipsPreview as Example };

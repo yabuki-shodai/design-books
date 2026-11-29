@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "fix": "pnpm lint:fix && pnpm format",
-    "tsc": "tsc --noEmit"
+    "tsc": "tsc --noEmit",
+    "check:designs": "node scripts/check-design-portability.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.82.0",

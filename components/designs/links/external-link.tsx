@@ -1,4 +1,12 @@
-export const ExternalLink = () => {
+"use client";
+
+/**
+ * 外部リンク
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const ExternalLink = () => {
   return (
     <a
       href="/"
@@ -13,3 +21,6 @@ export const ExternalLink = () => {
     </a>
   );
 };
+
+export { ExternalLink };
+export { ExternalLink as Example };

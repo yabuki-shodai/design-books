@@ -1,3 +1,13 @@
+"use client";
+
+/**
+ * 折れ線グラフ
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const chartWidth = 360;
+
 const activeUsers = [
   { day: "月", users: 420 },
   { day: "火", users: 455 },
@@ -8,23 +18,25 @@ const activeUsers = [
   { day: "日", users: 498 },
 ] as const;
 
-const chartWidth = 360;
-const chartHeight = 180;
 const chartPaddingX = 20;
+
+const chartHeight = 180;
+
 const minUsers = Math.min(...activeUsers.map((item) => item.users));
+
 const maxUsers = Math.max(...activeUsers.map((item) => item.users));
+
 const rangeUsers = maxUsers - minUsers || 1;
 
 const points = activeUsers
   .map((item, index) => {
     const x = chartPaddingX + (index / (activeUsers.length - 1)) * (chartWidth - chartPaddingX * 2);
     const y = chartHeight - ((item.users - minUsers) / rangeUsers) * (chartHeight - 20) - 10;
-
     return `${x},${y}`;
   })
   .join(" ");
 
-export const LineGraph = () => {
+const LineGraph = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="mb-5">
@@ -36,7 +48,6 @@ export const LineGraph = () => {
         <svg viewBox={`0 0 ${chartWidth} 220`} className="block h-auto w-full">
           {[0, 1, 2, 3].map((line) => {
             const y = 20 + line * 45;
-
             return (
               <line
                 key={line}
@@ -64,7 +75,6 @@ export const LineGraph = () => {
               chartPaddingX + (index / (activeUsers.length - 1)) * (chartWidth - chartPaddingX * 2);
             const y =
               chartHeight - ((item.users - minUsers) / rangeUsers) * (chartHeight - 20) - 10;
-
             return (
               <g key={item.day}>
                 <circle cx={x} cy={y} r="4" fill="#16a34a" />
@@ -79,3 +89,6 @@ export const LineGraph = () => {
     </div>
   );
 };
+
+export { LineGraph };
+export { LineGraph as Example };

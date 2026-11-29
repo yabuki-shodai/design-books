@@ -1,23 +1,16 @@
 "use client";
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import "./animations.css";
 
-export type MotionProps = {
-  children: ReactNode;
-  className?: string;
-  duration?: number;
-  delay?: number;
-  easing?: string;
-  distance?: number;
-  scale?: number;
-  threshold?: number;
-  once?: boolean;
-  repeat?: boolean;
-  disabled?: boolean;
-  staggerDelay?: number;
-  style?: CSSProperties;
-};
-export type MotionEffect =
+import { type ReactNode, type CSSProperties, useRef, useEffect } from "react";
+import "./motion.css";
+
+/**
+ * motion.tsx
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ * CSS: motion.css を同じ階層に配置。
+ */
+
+type MotionEffect =
   | "layer"
   | "backgroundZoom"
   | "fade"
@@ -42,7 +35,8 @@ export type MotionEffect =
   | "marquee"
   | "morph"
   | "crossfade";
-export function motionFrames(effect: MotionEffect, distance = 28, scale = 0.92): Keyframe[] {
+
+function motionFrames(effect: MotionEffect, distance = 28, scale = 0.92): Keyframe[] {
   const frames: Record<MotionEffect, Keyframe[]> = {
     layer: [
       { opacity: 0, transform: "translateY(-60px) rotateX(35deg)" },
@@ -109,8 +103,25 @@ export function motionFrames(effect: MotionEffect, distance = 28, scale = 0.92):
   };
   return frames[effect];
 }
+
+type MotionProps = {
+  children: ReactNode;
+  className?: string;
+  duration?: number;
+  delay?: number;
+  easing?: string;
+  distance?: number;
+  scale?: number;
+  threshold?: number;
+  once?: boolean;
+  repeat?: boolean;
+  disabled?: boolean;
+  staggerDelay?: number;
+  style?: CSSProperties;
+};
+
 // Enhances visible server-rendered content. No JS or reduced motion leaves readable final content.
-export function Motion({
+function Motion({
   children,
   className = "",
   effect = "up",
@@ -126,7 +137,10 @@ export function Motion({
   staggerDelay = 110,
   style,
   group = false,
-}: MotionProps & { effect?: MotionEffect; group?: boolean }) {
+}: MotionProps & {
+  effect?: MotionEffect;
+  group?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = ref.current;
@@ -220,3 +234,8 @@ export function Motion({
     </div>
   );
 }
+
+export { motionFrames };
+export { Motion };
+export type { MotionProps };
+export type { MotionEffect };

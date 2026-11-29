@@ -1,4 +1,12 @@
-export const ArticleCard = () => {
+"use client";
+
+/**
+ * 記事カード
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const ArticleCard = () => {
   return (
     <article className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white">
       <div className="h-36 bg-slate-100" />
@@ -24,3 +32,6 @@ export const ArticleCard = () => {
     </article>
   );
 };
+
+export { ArticleCard };
+export { ArticleCard as Example };
