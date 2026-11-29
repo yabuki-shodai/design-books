@@ -39,19 +39,20 @@ export const OtpInput = () => {
           </p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="grid grid-cols-6 gap-1 sm:gap-2">
           {values.map((value, index) => (
             <input
               key={index}
               ref={(element) => {
                 inputRefs.current[index] = element;
               }}
+              aria-label={`認証コード ${index + 1}桁目`}
               inputMode="numeric"
               maxLength={1}
               value={value}
               onChange={(event) => updateValue(index, event.target.value)}
               onKeyDown={(event) => handleKeyDown(index, event)}
-              className="h-12 w-12 rounded-lg border border-gray-300 text-center text-base text-gray-900 outline-none transition focus:border-blue-500"
+              className="h-12 min-w-0 w-full rounded-lg border border-gray-300 text-center text-base text-gray-900 outline-none transition focus:border-blue-500"
             />
           ))}
         </div>
