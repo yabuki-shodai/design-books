@@ -1,11 +1,22 @@
-import { ArrowUpRight, Check, ChartNoAxesCombined, Layers, ShieldCheck } from "lucide-react";
+"use client";
+
 import Image from "next/image";
-export const sampleImages = [
-  "/images/backgrounds/images.jpeg",
-  "/animations/studio.svg",
-  "/animations/teamspace.svg",
+import { Layers, ArrowUpRight, ChartNoAxesCombined, Check, ShieldCheck } from "lucide-react";
+
+/**
+ * content.tsx
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next, lucide-react。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ * サンプル画像・動画はこのGitHubリポジトリの公開URLを使用。必要に応じてpropsで差し替え。
+ */
+
+const sampleImages = [
+  "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/images/backgrounds/images.jpeg",
+  "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/animations/studio.svg",
+  "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/animations/teamspace.svg",
 ];
-export function Photo({
+
+function Photo({
   src = sampleImages[0],
   alt = "自然と働く場を表現したブランドビジュアル",
   className = "",
@@ -22,10 +33,12 @@ export function Photo({
       height={800}
       sizes="(max-width: 768px) 100vw, 70vw"
       className={`h-full w-full object-cover ${className}`}
+      unoptimized
     />
   );
 }
-export function CompanyCopy({ compact = false }: { compact?: boolean }) {
+
+function CompanyCopy({ compact = false }: { compact?: boolean }) {
   return (
     <div className="space-y-5">
       <p className="text-xs font-semibold tracking-[.18em] text-teal-800">
@@ -44,7 +57,8 @@ export function CompanyCopy({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
-export function ServiceContent({
+
+function ServiceContent({
   title = "チームの情報を、ひとつに。",
   description = "必要な情報を整理し、次のアクションまで迷わず進めます。",
 }: {
@@ -63,7 +77,8 @@ export function ServiceContent({
     </>
   );
 }
-export function ProductScreen({ tab = 0, compact = false }: { tab?: number; compact?: boolean }) {
+
+function ProductScreen({ tab = 0, compact = false }: { tab?: number; compact?: boolean }) {
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs">
@@ -114,7 +129,8 @@ export function ProductScreen({ tab = 0, compact = false }: { tab?: number; comp
     </div>
   );
 }
-export function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
+
+function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
   return (
     <div
       aria-hidden={duplicate || undefined}
@@ -128,7 +144,8 @@ export function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
     </div>
   );
 }
-export function TrustNote() {
+
+function TrustNote() {
   return (
     <p className="mb-6 flex items-center gap-2 text-xs text-slate-500">
       <ShieldCheck aria-hidden="true" size={15} />
@@ -136,3 +153,11 @@ export function TrustNote() {
     </p>
   );
 }
+
+export { Photo };
+export { CompanyCopy };
+export { ServiceContent };
+export { ProductScreen };
+export { PartnerLogos };
+export { TrustNote };
+export { sampleImages };

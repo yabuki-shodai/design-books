@@ -1,36 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 
-import { formatMinutesAndSeconds } from "./clock-utils";
+/**
+ * カウントダウンタイマー
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 const INITIAL_SECONDS = 5 * 60;
 
-export const CountdownTimer = () => {
+const padTime = (value: number) => {
+  return value.toString().padStart(2, "0");
+};
+
+const formatMinutesAndSeconds = (totalSeconds: number) => {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${padTime(minutes)}:${padTime(seconds)}`;
+};
+
+const CountdownTimer = () => {
   const [remainingSeconds, setRemainingSeconds] = useState(INITIAL_SECONDS);
   const [isRunning, setIsRunning] = useState(false);
-
   useEffect(() => {
     if (!isRunning || remainingSeconds === 0) {
       return;
     }
-
     const timerId = window.setInterval(() => {
       setRemainingSeconds((current) => {
         if (current <= 1) {
           window.clearInterval(timerId);
           return 0;
         }
-
         return current - 1;
       });
     }, 1000);
-
     return () => {
       window.clearInterval(timerId);
     };
   }, [isRunning, remainingSeconds]);
-
   return (
     <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-gray-200 bg-white px-6 py-8">
       <p className="text-sm text-gray-500">残り時間</p>
@@ -59,3 +68,6 @@ export const CountdownTimer = () => {
     </div>
   );
 };
+
+export { CountdownTimer };
+export { CountdownTimer as Example };

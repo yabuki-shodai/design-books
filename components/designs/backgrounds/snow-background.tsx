@@ -1,14 +1,19 @@
-import { BackgroundShell, type BackgroundProps } from "./background-shell";
+"use client";
 
-const snowflakes = Array.from({ length: 50 }, (_, i) => ({
-  left: `${((i * 137 + 23) % 1000) / 10}%`,
-  size: 3 + (i % 7) * 1.5,
-  delay: `-${(i * 1.37) % 15}s`,
-  duration: `${7 + (i % 9) * 1.2}s`,
-  opacity: 0.4 + (i % 6) * 0.1,
-  blur: i % 5 === 0 ? 1.5 : 0,
-  crystal: i % 6 === 0,
-}));
+import { type ReactNode } from "react";
+
+/**
+ * 雪の背景
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type BackgroundProps = {
+  children?: ReactNode;
+  className?: string;
+  contentClassName?: string;
+  emptyClassName?: string;
+};
 
 const snowBackgroundThemes = {
   morning: {
@@ -39,6 +44,41 @@ type SnowBackgroundProps = BackgroundProps & {
   timeOfDay?: keyof typeof snowBackgroundThemes;
 };
 
+type BackgroundShellProps = BackgroundProps & {
+  backgroundClassName: string;
+  childrenLayer?: ReactNode;
+};
+
+const BackgroundShell = ({
+  children,
+  className = "w-full",
+  contentClassName = "p-6",
+  emptyClassName = "h-120",
+  backgroundClassName,
+  childrenLayer,
+}: BackgroundShellProps) => {
+  return (
+    <div className={`${backgroundClassName} ${className}`}>
+      {childrenLayer}
+      {children ? (
+        <div className={`relative z-10 ${contentClassName}`}>{children}</div>
+      ) : (
+        <div className={emptyClassName} />
+      )}
+    </div>
+  );
+};
+
+const snowflakes = Array.from({ length: 50 }, (_, i) => ({
+  left: `${((i * 137 + 23) % 1000) / 10}%`,
+  size: 3 + (i % 7) * 1.5,
+  delay: `-${(i * 1.37) % 15}s`,
+  duration: `${7 + (i % 9) * 1.2}s`,
+  opacity: 0.4 + (i % 6) * 0.1,
+  blur: i % 5 === 0 ? 1.5 : 0,
+  crystal: i % 6 === 0,
+}));
+
 const SnowCrystal = () => {
   return (
     <svg
@@ -61,14 +101,13 @@ const SnowCrystal = () => {
   );
 };
 
-export const SnowBackground = ({
+const SnowBackground = ({
   children,
   className = "w-full",
   contentClassName = "p-6",
   timeOfDay = "day",
 }: SnowBackgroundProps) => {
   const theme = snowBackgroundThemes[timeOfDay];
-
   return (
     <>
       <style>{`
@@ -154,3 +193,6 @@ export const SnowBackground = ({
     </>
   );
 };
+
+export { SnowBackground };
+export { SnowBackground as Example };

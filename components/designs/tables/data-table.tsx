@@ -1,17 +1,51 @@
-import { Fragment, type ReactNode } from "react";
-import type { TableColumn, TableProps, TableRecord } from "./table-types";
+"use client";
+
+import { type ReactNode, Fragment } from "react";
+
+/**
+ * data-table.tsx
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type TableRecord = {
+  id: string;
+};
+
+type TableColumn<T> = {
+  key: string;
+  label: string;
+  value: (row: T) => string | number;
+  render?: (row: T) => ReactNode;
+  header?: ReactNode;
+  align?: "left" | "center" | "right";
+  rowHeader?: boolean;
+};
+
+type TableProps<T extends TableRecord> = {
+  rows: readonly T[];
+  columns: readonly TableColumn<T>[];
+  label: string;
+  className?: string;
+};
 
 type DataTableProps<T extends TableRecord> = TableProps<T> & {
   variant?: "plain" | "striped" | "bordered" | "hover" | "compact";
   stickyHeader?: boolean;
   stickyColumn?: boolean;
-  sort?: { key: string; direction: "ascending" | "descending" } | null;
+  sort?: {
+    key: string;
+    direction: "ascending" | "descending";
+  } | null;
   renderHeader?: (column: TableColumn<T>) => ReactNode;
-  details?: (row: T) => { id: string; content: ReactNode } | null;
+  details?: (row: T) => {
+    id: string;
+    content: ReactNode;
+  } | null;
   footer?: ReactNode;
 };
 
-export function DataTable<T extends TableRecord>({
+function DataTable<T extends TableRecord>({
   rows,
   columns,
   label,
@@ -33,7 +67,6 @@ export function DataTable<T extends TableRecord>({
       : column.align === "center"
         ? "text-center"
         : "text-left";
-
   return (
     <div
       className={`w-full overflow-auto rounded-lg border border-neutral-200 bg-white ${stickyHeader ? "max-h-80" : ""} ${className}`}
@@ -101,3 +134,5 @@ export function DataTable<T extends TableRecord>({
     </div>
   );
 }
+
+export { DataTable };

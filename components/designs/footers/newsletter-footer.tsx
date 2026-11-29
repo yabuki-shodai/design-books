@@ -1,16 +1,76 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
-import type { ReactNode } from "react";
+import { type ReactNode, useState, useId, type FormEvent } from "react";
 
-type FooterLink = { label: string; href: string };
+/**
+ * ニュースレターフッター
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
-function NewsletterSignup() {
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type Props = {
+  onSubscribe?: (email: string) => void | Promise<void>;
+  brand?: ReactNode;
+  brandHref?: string;
+  links?: readonly FooterLink[];
+  copyright?: string;
+  className?: string;
+};
+
+const footerLinkClass =
+  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
+
+function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: string }) {
+  return (
+    <a
+      href={href}
+      className={`inline-block text-xl font-semibold tracking-tight ${footerLinkClass}`}
+    >
+      {children}
+    </a>
+  );
+}
+
+function FooterLinks({
+  links,
+  label = "フッターナビゲーション",
+  className = "",
+}: {
+  links: readonly FooterLink[];
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <nav aria-label={label}>
+      <ul className={`flex flex-wrap gap-x-6 gap-y-3 text-sm ${className}`}>
+        {links.map((link) => (
+          <li key={`${link.href}-${link.label}`}>
+            <a href={link.href} className={footerLinkClass}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function NewsletterSignup({
+  onSubscribe,
+}: {
+  onSubscribe?: (email: string) => void | Promise<void>;
+}) {
+  const [pending, setPending] = useState(false);
   const id = useId();
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [confirmed, setConfirmed] = useState(false);
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const value = email.trim();
     const errorMessage = !value
@@ -19,7 +79,17 @@ function NewsletterSignup() {
         ? ""
         : "メールアドレスの形式を確認してください。";
     setError(errorMessage);
-    setConfirmed(!errorMessage);
+    if (!errorMessage && !pending) {
+      setPending(true);
+      try {
+        await onSubscribe?.(value);
+        setConfirmed(true);
+      } catch {
+        setError("登録できませんでした。もう一度お試しください。");
+      } finally {
+        setPending(false);
+      }
+    }
     if (errorMessage)
       (event.currentTarget.elements.namedItem("email") as HTMLInputElement)?.focus();
   }
@@ -47,6 +117,7 @@ function NewsletterSignup() {
         />
         <button
           type="submit"
+          disabled={pending}
           className="rounded-md bg-neutral-900 px-5 py-3 text-sm font-medium text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
         >
           登録する
@@ -58,48 +129,12 @@ function NewsletterSignup() {
             {error}
           </p>
         ) : confirmed ? (
-          <p className="text-emerald-700">メールアドレスを確認しました。</p>
+          <p className="text-emerald-700">
+            {onSubscribe ? "登録しました。" : "メールアドレスを確認しました。"}
+          </p>
         ) : null}
       </div>
     </form>
-  );
-}
-
-function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: string }) {
-  return (
-    <a
-      href={href}
-      className={`inline-block text-xl font-semibold tracking-tight ${footerLinkClass}`}
-    >
-      {children}
-    </a>
-  );
-}
-
-const footerLinkClass =
-  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
-
-function FooterLinks({
-  links,
-  label = "フッターナビゲーション",
-  className = "",
-}: {
-  links: readonly FooterLink[];
-  label?: string;
-  className?: string;
-}) {
-  return (
-    <nav aria-label={label}>
-      <ul className={`flex flex-wrap gap-x-6 gap-y-3 text-sm ${className}`}>
-        {links.map((link) => (
-          <li key={`${link.href}-${link.label}`}>
-            <a href={link.href} className={footerLinkClass}>
-              {link.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   );
 }
 
@@ -112,15 +147,8 @@ function FooterBottom({ copyright, links }: { copyright: string; links?: readonl
   );
 }
 
-type Props = {
-  brand?: ReactNode;
-  brandHref?: string;
-  links?: readonly FooterLink[];
-  copyright?: string;
-  className?: string;
-};
-
-export function NewsletterFooter({
+function NewsletterFooter({
+  onSubscribe,
   brand = "SDIBlog",
   brandHref = "/",
   links = [
@@ -150,10 +178,27 @@ export function NewsletterFooter({
             <FooterBrand href={brandHref}>{brand}</FooterBrand>
             <FooterLinks links={links} />
           </div>
-          <NewsletterSignup />
+          <NewsletterSignup onSubscribe={onSubscribe} />
         </div>
         <FooterBottom copyright={copyright} />
       </div>
     </footer>
   );
 }
+
+function FooterPreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh w-full flex-col justify-end bg-white [[inert]_&]:min-h-0">
+      {children}
+    </div>
+  );
+}
+
+const NewsletterFooterPreview = () => (
+  <FooterPreviewFrame>
+    <NewsletterFooter />
+  </FooterPreviewFrame>
+);
+
+export { NewsletterFooter };
+export { NewsletterFooterPreview as Example };

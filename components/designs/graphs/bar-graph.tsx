@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 棒グラフ
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const monthlySales = [
   { month: "1月", amount: 124 },
   { month: "2月", amount: 138 },
@@ -9,7 +17,7 @@ const monthlySales = [
 
 const maxAmount = Math.max(...monthlySales.map((item) => item.amount));
 
-export const BarGraph = () => {
+const BarGraph = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="mb-5 flex items-end justify-between gap-4">
@@ -37,3 +45,6 @@ export const BarGraph = () => {
     </div>
   );
 };
+
+export { BarGraph };
+export { BarGraph as Example };

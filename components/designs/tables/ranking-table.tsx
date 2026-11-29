@@ -1,7 +1,22 @@
-export function RankingTable({
+"use client";
+
+import { type ReactNode } from "react";
+
+/**
+ * ランキングテーブル
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function RankingTable({
   rows,
 }: {
-  rows: readonly { id: string; name: string; score: number; change: number }[];
+  rows: readonly {
+    id: string;
+    name: string;
+    score: number;
+    change: number;
+  }[];
 }) {
   return (
     <div className="w-full overflow-x-auto rounded-lg border border-neutral-200 bg-white">
@@ -48,3 +63,27 @@ export function RankingTable({
     </div>
   );
 }
+
+function TablePreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full min-w-0 max-w-6xl p-4 sm:p-8 print:max-w-none print:p-0">
+      {children}
+    </div>
+  );
+}
+
+const RankingTablePreview = () => (
+  <TablePreviewFrame>
+    <RankingTable
+      rows={[
+        { id: "r1", name: "レザーショルダーバッグ", score: 428000, change: 12 },
+        { id: "r2", name: "リネンシャツ", score: 315000, change: 8 },
+        { id: "r3", name: "キャンバストート", score: 186000, change: -3 },
+        { id: "r4", name: "コットンポーチ", score: 92000, change: 5 },
+      ]}
+    />
+  </TablePreviewFrame>
+);
+
+export { RankingTable };
+export { RankingTablePreview as Example };

@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 予約フロータイムライン
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const reservationSteps = [
   { title: "日時選択", description: "空き枠を選択します。", state: "done" },
   { title: "お客様情報入力", description: "名前と連絡先を入力します。", state: "done" },
@@ -11,13 +19,12 @@ const getStateClassName = (state: string) => {
   return "bg-gray-300";
 };
 
-export const ReservationFlowTimeline = () => {
+const ReservationFlowTimeline = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="space-y-5">
         {reservationSteps.map((step, index) => {
           const isLast = index === reservationSteps.length - 1;
-
           return (
             <div key={step.title} className="flex gap-4">
               <div className="flex flex-col items-center">
@@ -39,3 +46,6 @@ export const ReservationFlowTimeline = () => {
     </div>
   );
 };
+
+export { ReservationFlowTimeline };
+export { ReservationFlowTimeline as Example };

@@ -1,7 +1,34 @@
-import type { ReactNode } from "react";
+"use client";
 
-type FooterLink = { label: string; href: string };
-type FooterLinkGroup = { title: string; links: readonly FooterLink[] };
+import { type ReactNode } from "react";
+
+/**
+ * 3カラムフッター
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type FooterLinkGroup = {
+  title: string;
+  links: readonly FooterLink[];
+};
+
+type Props = {
+  brand?: ReactNode;
+  brandHref?: string;
+  links?: readonly FooterLink[];
+  copyright?: string;
+  className?: string;
+  groups?: readonly FooterLinkGroup[];
+};
+
+const footerLinkClass =
+  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
 function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: string }) {
   return (
@@ -13,9 +40,6 @@ function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: str
     </a>
   );
 }
-
-const footerLinkClass =
-  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
 function FooterGroups({
   groups,
@@ -44,15 +68,6 @@ function FooterGroups({
   );
 }
 
-function FooterBottom({ copyright, links }: { copyright: string; links?: readonly FooterLink[] }) {
-  return (
-    <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-current/15 pt-6 text-xs opacity-75">
-      <small className="text-xs">{copyright}</small>
-      {links && <FooterLinks links={links} label="法的情報" />}
-    </div>
-  );
-}
-
 function FooterLinks({
   links,
   label = "フッターナビゲーション",
@@ -77,16 +92,16 @@ function FooterLinks({
   );
 }
 
-type Props = {
-  brand?: ReactNode;
-  brandHref?: string;
-  links?: readonly FooterLink[];
-  copyright?: string;
-  className?: string;
-  groups?: readonly FooterLinkGroup[];
-};
+function FooterBottom({ copyright, links }: { copyright: string; links?: readonly FooterLink[] }) {
+  return (
+    <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-current/15 pt-6 text-xs opacity-75">
+      <small className="text-xs">{copyright}</small>
+      {links && <FooterLinks links={links} label="法的情報" />}
+    </div>
+  );
+}
 
-export function ThreeColumnFooter({
+function ThreeColumnFooter({
   brand = "SDIBlog",
   brandHref = "/",
   groups = [
@@ -171,3 +186,20 @@ export function ThreeColumnFooter({
     </footer>
   );
 }
+
+function FooterPreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh w-full flex-col justify-end bg-white [[inert]_&]:min-h-0">
+      {children}
+    </div>
+  );
+}
+
+const ThreeColumnFooterPreview = () => (
+  <FooterPreviewFrame>
+    <ThreeColumnFooter />
+  </FooterPreviewFrame>
+);
+
+export { ThreeColumnFooter };
+export { ThreeColumnFooterPreview as Example };

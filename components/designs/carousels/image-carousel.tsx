@@ -1,9 +1,15 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import Image from "next/image";
 import { useState } from "react";
-import { carouselIndex } from "./carousel-position";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+/**
+ * 画像カルーセル
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next, lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ * サンプル画像・動画はこのGitHubリポジトリの公開URLを使用。必要に応じてpropsで差し替え。
+ */
 
 type ImageCarouselItem = {
   id: number;
@@ -17,34 +23,40 @@ const imageCarouselItems: ImageCarouselItem[] = [
     id: 1,
     title: "コーポレートサイト案",
     description: "事業紹介と導入事例を中心に構成したトップページ案です。",
-    imageSrc: "/carousels/office-1.svg",
+    imageSrc:
+      "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/carousels/office-1.svg",
   },
   {
     id: 2,
     title: "採用ページ案",
     description: "募集要項とカルチャー紹介をまとめた採用ページ案です。",
-    imageSrc: "/carousels/office-2.svg",
+    imageSrc:
+      "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/carousels/office-2.svg",
   },
   {
     id: 3,
     title: "サービス紹介案",
     description: "プロダクト紹介と問い合わせ導線を整理した構成です。",
-    imageSrc: "/carousels/office-3.svg",
+    imageSrc:
+      "https://raw.githubusercontent.com/yabuki-shodai/design-books/main/public/carousels/office-3.svg",
   },
 ];
 
-export const ImageCarousel = () => {
+function carouselIndex(index: number, count: number, loop = true) {
+  if (count <= 0) return 0;
+  const value = Number.isFinite(index) ? Math.trunc(index) : 0;
+  return loop ? ((value % count) + count) % count : Math.max(0, Math.min(count - 1, value));
+}
+
+const ImageCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const currentItem = imageCarouselItems[currentIndex];
-
   const goToPrevious = () => {
     setCurrentIndex((current) => carouselIndex(current - 1, imageCarouselItems.length));
   };
-
   const goToNext = () => {
     setCurrentIndex((current) => carouselIndex(current + 1, imageCarouselItems.length));
   };
-
   return (
     <div className="w-full space-y-4">
       <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
@@ -55,6 +67,7 @@ export const ImageCarousel = () => {
             fill
             className="object-cover"
             sizes="(max-width: 768px) 100vw, 640px"
+            unoptimized
           />
         </div>
 
@@ -75,9 +88,7 @@ export const ImageCarousel = () => {
               type="button"
               onClick={() => setCurrentIndex(index)}
               aria-label={`${item.title}を表示`}
-              className={`h-2.5 rounded-full transition ${
-                index === currentIndex ? "w-6 bg-gray-900" : "w-2.5 bg-gray-300"
-              }`}
+              className={`h-2.5 rounded-full transition ${index === currentIndex ? "w-6 bg-gray-900" : "w-2.5 bg-gray-300"}`}
             />
           ))}
         </div>
@@ -104,3 +115,6 @@ export const ImageCarousel = () => {
     </div>
   );
 };
+
+export { ImageCarousel };
+export { ImageCarousel as Example };

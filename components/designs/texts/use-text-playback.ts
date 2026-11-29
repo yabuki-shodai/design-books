@@ -1,8 +1,15 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+
+import { useRef, useState, useEffect } from "react";
+
+/**
+ * use-text-playback.ts
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 // Inert gallery samples never create observers or visibility listeners.
-export function useTextPlayback(playing = true) {
+function useTextPlayback(playing = true) {
   const ref = useRef<HTMLSpanElement>(null);
   const [activity, setActivity] = useState({ enabled: false, visible: false });
   useEffect(() => {
@@ -37,3 +44,5 @@ export function useTextPlayback(playing = true) {
     running: playing && activity.enabled && activity.visible,
   };
 }
+
+export { useTextPlayback };

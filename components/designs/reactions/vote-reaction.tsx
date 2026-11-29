@@ -2,16 +2,20 @@
 
 import { useState } from "react";
 
+/**
+ * 投票リアクション
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const voteOptions = ["良かった", "ふつう", "改善してほしい"] as const;
 
-export const VoteReaction = () => {
+const VoteReaction = () => {
   const [selectedVote, setSelectedVote] = useState<(typeof voteOptions)[number] | null>("良かった");
-
   return (
     <div className="flex w-full flex-wrap items-center justify-center gap-3">
       {voteOptions.map((option) => {
         const isSelected = selectedVote === option;
-
         return (
           <button
             key={option}
@@ -30,3 +34,6 @@ export const VoteReaction = () => {
     </div>
   );
 };
+
+export { VoteReaction };
+export { VoteReaction as Example };

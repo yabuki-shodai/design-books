@@ -1,12 +1,26 @@
-import Link from "next/link";
+"use client";
+
+import { type ReactNode } from "react";
 import { FileQuestion } from "lucide-react";
-import type { ReactNode } from "react";
-export function NotFoundState({
+import Link from "next/link";
+
+/**
+ * 404エラー
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react, next。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function NotFoundState({
   title = "ページが見つかりません",
   message = "URLが変更されたか、ページが削除された可能性があります。",
   action,
   className = "",
-}: { title?: ReactNode; message?: ReactNode; action?: ReactNode; className?: string } = {}) {
+}: {
+  title?: ReactNode;
+  message?: ReactNode;
+  action?: ReactNode;
+  className?: string;
+} = {}) {
   return (
     <section
       role="status"
@@ -35,3 +49,16 @@ export function NotFoundState({
     </section>
   );
 }
+
+function NotFoundStatePreview() {
+  return (
+    <div className="relative isolate w-full max-w-2xl space-y-4 p-1">
+      <div className="">
+        <NotFoundState />
+      </div>
+    </div>
+  );
+}
+
+export { NotFoundState };
+export { NotFoundStatePreview as Example };

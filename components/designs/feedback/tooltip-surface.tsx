@@ -1,6 +1,14 @@
 "use client";
-import { useId, useState, type ReactNode } from "react";
-export function TooltipSurface({
+
+import { type ReactNode, useId, useState } from "react";
+
+/**
+ * tooltip-surface.tsx
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function TooltipSurface({
   label,
   children,
   className = "",
@@ -38,3 +46,5 @@ export function TooltipSurface({
     </span>
   );
 }
+
+export { TooltipSurface };

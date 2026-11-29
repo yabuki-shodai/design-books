@@ -1,6 +1,14 @@
-import type { CSSProperties, ReactNode } from "react";
+"use client";
 
-export type TextProps = {
+import { type ReactNode, type CSSProperties } from "react";
+
+/**
+ * text-props.ts
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type TextProps = {
   children?: ReactNode;
   className?: string;
   fontSize?: CSSProperties["fontSize"];
@@ -11,7 +19,7 @@ export type TextProps = {
   style?: CSSProperties;
 };
 
-export function textStyle({ fontSize, fontWeight, color, align, style }: TextProps): CSSProperties {
+function textStyle({ fontSize, fontWeight, color, align, style }: TextProps): CSSProperties {
   return {
     ...(fontSize !== undefined && { fontSize }),
     ...(fontWeight !== undefined && { fontWeight }),
@@ -21,6 +29,14 @@ export function textStyle({ fontSize, fontWeight, color, align, style }: TextPro
   };
 }
 
-export type HeadingProps = TextProps & { level?: 1 | 2 | 3 | 4 | 5 | 6 };
-export const headingClass =
+type HeadingProps = TextProps & {
+  level?: 1 | 2 | 3 | 4 | 5 | 6;
+};
+
+const headingClass =
   "min-w-0 text-3xl font-bold leading-snug tracking-tight [overflow-wrap:anywhere] [text-wrap:pretty]";
+
+export { textStyle };
+export type { TextProps };
+export type { HeadingProps };
+export { headingClass };

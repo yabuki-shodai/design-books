@@ -1,7 +1,18 @@
-import type { ReactNode } from "react";
+"use client";
 
-export type TableRecord = { id: string };
-export type TableColumn<T> = {
+import { type ReactNode } from "react";
+
+/**
+ * table-types.ts
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type TableRecord = {
+  id: string;
+};
+
+type TableColumn<T> = {
   key: string;
   label: string;
   value: (row: T) => string | number;
@@ -11,9 +22,13 @@ export type TableColumn<T> = {
   rowHeader?: boolean;
 };
 
-export type TableProps<T extends TableRecord> = {
+type TableProps<T extends TableRecord> = {
   rows: readonly T[];
   columns: readonly TableColumn<T>[];
   label: string;
   className?: string;
 };
+
+export type { TableRecord };
+export type { TableColumn };
+export type { TableProps };

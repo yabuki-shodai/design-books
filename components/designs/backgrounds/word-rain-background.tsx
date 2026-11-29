@@ -1,5 +1,44 @@
-import type { CSSProperties } from "react";
-import { BackgroundShell, type BackgroundProps } from "./background-shell";
+"use client";
+
+import { type ReactNode, type CSSProperties } from "react";
+
+/**
+ * 文字の雨の背景
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type BackgroundProps = {
+  children?: ReactNode;
+  className?: string;
+  contentClassName?: string;
+  emptyClassName?: string;
+};
+
+type BackgroundShellProps = BackgroundProps & {
+  backgroundClassName: string;
+  childrenLayer?: ReactNode;
+};
+
+const BackgroundShell = ({
+  children,
+  className = "w-full",
+  contentClassName = "p-6",
+  emptyClassName = "h-120",
+  backgroundClassName,
+  childrenLayer,
+}: BackgroundShellProps) => {
+  return (
+    <div className={`${backgroundClassName} ${className}`}>
+      {childrenLayer}
+      {children ? (
+        <div className={`relative z-10 ${contentClassName}`}>{children}</div>
+      ) : (
+        <div className={emptyClassName} />
+      )}
+    </div>
+  );
+};
 
 const words = [
   "わくわく",
@@ -79,7 +118,7 @@ const fallingWords = Array.from({ length: 24 }, (_, index) => ({
   blur: index % 5 === 0 ? "1.5px" : "0px",
 }));
 
-export const WordRainBackground = ({
+const WordRainBackground = ({
   children,
   className = "w-full",
   contentClassName = "p-6",
@@ -168,3 +207,6 @@ export const WordRainBackground = ({
     </>
   );
 };
+
+export { WordRainBackground };
+export { WordRainBackground as Example };

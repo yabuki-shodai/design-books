@@ -1,9 +1,24 @@
-export function ScheduleTable({
+"use client";
+
+import { type ReactNode } from "react";
+
+/**
+ * スケジュールテーブル
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function ScheduleTable({
   dates,
   rows,
 }: {
   dates: readonly string[];
-  rows: readonly { id: string; task: string; owner: string; days: readonly string[] }[];
+  rows: readonly {
+    id: string;
+    task: string;
+    owner: string;
+    days: readonly string[];
+  }[];
 }) {
   return (
     <div className="w-full overflow-x-auto rounded-lg border border-neutral-200 bg-white">
@@ -48,3 +63,37 @@ export function ScheduleTable({
     </div>
   );
 }
+
+function TablePreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="mx-auto w-full min-w-0 max-w-6xl p-4 sm:p-8 print:max-w-none print:p-0">
+      {children}
+    </div>
+  );
+}
+
+const ScheduleTablePreview = () => (
+  <TablePreviewFrame>
+    <ScheduleTable
+      dates={["11/23（月）", "11/24（火）", "11/25（水）", "11/26（木）", "11/27（金）"]}
+      rows={[
+        {
+          id: "s1",
+          task: "画面設計",
+          owner: "山田 花子",
+          days: ["設計", "設計", "レビュー", "", ""],
+        },
+        {
+          id: "s2",
+          task: "フロントエンド実装",
+          owner: "佐藤 健",
+          days: ["", "", "実装", "実装", "確認"],
+        },
+        { id: "s3", task: "受け入れ確認", owner: "鈴木 美咲", days: ["", "", "", "準備", "実施"] },
+      ]}
+    />
+  </TablePreviewFrame>
+);
+
+export { ScheduleTable };
+export { ScheduleTablePreview as Example };

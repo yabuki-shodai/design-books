@@ -1,4 +1,16 @@
-export const ProductCard = () => {
+"use client";
+
+/**
+ * 商品カード
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const ProductCard = ({
+  onAction,
+}: {
+  onAction?: (action: string) => void;
+} = {}) => {
   return (
     <article className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white">
       <div className="h-40 bg-gray-100" />
@@ -18,6 +30,7 @@ export const ProductCard = () => {
           <p className="text-lg font-semibold text-gray-900">¥12,800</p>
           <button
             type="button"
+            onClick={() => onAction?.("カートに入れる")}
             className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
           >
             カートに入れる
@@ -27,3 +40,6 @@ export const ProductCard = () => {
     </article>
   );
 };
+
+export { ProductCard };
+export { ProductCard as Example };

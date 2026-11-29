@@ -1,10 +1,18 @@
+"use client";
+
+/**
+ * 基本テーブル
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const rows = [
   { name: "山田 花子", department: "営業部", updatedAt: "2026/03/29" },
   { name: "佐藤 健", department: "開発部", updatedAt: "2026/03/28" },
   { name: "鈴木 美咲", department: "カスタマーサポート", updatedAt: "2026/03/27" },
 ] as const;
 
-export const BasicTable = () => {
+const BasicTable = () => {
   return (
     <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white">
       <table className="w-full text-left text-sm text-gray-600">
@@ -28,3 +36,6 @@ export const BasicTable = () => {
     </div>
   );
 };
+
+export { BasicTable };
+export { BasicTable as Example };

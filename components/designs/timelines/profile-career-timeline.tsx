@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 職歴タイムライン
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const careers = [
   {
     period: "2021 - 2022",
@@ -19,13 +27,12 @@ const careers = [
   },
 ] as const;
 
-export const ProfileCareerTimeline = () => {
+const ProfileCareerTimeline = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="space-y-6">
         {careers.map((career, index) => {
           const isLast = index === careers.length - 1;
-
           return (
             <div key={career.period} className="grid gap-3 md:grid-cols-[9rem_1fr]">
               <div className="text-sm font-medium text-gray-500">{career.period}</div>
@@ -47,3 +54,6 @@ export const ProfileCareerTimeline = () => {
     </div>
   );
 };
+
+export { ProfileCareerTimeline };
+export { ProfileCareerTimeline as Example };

@@ -1,13 +1,31 @@
+"use client";
+
+import { useState, useId } from "react";
 import Link from "next/link";
 
-const navigationItems = [
+/**
+ * ヘッダー3
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const defaultNavigationItems = [
   { href: "/company", label: "企業情報" },
   { href: "/service", label: "事業内容" },
   { href: "/news", label: "ニュース" },
   { href: "/recruit", label: "採用情報" },
 ];
 
-export const Header3 = () => {
+const Header3 = ({
+  items = defaultNavigationItems,
+}: {
+  items?: {
+    href: string;
+    label: string;
+  }[];
+} = {}) => {
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
   return (
     <header className="w-full border border-gray-200 bg-white px-6 py-5">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -19,15 +37,26 @@ export const Header3 = () => {
           <button
             type="button"
             className="inline-flex h-9 items-center justify-center rounded-md border border-gray-200 px-3 text-sm text-gray-700 transition hover:bg-gray-50 lg:hidden"
+            aria-expanded={open}
+            aria-controls={menuId}
+            onClick={() => setOpen((value) => !value)}
           >
             メニュー
           </button>
         </div>
 
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8">
-          <nav className="hidden items-center gap-6 text-sm text-gray-600 lg:flex">
-            {navigationItems.map((item) => (
-              <Link key={item.href} href={item.href} className="transition hover:text-gray-900">
+          <nav
+            id={menuId}
+            className={`${open ? "flex" : "hidden"} items-center gap-6 text-sm text-gray-600 lg:flex`}
+          >
+            {items.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="transition hover:text-gray-900"
+              >
                 {item.label}
               </Link>
             ))}
@@ -52,3 +81,6 @@ export const Header3 = () => {
     </header>
   );
 };
+
+export { Header3 };
+export { Header3 as Example };

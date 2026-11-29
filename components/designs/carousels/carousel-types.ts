@@ -1,13 +1,25 @@
-import type { ReactNode } from "react";
+"use client";
 
-export type CarouselSlide = {
+import { type ReactNode } from "react";
+
+/**
+ * carousel-types.ts
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type CarouselSlide = {
   id: string;
   label: string;
   content: ReactNode;
-  thumbnail?: { src: string; alt: string };
+  thumbnail?: {
+    src: string;
+    alt: string;
+  };
   thumbnailContent?: ReactNode;
 };
-export type CarouselProps = {
+
+type CarouselProps = {
   slides?: readonly CarouselSlide[];
   initialSlide?: number;
   slidesToShow?: number;
@@ -22,5 +34,9 @@ export type CarouselProps = {
   className?: string;
   label?: string;
 };
-export type CarouselNavigation =
-  "arrows" | "dots" | "progress" | "pagination" | "thumbnails" | "none";
+
+type CarouselNavigation = "arrows" | "dots" | "progress" | "pagination" | "thumbnails" | "none";
+
+export type { CarouselSlide };
+export type { CarouselProps };
+export type { CarouselNavigation };

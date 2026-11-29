@@ -1,4 +1,12 @@
-export const TwoRowFooter = () => {
+"use client";
+
+/**
+ * 上下2段フッター
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const TwoRowFooter = () => {
   return (
     <footer className="w-full border border-gray-200 bg-white px-5 py-4 shadow-sm">
       <div className="flex items-center justify-between gap-4 border-b border-gray-100 pb-3">
@@ -20,3 +28,6 @@ export const TwoRowFooter = () => {
     </footer>
   );
 };
+
+export { TwoRowFooter };
+export { TwoRowFooter as Example };

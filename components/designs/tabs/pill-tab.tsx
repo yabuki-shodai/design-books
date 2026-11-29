@@ -2,16 +2,21 @@
 
 import { useState } from "react";
 
+/**
+ * ピルタブ
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const tabs = [
   { id: "all", label: "すべて", content: "全ての項目を表示しています。" },
   { id: "unread", label: "未読", content: "まだ確認していない項目を表示しています。" },
   { id: "important", label: "重要", content: "重要に設定した項目を表示しています。" },
 ] as const;
 
-export const PillTab = () => {
+const PillTab = () => {
   const [activeTabId, setActiveTabId] = useState<(typeof tabs)[number]["id"]>("all");
   const activeTab = tabs.find((tab) => tab.id === activeTabId) ?? tabs[0];
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
       <div
@@ -21,7 +26,6 @@ export const PillTab = () => {
       >
         {tabs.map((tab) => {
           const isActive = tab.id === activeTab.id;
-
           return (
             <button
               key={tab.id}
@@ -45,3 +49,6 @@ export const PillTab = () => {
     </div>
   );
 };
+
+export { PillTab };
+export { PillTab as Example };

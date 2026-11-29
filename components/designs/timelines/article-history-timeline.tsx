@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 記事履歴タイムライン
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const articles = [
   { year: "2022", title: "サービス公開", description: "予約受付機能を公開しました。" },
   { year: "2023", title: "会員機能を追加", description: "マイページと履歴確認に対応しました。" },
@@ -9,13 +17,12 @@ const articles = [
   { year: "2025", title: "アプリ版を公開", description: "通知確認と予約変更に対応しました。" },
 ] as const;
 
-export const ArticleHistoryTimeline = () => {
+const ArticleHistoryTimeline = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="space-y-5">
         {articles.map((article, index) => {
           const isLast = index === articles.length - 1;
-
           return (
             <div key={article.year} className="flex gap-5">
               <div className="w-14 text-sm font-semibold text-gray-400">{article.year}</div>
@@ -36,3 +43,6 @@ export const ArticleHistoryTimeline = () => {
     </div>
   );
 };
+
+export { ArticleHistoryTimeline };
+export { ArticleHistoryTimeline as Example };

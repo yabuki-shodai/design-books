@@ -2,6 +2,12 @@
 
 import { useState } from "react";
 
+/**
+ * 購入ステッパー
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const steps = [
   { id: 1, title: "カート" },
   { id: 2, title: "お届け先" },
@@ -9,16 +15,14 @@ const steps = [
   { id: 4, title: "完了" },
 ] as const;
 
-export const PurchaseStepper = () => {
+const PurchaseStepper = () => {
   const [currentStep, setCurrentStep] = useState(3);
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="grid gap-3 md:grid-cols-4">
         {steps.map((step) => {
           const isDone = step.id < currentStep;
           const isCurrent = step.id === currentStep;
-
           return (
             <div
               key={step.id}
@@ -32,9 +36,7 @@ export const PurchaseStepper = () => {
             >
               <p className="text-xs text-gray-500">STEP {step.id}</p>
               <p
-                className={`mt-1 text-sm ${
-                  isCurrent || isDone ? "font-medium text-gray-900" : "text-gray-500"
-                }`}
+                className={`mt-1 text-sm ${isCurrent || isDone ? "font-medium text-gray-900" : "text-gray-500"}`}
               >
                 {step.title}
               </p>
@@ -62,3 +64,6 @@ export const PurchaseStepper = () => {
     </div>
   );
 };
+
+export { PurchaseStepper };
+export { PurchaseStepper as Example };

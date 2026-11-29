@@ -1,4 +1,12 @@
+"use client";
+
 import Link from "next/link";
+
+/**
+ * ヘッダー4
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 const navigationItems = [
   { href: "/service", label: "サービス" },
@@ -6,7 +14,7 @@ const navigationItems = [
   { href: "/company", label: "会社情報" },
 ];
 
-export const Header4 = () => {
+const Header4 = () => {
   return (
     <header className="w-full bg-transparent py-2 px-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
@@ -40,3 +48,6 @@ export const Header4 = () => {
     </header>
   );
 };
+
+export { Header4 };
+export { Header4 as Example };

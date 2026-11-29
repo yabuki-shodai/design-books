@@ -1,4 +1,16 @@
-export const ProfileCard = () => {
+"use client";
+
+/**
+ * プロフィールカード
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const ProfileCard = ({
+  onAction,
+}: {
+  onAction?: (action: string) => void;
+} = {}) => {
   return (
     <article className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="flex items-start gap-4">
@@ -18,6 +30,7 @@ export const ProfileCard = () => {
 
           <button
             type="button"
+            onClick={() => onAction?.("プロフィールを見る")}
             className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm text-gray-700 transition hover:bg-gray-50"
           >
             プロフィールを見る
@@ -27,3 +40,6 @@ export const ProfileCard = () => {
     </article>
   );
 };
+
+export { ProfileCard };
+export { ProfileCard as Example };

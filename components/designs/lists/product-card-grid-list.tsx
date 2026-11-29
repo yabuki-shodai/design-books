@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 商品カードグリッドリスト
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const products = [
   {
     name: "リネンブレンドシャツ",
@@ -37,7 +45,11 @@ const getStatusClassName = (status: string) => {
   return "bg-blue-50 text-blue-700";
 };
 
-export const ProductCardGridList = () => {
+const ProductCardGridList = ({
+  onAction,
+}: {
+  onAction?: (action: string) => void;
+} = {}) => {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
       {products.map((product, index) => (
@@ -67,6 +79,7 @@ export const ProductCardGridList = () => {
               <p className="text-lg font-semibold text-gray-900">{product.price}</p>
               <button
                 type="button"
+                onClick={() => onAction?.("カートに入れる")}
                 className="rounded-lg bg-gray-900 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-gray-700"
               >
                 カートに入れる
@@ -78,3 +91,6 @@ export const ProductCardGridList = () => {
     </div>
   );
 };
+
+export { ProductCardGridList };
+export { ProductCardGridList as Example };

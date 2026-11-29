@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 商品テーブル
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const products = [
   {
     sku: "SKU-10021",
@@ -22,7 +30,7 @@ const products = [
   },
 ] as const;
 
-export const ProductTable = () => {
+const ProductTable = () => {
   return (
     <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white">
       <table className="w-full text-left text-sm text-gray-600">
@@ -50,3 +58,6 @@ export const ProductTable = () => {
     </div>
   );
 };
+
+export { ProductTable };
+export { ProductTable as Example };

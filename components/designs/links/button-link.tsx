@@ -1,6 +1,14 @@
+"use client";
+
 import Link from "next/link";
 
-export const ButtonLink = () => {
+/**
+ * ボタン型リンク
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: next。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const ButtonLink = () => {
   return (
     <Link
       href="#"
@@ -10,3 +18,6 @@ export const ButtonLink = () => {
     </Link>
   );
 };
+
+export { ButtonLink };
+export { ButtonLink as Example };

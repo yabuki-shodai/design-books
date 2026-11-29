@@ -1,4 +1,25 @@
-type FooterLink = { label: string; href: string };
+"use client";
+
+import { type ReactNode } from "react";
+
+/**
+ * 大きなロゴのフッター
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type Props = {
+  links?: readonly FooterLink[];
+  copyright?: string;
+  className?: string;
+  brandHref?: string;
+  brandText?: string;
+};
 
 const footerLinkClass =
   "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
@@ -27,15 +48,7 @@ function FooterLinks({
   );
 }
 
-type Props = {
-  links?: readonly FooterLink[];
-  copyright?: string;
-  className?: string;
-  brandHref?: string;
-  brandText?: string;
-};
-
-export function LargeLogoFooter({
+function LargeLogoFooter({
   brandText = "SDIBlog",
   brandHref = "/",
   links = [
@@ -74,3 +87,20 @@ export function LargeLogoFooter({
     </footer>
   );
 }
+
+function FooterPreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh w-full flex-col justify-end bg-white [[inert]_&]:min-h-0">
+      {children}
+    </div>
+  );
+}
+
+const LargeLogoFooterPreview = () => (
+  <FooterPreviewFrame>
+    <LargeLogoFooter />
+  </FooterPreviewFrame>
+);
+
+export { LargeLogoFooter };
+export { LargeLogoFooterPreview as Example };

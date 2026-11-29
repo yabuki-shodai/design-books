@@ -1,4 +1,12 @@
-export const LabelHighlightInput = () => {
+"use client";
+
+/**
+ * ラベル強調入力欄
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const LabelHighlightInput = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
       <label className="group flex flex-col gap-2 text-sm">
@@ -12,3 +20,6 @@ export const LabelHighlightInput = () => {
     </div>
   );
 };
+
+export { LabelHighlightInput };
+export { LabelHighlightInput as Example };

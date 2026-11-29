@@ -1,16 +1,19 @@
-import type { ComponentPropsWithoutRef } from "react";
+"use client";
+
+import { type ComponentPropsWithoutRef } from "react";
+
+/**
+ * merker-text.tsx
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 type TextMarkerProps = ComponentPropsWithoutRef<"mark"> & {
   color?: string;
   variant?: "full" | "half";
 };
 
-export function TextMarker({
-  color = "#d6ebf7",
-  variant = "half",
-  style,
-  ...props
-}: TextMarkerProps) {
+function TextMarker({ color = "#d6ebf7", variant = "half", style, ...props }: TextMarkerProps) {
   return (
     <mark
       data-slot="text-marker"
@@ -26,3 +29,5 @@ export function TextMarker({
     />
   );
 }
+
+export { TextMarker };

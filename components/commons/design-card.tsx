@@ -8,11 +8,19 @@ type Props = {
   id: string;
   name: string;
   githubUrl: string;
+  cssUrls?: string[];
   children: ReactNode;
   previewSize?: "default" | "large";
 };
 
-export function DesignCard({ id, name, githubUrl, children, previewSize = "default" }: Props) {
+export function DesignCard({
+  id,
+  name,
+  githubUrl,
+  cssUrls = [],
+  children,
+  previewSize = "default",
+}: Props) {
   const [open, setOpen] = useState(false);
   const previewHeight = previewSize === "large" ? "h-[36rem]" : "h-56";
 
@@ -47,6 +55,18 @@ export function DesignCard({ id, name, githubUrl, children, previewSize = "defau
               GitHub
             </a>
 
+            {cssUrls.map((url, index) => (
+              <a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-neutral-500 hover:text-neutral-900"
+              >
+                CSS{cssUrls.length > 1 ? ` ${index + 1}` : ""}
+              </a>
+            ))}
+
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -65,7 +85,13 @@ export function DesignCard({ id, name, githubUrl, children, previewSize = "defau
       </article>
 
       {open && (
-        <PreviewViewer id={id} name={name} githubUrl={githubUrl} onClose={() => setOpen(false)} />
+        <PreviewViewer
+          id={id}
+          name={name}
+          githubUrl={githubUrl}
+          cssUrls={cssUrls}
+          onClose={() => setOpen(false)}
+        />
       )}
     </>
   );

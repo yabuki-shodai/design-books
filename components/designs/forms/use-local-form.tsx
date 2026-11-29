@@ -1,16 +1,17 @@
 "use client";
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+
 import { z } from "zod";
-export type FormValues = Record<string, unknown>;
-export type LocalFormProps = {
-  initialValues?: Record<string, string>;
-  onSubmit?: (values: FormValues) => void | Promise<void>;
-  onCancel?: () => void;
-  loading?: boolean;
-  submitLabel?: string;
-  cancelLabel?: string;
-};
-export function readForm(form: HTMLFormElement): FormValues {
+import { useId, useRef, useState, useEffect, type FormEvent } from "react";
+
+/**
+ * use-local-form.tsx
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: zod。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type FormValues = Record<string, unknown>;
+
+function readForm(form: HTMLFormElement): FormValues {
   const data = new FormData(form);
   const result: FormValues = {};
   for (const key of new Set(data.keys())) {
@@ -19,24 +20,37 @@ export function readForm(form: HTMLFormElement): FormValues {
   }
   return result;
 }
-export function useLocalForm(schema: z.ZodType, props: LocalFormProps = {}, confirmation = false) {
+
+type LocalFormProps = {
+  initialValues?: Record<string, string>;
+  onSubmit?: (values: FormValues) => void | Promise<void>;
+  onCancel?: () => void;
+  loading?: boolean;
+  submitLabel?: string;
+  cancelLabel?: string;
+};
+
+function useLocalForm(schema: z.ZodType, props: LocalFormProps = {}, confirmation = false) {
   const id = useId();
   const ref = useRef<HTMLFormElement>(null);
   const locked = useRef(false);
   const mounted = useRef(true);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [phase, setPhase] = useState<"input" | "review" | "loading" | "complete">("input");
   const [failure, setFailure] = useState("");
   const snapshot = useRef<FormValues>({});
-  const [summary, setSummary] = useState<{ label: string; value: string }[]>([]);
+  const [summary, setSummary] = useState<
+    {
+      label: string;
+      value: string;
+    }[]
+  >([]);
   const touched = useRef(new Set<string>());
   const submitted = useRef(false);
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
-      clearTimeout(timer.current);
     };
   }, []);
   function validate(form: HTMLFormElement, focus = false) {
@@ -75,10 +89,6 @@ export function useLocalForm(schema: z.ZodType, props: LocalFormProps = {}, conf
     setPhase("loading");
     try {
       if (props.onSubmit) await props.onSubmit(snapshot.current);
-      else
-        await new Promise<void>((resolve) => {
-          timer.current = setTimeout(resolve, 550);
-        });
       if (mounted.current) setPhase("complete");
     } catch {
       if (mounted.current) {
@@ -136,6 +146,7 @@ export function useLocalForm(schema: z.ZodType, props: LocalFormProps = {}, conf
     errors,
     failure,
     summary,
+    connected: !!props.onSubmit,
     pending: phase === "loading" || !!props.loading,
     revalidate: () => {
       if (ref.current) validate(ref.current);
@@ -186,4 +197,11 @@ export function useLocalForm(schema: z.ZodType, props: LocalFormProps = {}, conf
     },
   };
 }
-export type LocalFormState = ReturnType<typeof useLocalForm>;
+
+type LocalFormState = ReturnType<typeof useLocalForm>;
+
+export { readForm };
+export { useLocalForm };
+export type { FormValues };
+export type { LocalFormProps };
+export type { LocalFormState };

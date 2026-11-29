@@ -1,7 +1,15 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
-import type { z } from "zod";
+import { type z } from "zod";
+import { useId, useState, useRef, type FormEvent, type MouseEvent } from "react";
+
+/**
+ * use-form-validation.tsx
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: zod。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type FormSubmit = (values: Record<string, unknown>) => void | Promise<void>;
 
 type FieldErrors = Record<string, string[]>;
 
@@ -15,13 +23,19 @@ function readValues(form: HTMLFormElement) {
   return values;
 }
 
-export function useFormValidation(schema: z.ZodType, draftSchema?: z.ZodType) {
+function useFormValidation(
+  schema: z.ZodType,
+  draftSchema?: z.ZodType,
+  submit?: FormSubmit,
+  saveDraft?: FormSubmit,
+) {
   const id = useId();
   const [errors, setErrors] = useState<FieldErrors>({});
   const [confirmed, setConfirmed] = useState(false);
   const submitted = useRef(false);
+  const pending = useRef(false);
+  const [failure, setFailure] = useState("");
   const activeSchema = useRef(schema);
-
   function validate(form: HTMLFormElement, currentSchema: z.ZodType) {
     const result = currentSchema.safeParse(readValues(form));
     const nextErrors: FieldErrors = {};
@@ -33,9 +47,12 @@ export function useFormValidation(schema: z.ZodType, draftSchema?: z.ZodType) {
       }
     }
     setErrors(nextErrors);
-    return { valid: result.success, errors: nextErrors };
+    return {
+      valid: result.success,
+      errors: nextErrors,
+      values: result.success ? (result.data as Record<string, unknown>) : undefined,
+    };
   }
-
   function checkSubmission(form: HTMLFormElement, currentSchema: z.ZodType) {
     submitted.current = true;
     activeSchema.current = currentSchema;
@@ -51,23 +68,35 @@ export function useFormValidation(schema: z.ZodType, draftSchema?: z.ZodType) {
       );
       if (firstInvalid instanceof HTMLElement) firstInvalid.focus();
     }
+    return result;
   }
-
+  async function send(form: HTMLFormElement, currentSchema: z.ZodType, handler?: FormSubmit) {
+    if (pending.current) return;
+    const result = checkSubmission(form, currentSchema);
+    if (!result.valid || !result.values) return;
+    pending.current = true;
+    setFailure("");
+    try {
+      await handler?.(result.values);
+    } catch {
+      setConfirmed(false);
+      setFailure("処理に失敗しました。もう一度お試しください。");
+    } finally {
+      pending.current = false;
+    }
+  }
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    checkSubmission(event.currentTarget, schema);
+    void send(event.currentTarget, schema, submit);
   }
-
   function onDraftSave(event: MouseEvent<HTMLButtonElement>) {
     const form = event.currentTarget.form;
-    if (form && draftSchema) checkSubmission(form, draftSchema);
+    if (form && draftSchema) void send(form, draftSchema, saveDraft);
   }
-
   function onChange(event: FormEvent<HTMLFormElement>) {
     setConfirmed(false);
     if (submitted.current) validate(event.currentTarget, activeSchema.current);
   }
-
   function field(name: string, descriptionId?: string) {
     const errorId = errors[name] ? `${id}-${name}-error` : undefined;
     return {
@@ -77,7 +106,6 @@ export function useFormValidation(schema: z.ZodType, draftSchema?: z.ZodType) {
       "aria-describedby": [descriptionId, errorId].filter(Boolean).join(" ") || undefined,
     };
   }
-
   function error(name: string) {
     if (!errors[name]) return null;
     return (
@@ -90,17 +118,17 @@ export function useFormValidation(schema: z.ZodType, draftSchema?: z.ZodType) {
       </span>
     );
   }
-
   const feedback = (
     <div role="status" aria-atomic="true" className="text-sm">
-      {Object.keys(errors).length > 0 ? (
+      {failure ? (
+        <p className="text-red-600">{failure}</p>
+      ) : Object.keys(errors).length > 0 ? (
         <p className="text-red-600">入力内容を確認してください。</p>
       ) : confirmed ? (
         <p className="text-emerald-700">入力内容を確認しました。</p>
       ) : null}
     </div>
   );
-
   return {
     formProps: { noValidate: true, onSubmit, onChange },
     onDraftSave,
@@ -109,3 +137,6 @@ export function useFormValidation(schema: z.ZodType, draftSchema?: z.ZodType) {
     feedback,
   };
 }
+
+export { useFormValidation };
+export type { FormSubmit };

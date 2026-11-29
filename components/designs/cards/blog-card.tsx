@@ -1,4 +1,12 @@
-export const BlogCard = () => {
+"use client";
+
+/**
+ * ブログカード
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const BlogCard = () => {
   return (
     <article className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white">
       <div className="h-36 bg-gradient-to-br from-amber-50 via-white to-orange-100" />
@@ -43,3 +51,6 @@ export const BlogCard = () => {
     </article>
   );
 };
+
+export { BlogCard };
+export { BlogCard as Example };

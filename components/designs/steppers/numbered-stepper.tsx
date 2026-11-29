@@ -2,19 +2,22 @@
 
 import { useState } from "react";
 
+/**
+ * 番号付きステッパー
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const steps = ["入力", "確認", "完了"] as const;
 
-export const NumberedStepper = () => {
+const NumberedStepper = () => {
   const [currentStep, setCurrentStep] = useState(2);
-
   const goToPreviousStep = () => {
     setCurrentStep((step) => Math.max(step - 1, 1));
   };
-
   const goToNextStep = () => {
     setCurrentStep((step) => Math.min(step + 1, steps.length));
   };
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="flex items-center">
@@ -22,14 +25,11 @@ export const NumberedStepper = () => {
           const stepNumber = index + 1;
           const isCompleted = stepNumber < currentStep;
           const isActive = stepNumber === currentStep;
-
           return (
             <div key={step} className="flex flex-1 items-center">
               <div className="flex items-center gap-3">
                 <div
-                  className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold ${
-                    isCompleted || isActive ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-500"
-                  }`}
+                  className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold ${isCompleted || isActive ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-500"}`}
                 >
                   {stepNumber}
                 </div>
@@ -79,3 +79,6 @@ export const NumberedStepper = () => {
     </div>
   );
 };
+
+export { NumberedStepper };
+export { NumberedStepper as Example };

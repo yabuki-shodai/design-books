@@ -1,3 +1,13 @@
+"use client";
+
+/**
+ * ドーナツグラフ
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const radius = 54;
+
 const inquiryChannels = [
   { label: "サイトフォーム", value: 46, color: "#2563eb" },
   { label: "LINE", value: 28, color: "#16a34a" },
@@ -5,10 +15,9 @@ const inquiryChannels = [
   { label: "紹介", value: 8, color: "#64748b" },
 ] as const;
 
-const radius = 54;
 const circumference = 2 * Math.PI * radius;
 
-export const DonutGraph = () => {
+const DonutGraph = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="mb-5">
@@ -26,7 +35,6 @@ export const DonutGraph = () => {
                 .slice(0, index)
                 .reduce((total, item) => total + item.value, 0);
               const dashOffset = circumference - (accumulated / 100) * circumference;
-
               return (
                 <circle
                   key={channel.label}
@@ -68,3 +76,6 @@ export const DonutGraph = () => {
     </div>
   );
 };
+
+export { DonutGraph };
+export { DonutGraph as Example };

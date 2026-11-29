@@ -1,33 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 
-import { padTime } from "./clock-utils";
+/**
+ * アナログ時計
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
-export const AnalogClock = () => {
+const padTime = (value: number) => {
+  return value.toString().padStart(2, "0");
+};
+
+const AnalogClock = () => {
   const [currentTime, setCurrentTime] = useState<Date | null>(null);
-
   useEffect(() => {
     const updateClock = () => {
       setCurrentTime(new Date());
     };
-
     updateClock();
     const timerId = window.setInterval(updateClock, 1000);
-
     return () => {
       window.clearInterval(timerId);
     };
   }, []);
-
   const hours = currentTime?.getHours() ?? 0;
   const minutes = currentTime?.getMinutes() ?? 0;
   const seconds = currentTime?.getSeconds() ?? 0;
-
   const hourAngle = (hours % 12) * 30 + minutes * 0.5;
   const minuteAngle = minutes * 6 + seconds * 0.1;
   const secondAngle = seconds * 6;
-
   return (
     <div className="flex w-full flex-col items-center gap-4 py-3">
       <div className="relative h-56 w-56 rounded-full border-4 border-gray-200 bg-white shadow-sm">
@@ -52,3 +54,6 @@ export const AnalogClock = () => {
     </div>
   );
 };
+
+export { AnalogClock };
+export { AnalogClock as Example };

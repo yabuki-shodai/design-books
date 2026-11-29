@@ -1,8 +1,14 @@
 "use client";
 
-import { useEffect, useState, type RefObject } from "react";
+import { type RefObject, useState, useEffect } from "react";
 
-export function useFeedbackActivity(ref: RefObject<HTMLElement | null>, enabled = true) {
+/**
+ * use-feedback-activity.ts
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function useFeedbackActivity(ref: RefObject<HTMLElement | null>, enabled = true) {
   const [state, setState] = useState({ visible: false, reduced: true });
   useEffect(() => {
     const node = ref.current;
@@ -32,3 +38,5 @@ export function useFeedbackActivity(ref: RefObject<HTMLElement | null>, enabled 
   }, [ref, enabled]);
   return { visible: enabled && state.visible, reduced: state.reduced };
 }
+
+export { useFeedbackActivity };

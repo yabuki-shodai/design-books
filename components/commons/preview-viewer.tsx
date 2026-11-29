@@ -13,10 +13,11 @@ type Props = {
   id: string;
   name: string;
   githubUrl: string;
+  cssUrls?: string[];
   onClose: () => void;
 };
 
-export function PreviewViewer({ id, name, githubUrl, onClose }: Props) {
+export function PreviewViewer({ id, name, githubUrl, cssUrls = [], onClose }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const [width, setWidth] = useState(1280);
@@ -70,6 +71,18 @@ export function PreviewViewer({ id, name, githubUrl, onClose }: Props) {
             >
               GitHub
             </a>
+
+            {cssUrls.map((url, index) => (
+              <a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-neutral-500 hover:text-neutral-900"
+              >
+                CSS{cssUrls.length > 1 ? ` ${index + 1}` : ""}
+              </a>
+            ))}
 
             <button
               type="button"

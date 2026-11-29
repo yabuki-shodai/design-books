@@ -1,6 +1,28 @@
-import type { ReactNode } from "react";
+"use client";
 
-type FooterLink = { label: string; href: string };
+import { type ReactNode } from "react";
+
+/**
+ * 波形フッター
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type FooterLink = {
+  label: string;
+  href: string;
+};
+
+type Props = {
+  brand?: ReactNode;
+  brandHref?: string;
+  links?: readonly FooterLink[];
+  copyright?: string;
+  className?: string;
+};
+
+const footerLinkClass =
+  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
 function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: string }) {
   return (
@@ -12,9 +34,6 @@ function FooterBrand({ children, href = "/" }: { children: ReactNode; href?: str
     </a>
   );
 }
-
-const footerLinkClass =
-  "rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
 function FooterLinks({
   links,
@@ -49,15 +68,7 @@ function FooterBottom({ copyright, links }: { copyright: string; links?: readonl
   );
 }
 
-type Props = {
-  brand?: ReactNode;
-  brandHref?: string;
-  links?: readonly FooterLink[];
-  copyright?: string;
-  className?: string;
-};
-
-export function WaveFooter({
+function WaveFooter({
   brand = "SDIBlog",
   brandHref = "/",
   links = [
@@ -99,3 +110,20 @@ export function WaveFooter({
     </footer>
   );
 }
+
+function FooterPreviewFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex min-h-dvh w-full flex-col justify-end bg-white [[inert]_&]:min-h-0">
+      {children}
+    </div>
+  );
+}
+
+const WaveFooterPreview = () => (
+  <FooterPreviewFrame>
+    <WaveFooter />
+  </FooterPreviewFrame>
+);
+
+export { WaveFooter };
+export { WaveFooterPreview as Example };

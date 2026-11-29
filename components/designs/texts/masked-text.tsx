@@ -1,7 +1,15 @@
 "use client";
-import { useId, useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
-export function MaskedText({ text, className = "" }: { text: string; className?: string }) {
+
+import { useState, useId, type ReactNode } from "react";
+import { EyeOff, Eye } from "lucide-react";
+
+/**
+ * 伏せ字テキスト
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function MaskedText({ text, className = "" }: { text: string; className?: string }) {
   const [shown, setShown] = useState(false);
   const id = useId();
   const Icon = shown ? EyeOff : Eye;
@@ -32,3 +40,24 @@ export function MaskedText({ text, className = "" }: { text: string; className?:
     </div>
   );
 }
+
+function TextPreviewFrame({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
+  return (
+    <div
+      className={`mx-auto w-full min-w-0 ${wide ? "max-w-5xl px-6 py-12 sm:px-10" : "max-w-2xl p-4 sm:p-6"}`}
+    >
+      <div className="min-w-0 text-slate-900">{children}</div>
+    </div>
+  );
+}
+
+function MaskedTextPreview() {
+  return (
+    <TextPreviewFrame>
+      <MaskedText text="DEMO-1234-5678-9012" />
+    </TextPreviewFrame>
+  );
+}
+
+export { MaskedText };
+export { MaskedTextPreview as Example };

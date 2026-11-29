@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * 記事目次
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const sections = [
   {
     title: "サービス概要",
@@ -17,7 +25,7 @@ const sections = [
   },
 ] as const;
 
-export const ArticleToc = () => {
+const ArticleToc = () => {
   return (
     <nav className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <p className="text-sm font-medium text-gray-900">この記事の目次</p>
@@ -41,3 +49,6 @@ export const ArticleToc = () => {
     </nav>
   );
 };
+
+export { ArticleToc };
+export { ArticleToc as Example };

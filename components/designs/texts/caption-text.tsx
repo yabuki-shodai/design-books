@@ -1,4 +1,12 @@
-export const CaptionText = () => {
+"use client";
+
+/**
+ * キャプションテキスト
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const CaptionText = () => {
   return (
     <div className="space-y-2">
       <p className="text-sm font-medium text-slate-700">公開設定</p>
@@ -8,3 +16,6 @@ export const CaptionText = () => {
     </div>
   );
 };
+
+export { CaptionText };
+export { CaptionText as Example };

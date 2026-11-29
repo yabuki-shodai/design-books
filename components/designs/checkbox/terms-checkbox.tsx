@@ -2,9 +2,14 @@
 
 import { useState } from "react";
 
-export const TermsCheckbox = () => {
-  const [agreed, setAgreed] = useState(false);
+/**
+ * 利用規約チェックボックス
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
+const TermsCheckbox = () => {
+  const [agreed, setAgreed] = useState(false);
   return (
     <div className="w-full space-y-4 rounded-xl border border-gray-200 bg-white p-5">
       <label className="flex items-start gap-3">
@@ -29,3 +34,6 @@ export const TermsCheckbox = () => {
     </div>
   );
 };
+
+export { TermsCheckbox };
+export { TermsCheckbox as Example };

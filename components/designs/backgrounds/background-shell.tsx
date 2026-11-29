@@ -1,6 +1,14 @@
-import type { ReactNode } from "react";
+"use client";
 
-export type BackgroundProps = {
+import { type ReactNode } from "react";
+
+/**
+ * background-shell.tsx
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type BackgroundProps = {
   children?: ReactNode;
   className?: string;
   contentClassName?: string;
@@ -12,7 +20,7 @@ type BackgroundShellProps = BackgroundProps & {
   childrenLayer?: ReactNode;
 };
 
-export const BackgroundShell = ({
+const BackgroundShell = ({
   children,
   className = "w-full",
   contentClassName = "p-6",
@@ -31,3 +39,6 @@ export const BackgroundShell = ({
     </div>
   );
 };
+
+export type { BackgroundProps };
+export { BackgroundShell };

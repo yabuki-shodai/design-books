@@ -1,4 +1,12 @@
-export const NoNotificationsEmptyState = () => {
+"use client";
+
+/**
+ * 通知なしの空状態
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const NoNotificationsEmptyState = () => {
   return (
     <div className="flex w-full flex-col items-center rounded-xl border border-gray-200 bg-white px-6 py-10 text-center">
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-lg text-blue-500">
@@ -11,3 +19,6 @@ export const NoNotificationsEmptyState = () => {
     </div>
   );
 };
+
+export { NoNotificationsEmptyState };
+export { NoNotificationsEmptyState as Example };

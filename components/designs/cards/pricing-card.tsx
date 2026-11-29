@@ -1,4 +1,16 @@
-export const PricingCard = () => {
+"use client";
+
+/**
+ * 料金プランカード
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const PricingCard = ({
+  onAction,
+}: {
+  onAction?: (action: string) => void;
+} = {}) => {
   return (
     <article className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="space-y-4">
@@ -18,6 +30,7 @@ export const PricingCard = () => {
 
         <button
           type="button"
+          onClick={() => onAction?.("このプランを選ぶ")}
           className="w-full rounded-lg bg-green-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-green-700"
         >
           このプランを選ぶ
@@ -26,3 +39,6 @@ export const PricingCard = () => {
     </article>
   );
 };
+
+export { PricingCard };
+export { PricingCard as Example };

@@ -1,23 +1,332 @@
 "use client";
 
 import {
-  useEffect,
-  useEffectEvent,
-  useLayoutEffect,
+  type ReactNode,
   useRef,
   useState,
-  type CSSProperties,
-  type KeyboardEvent,
+  type RefObject,
+  useEffect,
+  type FocusEvent,
+  useLayoutEffect,
+  useEffectEvent,
   type PointerEvent,
+  type KeyboardEvent,
+  type CSSProperties,
 } from "react";
-import { carouselIndex } from "./carousel-position";
-import { CarouselControls } from "./carousel-controls";
-import { useCarouselPlayback } from "./use-carousel-playback";
-import type { CarouselNavigation, CarouselProps, CarouselSlide } from "./carousel-types";
+import { ChevronUp, ChevronLeft, ChevronDown, ChevronRight, Play, Pause } from "lucide-react";
+import Image from "next/image";
+
+/**
+ * scroll-carousel.tsx
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react, next。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type CarouselSlide = {
+  id: string;
+  label: string;
+  content: ReactNode;
+  thumbnail?: {
+    src: string;
+    alt: string;
+  };
+  thumbnailContent?: ReactNode;
+};
+
+type CarouselProps = {
+  slides?: readonly CarouselSlide[];
+  initialSlide?: number;
+  slidesToShow?: number;
+  gap?: number;
+  autoplay?: boolean;
+  interval?: number;
+  loop?: boolean;
+  duration?: number;
+  showArrows?: boolean;
+  showDots?: boolean;
+  direction?: "horizontal" | "vertical";
+  className?: string;
+  label?: string;
+};
 
 type Layout = "single" | "multi" | "centered" | "peek" | "full" | "vertical" | "cards";
 
-export function ScrollCarousel({
+type CarouselNavigation = "arrows" | "dots" | "progress" | "pagination" | "thumbnails" | "none";
+
+function carouselIndex(index: number, count: number, loop = true) {
+  if (count <= 0) return 0;
+  const value = Number.isFinite(index) ? Math.trunc(index) : 0;
+  return loop ? ((value % count) + count) % count : Math.max(0, Math.min(count - 1, value));
+}
+
+function useCarouselPlayback(
+  root: RefObject<HTMLElement | null>,
+  {
+    enabled = false,
+    interval = 5000,
+    resetKey,
+    blocked = false,
+    advance,
+  }: {
+    enabled?: boolean;
+    interval?: number;
+    resetKey: number;
+    blocked?: boolean;
+    advance: () => void;
+  },
+) {
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [activity, setActivity] = useState({ visible: false, reduced: true, thumbnail: true });
+  const next = useRef(advance);
+  const remaining = useRef(interval);
+  const delay = Number.isFinite(interval) ? Math.max(1000, interval) : 5000;
+  useEffect(() => {
+    next.current = advance;
+  }, [advance]);
+  useEffect(() => {
+    const element = root.current;
+    if (!element || element.closest("[inert]")) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    const update = () =>
+      setActivity({
+        visible: inView && document.visibilityState === "visible",
+        reduced: media.matches,
+        thumbnail: false,
+      });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        update();
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(element);
+    document.addEventListener("visibilitychange", update);
+    media.addEventListener("change", update);
+    update();
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      media.removeEventListener("change", update);
+    };
+  }, [root]);
+  useEffect(() => {
+    remaining.current = delay;
+  }, [resetKey, delay]);
+  const playing =
+    enabled &&
+    !paused &&
+    !hovered &&
+    !focused &&
+    !blocked &&
+    activity.visible &&
+    !activity.reduced &&
+    !activity.thumbnail;
+  useEffect(() => {
+    if (!playing) return;
+    const start = performance.now();
+    const timer = window.setTimeout(
+      () => {
+        remaining.current = delay;
+        next.current();
+      },
+      Math.max(0, remaining.current),
+    );
+    return () => {
+      window.clearTimeout(timer);
+      remaining.current = Math.max(0, remaining.current - (performance.now() - start));
+    };
+  }, [playing, resetKey, delay]);
+  return {
+    playing,
+    paused,
+    reduced: activity.reduced,
+    thumbnail: activity.thumbnail,
+    visible: activity.visible,
+    animationAllowed:
+      !paused &&
+      !hovered &&
+      !focused &&
+      activity.visible &&
+      !activity.reduced &&
+      !activity.thumbnail,
+    toggle: () => setPaused((value) => !value),
+    setPaused,
+    interactionProps: {
+      onMouseEnter: () => setHovered(true),
+      onMouseLeave: () => setHovered(false),
+      onFocusCapture: () => setFocused(true),
+      onBlurCapture: (event: FocusEvent<HTMLElement>) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+      },
+    },
+  };
+}
+
+type Props = {
+  slides: readonly CarouselSlide[];
+  active: number;
+  positions: number;
+  navigation: CarouselNavigation;
+  previous: () => void;
+  next: () => void;
+  select: (index: number) => void;
+  previousDisabled: boolean;
+  nextDisabled: boolean;
+  showArrows: boolean;
+  showDots: boolean;
+  autoplay: boolean;
+  paused: boolean;
+  playing: boolean;
+  toggle: () => void;
+  vertical?: boolean;
+};
+
+function CarouselControls({
+  slides,
+  active,
+  positions,
+  navigation,
+  previous,
+  next,
+  select,
+  previousDisabled,
+  nextDisabled,
+  showArrows,
+  showDots,
+  autoplay,
+  paused,
+  playing,
+  toggle,
+  vertical,
+}: Props) {
+  const Prev = vertical ? ChevronUp : ChevronLeft,
+    Next = vertical ? ChevronDown : ChevronRight;
+  const button =
+    "inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-35";
+  return (
+    <div data-carousel-controls className="mt-4 space-y-3">
+      {navigation === "progress" && (
+        <div
+          role="progressbar"
+          aria-label="スライドの進捗"
+          aria-valuemin={1}
+          aria-valuemax={positions}
+          aria-valuenow={Math.min(active + 1, positions)}
+          className="h-1 overflow-hidden rounded-full bg-neutral-200"
+        >
+          <div
+            className="h-full bg-neutral-900 motion-safe:transition-[width]"
+            style={{ width: `${Math.min(1, (active + 1) / positions) * 100}%` }}
+          />
+        </div>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div data-carousel-arrows className="flex items-center gap-2">
+          {showArrows && (
+            <>
+              <button
+                type="button"
+                aria-label="前のスライド"
+                disabled={previousDisabled}
+                onClick={previous}
+                className={button}
+              >
+                <Prev aria-hidden="true" className="size-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="次のスライド"
+                disabled={nextDisabled}
+                onClick={next}
+                className={button}
+              >
+                <Next aria-hidden="true" className="size-4" />
+              </button>
+            </>
+          )}
+          {autoplay && (
+            <button
+              type="button"
+              aria-label={paused ? "自動再生を再開" : "自動再生を停止"}
+              aria-pressed={!paused}
+              onClick={toggle}
+              className={button}
+            >
+              {paused ? (
+                <Play aria-hidden="true" className="size-4" />
+              ) : (
+                <Pause aria-hidden="true" className="size-4" />
+              )}
+            </button>
+          )}
+        </div>
+        {showDots && (
+          <div className="flex flex-wrap justify-center gap-1">
+            {Array.from({ length: positions }, (_, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-label={`スライド${index + 1}を表示`}
+                aria-current={active === index ? "true" : undefined}
+                onClick={() => select(index)}
+                className="rounded-full p-2 focus-visible:outline-2 focus-visible:outline-blue-600"
+              >
+                <span
+                  className={`block h-2 rounded-full ${active === index ? "w-5 bg-neutral-900" : "w-2 bg-neutral-300"}`}
+                />
+              </button>
+            ))}
+          </div>
+        )}
+        <span
+          role="status"
+          aria-live={playing ? "off" : "polite"}
+          aria-atomic="true"
+          className={
+            navigation === "pagination" ? "text-sm text-neutral-600 tabular-nums" : "sr-only"
+          }
+        >
+          {slides.length ? active + 1 : 0} / {slides.length}
+        </span>
+      </div>
+      {navigation === "thumbnails" && (
+        <div aria-label="スライドを選択" className="flex gap-2 overflow-x-auto py-1">
+          {slides.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              aria-label={`${slide.label}を表示`}
+              aria-current={active === index ? "true" : undefined}
+              onClick={() => select(index)}
+              className={`shrink-0 rounded-md border-2 p-1 focus-visible:outline-2 focus-visible:outline-blue-600 ${active === index ? "border-neutral-900" : "border-transparent"}`}
+            >
+              {slide.thumbnail ? (
+                <Image
+                  src={slide.thumbnail.src}
+                  alt={slide.thumbnail.alt}
+                  width={80}
+                  height={52}
+                  className="h-13 w-20 rounded object-cover"
+                  unoptimized
+                />
+              ) : (
+                <span className="flex h-13 w-20 items-center justify-center rounded bg-neutral-100 text-sm">
+                  {slide.thumbnailContent ?? index + 1}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ScrollCarousel({
   slides,
   initialSlide = 0,
   slidesToShow = 3,
@@ -81,7 +390,6 @@ export function ScrollCarousel({
     blocked: dragging || scrolling || !canScroll || (!loop && active >= positions - 1),
     advance: () => move(1),
   });
-
   function setPosition(index: number) {
     const next = carouselIndex(index, loop ? slides.length : positions, loop);
     activeRef.current = next;
@@ -405,3 +713,5 @@ export function ScrollCarousel({
     </section>
   );
 }
+
+export { ScrollCarousel };

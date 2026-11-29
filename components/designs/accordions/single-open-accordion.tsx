@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { toggleAccordionIds } from "./accordion-state";
+
+/**
+ * 単一展開アコーディオン
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 const singleOpenItems = [
   {
@@ -21,21 +26,37 @@ const singleOpenItems = [
   },
 ] as const;
 
-export const SingleOpenAccordion = () => {
-  const [openId, setOpenId] = useState<(typeof singleOpenItems)[number]["id"] | null>("usage");
+function toggleAccordionIds<T extends string>(
+  current: readonly T[],
+  id: T,
+  {
+    mode = "multiple",
+    collapsible = true,
+  }: {
+    mode?: "single" | "multiple";
+    collapsible?: boolean;
+  } = {},
+): T[] {
+  if (current.includes(id)) {
+    return !collapsible && current.length === 1
+      ? [...current]
+      : current.filter((value) => value !== id);
+  }
+  return mode === "single" ? [id] : [...current, id];
+}
 
+const SingleOpenAccordion = () => {
+  const [openId, setOpenId] = useState<(typeof singleOpenItems)[number]["id"] | null>("usage");
   const toggleItem = (itemId: (typeof singleOpenItems)[number]["id"]) => {
     setOpenId(
       (current) =>
         toggleAccordionIds(current ? [current] : [], itemId, { mode: "single" })[0] ?? null,
     );
   };
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white">
       {singleOpenItems.map((item, index) => {
         const isOpen = item.id === openId;
-
         return (
           <div key={item.id} className={index === 0 ? "" : "border-t border-gray-100"}>
             <button
@@ -45,9 +66,7 @@ export const SingleOpenAccordion = () => {
             >
               <span className="text-sm font-medium text-gray-900">{item.title}</span>
               <span
-                className={`text-xs text-gray-400 transition-transform ${
-                  isOpen ? "rotate-180" : ""
-                }`}
+                className={`text-xs text-gray-400 transition-transform ${isOpen ? "rotate-180" : ""}`}
               >
                 ▼
               </span>
@@ -62,3 +81,6 @@ export const SingleOpenAccordion = () => {
     </div>
   );
 };
+
+export { SingleOpenAccordion };
+export { SingleOpenAccordion as Example };

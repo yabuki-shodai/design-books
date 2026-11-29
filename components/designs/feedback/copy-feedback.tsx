@@ -1,10 +1,21 @@
 "use client";
-import { useRef, useEffect, useState } from "react";
-import { Copy, Check, CircleAlert } from "lucide-react";
-export function CopyFeedback({
+
+import { useState, useRef, useEffect } from "react";
+import { Check, CircleAlert, Copy } from "lucide-react";
+
+/**
+ * コピー結果
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function CopyFeedback({
   value = "https://example.com/sdiblog",
   className = "",
-}: { value?: string; className?: string } = {}) {
+}: {
+  value?: string;
+  className?: string;
+} = {}) {
   const [status, setStatus] = useState<"idle" | "copying" | "success" | "error">("idle");
   const mounted = useRef(false);
   useEffect(() => {
@@ -59,3 +70,14 @@ export function CopyFeedback({
     </div>
   );
 }
+
+function CopyFeedbackPreview() {
+  return (
+    <div className="relative isolate w-full max-w-2xl space-y-4 p-1">
+      <CopyFeedback />
+    </div>
+  );
+}
+
+export { CopyFeedback };
+export { CopyFeedbackPreview as Example };

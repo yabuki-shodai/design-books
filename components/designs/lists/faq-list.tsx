@@ -1,3 +1,11 @@
+"use client";
+
+/**
+ * FAQリスト
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const faqItems = [
   {
     question: "予約の変更はいつまでできますか？",
@@ -13,7 +21,7 @@ const faqItems = [
   },
 ] as const;
 
-export const FaqList = () => {
+const FaqList = () => {
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white">
       {faqItems.map((item, index) => (
@@ -28,3 +36,6 @@ export const FaqList = () => {
     </div>
   );
 };
+
+export { FaqList };
+export { FaqList as Example };

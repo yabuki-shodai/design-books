@@ -1,6 +1,27 @@
-import type { AccordionVariant } from "./accordion-types";
+"use client";
 
-export function accordionStyles(variant: AccordionVariant) {
+/**
+ * accordion-styles.ts
+ * React・TypeScript・Tailwind CSS を使用。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type AccordionVariant =
+  | "simple"
+  | "bordered"
+  | "card"
+  | "borderless"
+  | "plus-minus"
+  | "chevron"
+  | "filled"
+  | "rounded"
+  | "gradient"
+  | "timeline"
+  | "timeline-card"
+  | "horizontal"
+  | "image";
+
+function accordionStyles(variant: AccordionVariant) {
   const trigger =
     "w-full cursor-pointer list-none rounded-sm px-5 py-4 text-left text-sm font-medium text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 [&::-webkit-details-marker]:hidden";
   const panel = "px-5 pb-5 text-sm leading-7 text-neutral-600 [overflow-wrap:anywhere]";
@@ -95,3 +116,5 @@ export function accordionStyles(variant: AccordionVariant) {
       };
   }
 }
+
+export { accordionStyles };

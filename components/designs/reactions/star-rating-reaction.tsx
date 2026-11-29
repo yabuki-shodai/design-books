@@ -2,17 +2,21 @@
 
 import { useState } from "react";
 
+/**
+ * 星評価リアクション
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 const stars = [1, 2, 3, 4, 5] as const;
 
-export const StarRatingReaction = () => {
+const StarRatingReaction = () => {
   const [rating, setRating] = useState(4);
-
   return (
     <div className="flex w-full flex-col items-center justify-center gap-3">
       <div className="flex items-center gap-2">
         {stars.map((star) => {
           const isActive = star <= rating;
-
           return (
             <button
               key={star}
@@ -31,3 +35,6 @@ export const StarRatingReaction = () => {
     </div>
   );
 };
+
+export { StarRatingReaction };
+export { StarRatingReaction as Example };

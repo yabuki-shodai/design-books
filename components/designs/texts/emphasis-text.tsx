@@ -1,4 +1,12 @@
-export const EmphasisText = () => {
+"use client";
+
+/**
+ * 強調テキスト
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+const EmphasisText = () => {
   return (
     <p className="max-w-xl text-base leading-7 text-slate-700">
       今月は
@@ -9,3 +17,6 @@ export const EmphasisText = () => {
     </p>
   );
 };
+
+export { EmphasisText };
+export { EmphasisText as Example };

@@ -1,13 +1,26 @@
 "use client";
-import Link from "next/link";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+
+import { type ReactNode, useState, useId, useRef, useEffect } from "react";
 import { CircleHelp, X } from "lucide-react";
-export function HelpPopover({
+import Link from "next/link";
+
+/**
+ * 補足情報ポップオーバー
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react, next。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+function HelpPopover({
   label = "公開設定について",
   title = "公開範囲",
   children,
   className = "",
-}: { label?: string; title?: string; children?: ReactNode; className?: string } = {}) {
+}: {
+  label?: string;
+  title?: string;
+  children?: ReactNode;
+  className?: string;
+} = {}) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const ref = useRef<HTMLDivElement>(null);
@@ -36,7 +49,7 @@ export function HelpPopover({
         ref={trigger}
         type="button"
         aria-expanded={open}
-        aria-controls={id}
+        aria-controls={open ? id : undefined}
         onClick={() => setOpen(!open)}
         className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-blue-600"
       >
@@ -83,3 +96,16 @@ export function HelpPopover({
     </div>
   );
 }
+
+function HelpPopoverPreview() {
+  return (
+    <div className="relative isolate w-full max-w-2xl space-y-4 p-1">
+      <div className="min-h-72">
+        <HelpPopover />
+      </div>
+    </div>
+  );
+}
+
+export { HelpPopover };
+export { HelpPopoverPreview as Example };

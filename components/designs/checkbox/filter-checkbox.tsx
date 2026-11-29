@@ -2,6 +2,12 @@
 
 import { useState } from "react";
 
+/**
+ * 絞り込みチェックボックス
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 type FilterOption = {
   id: string;
   label: string;
@@ -15,15 +21,13 @@ const options: FilterOption[] = [
   { id: "women", label: "女性スタッフ対応", count: 9 },
 ];
 
-export const FilterCheckbox = () => {
+const FilterCheckbox = () => {
   const [selectedIds, setSelectedIds] = useState<string[]>(["available"]);
-
   const toggleOption = (id: string) => {
     setSelectedIds((current) =>
       current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
     );
   };
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
       <p className="mb-4 text-sm font-medium text-gray-900">絞り込み条件</p>
@@ -49,3 +53,6 @@ export const FilterCheckbox = () => {
     </div>
   );
 };
+
+export { FilterCheckbox };
+export { FilterCheckbox as Example };

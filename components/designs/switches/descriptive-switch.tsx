@@ -2,9 +2,14 @@
 
 import { useState } from "react";
 
-export const DescriptiveSwitch = () => {
-  const [enabled, setEnabled] = useState(true);
+/**
+ * 説明付きスイッチ
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
+const DescriptiveSwitch = () => {
+  const [enabled, setEnabled] = useState(true);
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-5">
       <div className="flex items-start justify-between gap-4">
@@ -20,14 +25,10 @@ export const DescriptiveSwitch = () => {
           role="switch"
           aria-checked={enabled}
           onClick={() => setEnabled((current) => !current)}
-          className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition ${
-            enabled ? "bg-blue-600" : "bg-gray-300"
-          }`}
+          className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition ${enabled ? "bg-blue-600" : "bg-gray-300"}`}
         >
           <span
-            className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition ${
-              enabled ? "translate-x-6" : "translate-x-1"
-            }`}
+            className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition ${enabled ? "translate-x-6" : "translate-x-1"}`}
           />
         </button>
       </div>
@@ -36,3 +37,6 @@ export const DescriptiveSwitch = () => {
     </div>
   );
 };
+
+export { DescriptiveSwitch };
+export { DescriptiveSwitch as Example };

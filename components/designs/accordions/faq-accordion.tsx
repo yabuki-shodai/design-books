@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { toggleAccordionIds } from "./accordion-state";
+
+/**
+ * FAQアコーディオン
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 type FaqItem = {
   id: string;
@@ -50,6 +55,25 @@ type FaqAccordionProps = {
     | "brown-dark";
 };
 
+function toggleAccordionIds<T extends string>(
+  current: readonly T[],
+  id: T,
+  {
+    mode = "multiple",
+    collapsible = true,
+  }: {
+    mode?: "single" | "multiple";
+    collapsible?: boolean;
+  } = {},
+): T[] {
+  if (current.includes(id)) {
+    return !collapsible && current.length === 1
+      ? [...current]
+      : current.filter((value) => value !== id);
+  }
+  return mode === "single" ? [id] : [...current, id];
+}
+
 const borderColors = {
   gray: "border-gray-200",
   blue: "border-blue-200",
@@ -71,21 +95,15 @@ const borderColors = {
   "brown-dark": "border-amber-700",
 } satisfies Record<NonNullable<FaqAccordionProps["boderColor"]>, string>;
 
-export const FaqAccordion = ({
-  items = defaultFaqItems,
-  boderColor = "gray",
-}: FaqAccordionProps) => {
+const FaqAccordion = ({ items = defaultFaqItems, boderColor = "gray" }: FaqAccordionProps) => {
   const [openIds, setOpenIds] = useState<string[]>(["cancel"]);
-
   const toggleItem = (itemId: string) => {
     setOpenIds((current) => toggleAccordionIds(current, itemId));
   };
-
   return (
     <div className="w-full">
       {items.map((item, index) => {
         const isOpen = openIds.includes(item.id);
-
         return (
           <div
             key={item.id}
@@ -100,9 +118,7 @@ export const FaqAccordion = ({
               <span className="text-xl font-bold text-gray-900">0{index + 1}.</span>
               <span className="text-base font-medium text-gray-900">{item.title}</span>
               <span
-                className={`text-xs text-gray-400 transition-transform ${
-                  isOpen ? "rotate-180" : ""
-                }`}
+                className={`text-xs text-gray-400 transition-transform ${isOpen ? "rotate-180" : ""}`}
               >
                 ▼
               </span>
@@ -117,3 +133,6 @@ export const FaqAccordion = ({
     </div>
   );
 };
+
+export { FaqAccordion };
+export { FaqAccordion as Example };

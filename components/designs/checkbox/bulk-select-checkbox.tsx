@@ -2,6 +2,12 @@
 
 import { useState } from "react";
 
+/**
+ * 一括選択チェックボックス
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
 type Item = {
   id: number;
   name: string;
@@ -14,21 +20,17 @@ const initialItems: Item[] = [
   { id: 3, name: "4月3日 支払い完了通知", checked: false },
 ];
 
-export const BulkSelectCheckbox = () => {
+const BulkSelectCheckbox = () => {
   const [items, setItems] = useState(initialItems);
-
   const allChecked = items.every((item) => item.checked);
-
   const toggleAll = (checked: boolean) => {
     setItems((current) => current.map((item) => ({ ...item, checked })));
   };
-
   const toggleItem = (id: number) => {
     setItems((current) =>
       current.map((item) => (item.id === id ? { ...item, checked: !item.checked } : item)),
     );
   };
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white">
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
@@ -62,3 +64,6 @@ export const BulkSelectCheckbox = () => {
     </div>
   );
 };
+
+export { BulkSelectCheckbox };
+export { BulkSelectCheckbox as Example };

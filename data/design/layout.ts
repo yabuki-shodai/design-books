@@ -1,5 +1,23 @@
+import { Example as SingleColumnLayoutExample } from "@/components/designs/layouts/single-column-layout";
+import { Example as TwoColumnLayoutExample } from "@/components/designs/layouts/two-column-layout";
+import { Example as ThreeColumnLayoutExample } from "@/components/designs/layouts/three-column-layout";
+import { Example as SidebarLayoutExample } from "@/components/designs/layouts/sidebar-layout";
+import { Example as SplitLayoutExample } from "@/components/designs/layouts/split-layout";
+import { Example as CenteredLayoutExample } from "@/components/designs/layouts/centered-layout";
+import { Example as GridLayoutExample } from "@/components/designs/layouts/grid-layout";
+import { Example as BentoGridLayoutExample } from "@/components/designs/layouts/bento-grid-layout";
+import { Example as MasonryLayoutExample } from "@/components/designs/layouts/masonry-layout";
+import { Example as ContainerLayoutExample } from "@/components/designs/layouts/container-layout";
+import { Example as DashboardLayoutExample } from "@/components/designs/layouts/dashboard-layout";
+import { Example as AdminLayoutExample } from "@/components/designs/layouts/admin-layout";
+import { Example as ArticleLayoutExample } from "@/components/designs/layouts/article-layout";
+import { Example as ChatLayoutExample } from "@/components/designs/layouts/chat-layout";
+import { Example as SettingsLayoutExample } from "@/components/designs/layouts/settings-layout";
+import { Example as ProductLayoutExample } from "@/components/designs/layouts/product-layout";
+import { Example as MailLayoutExample } from "@/components/designs/layouts/mail-layout";
+import { Example as DocumentationLayoutExample } from "@/components/designs/layouts/documentation-layout";
 import { DesignCategory } from "@/data/categories";
-import * as Layouts from "@/components/designs/layouts/previews";
+
 import { SOURCE_URL, type Design } from "@/data/design/types";
 
 export const layoutDesigns: Design[] = [
@@ -8,7 +26,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "1カラムレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/single-column-layout.tsx`,
-    preview: Layouts.SingleColumnLayoutPreview,
+    preview: SingleColumnLayoutExample,
     fullWidth: true,
   },
   {
@@ -16,7 +34,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "2カラムレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/two-column-layout.tsx`,
-    preview: Layouts.TwoColumnLayoutPreview,
+    preview: TwoColumnLayoutExample,
     fullWidth: true,
   },
   {
@@ -24,7 +42,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "3カラムレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/three-column-layout.tsx`,
-    preview: Layouts.ThreeColumnLayoutPreview,
+    preview: ThreeColumnLayoutExample,
     fullWidth: true,
   },
   {
@@ -32,7 +50,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "サイドバー付きレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/sidebar-layout.tsx`,
-    preview: Layouts.SidebarLayoutPreview,
+    preview: SidebarLayoutExample,
     fullWidth: true,
   },
   {
@@ -40,7 +58,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "左右分割レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/split-layout.tsx`,
-    preview: Layouts.SplitLayoutPreview,
+    preview: SplitLayoutExample,
     fullWidth: true,
   },
   {
@@ -48,7 +66,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "中央配置レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/centered-layout.tsx`,
-    preview: Layouts.CenteredLayoutPreview,
+    preview: CenteredLayoutExample,
     fullWidth: true,
   },
   {
@@ -56,7 +74,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "均等グリッドレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/grid-layout.tsx`,
-    preview: Layouts.GridLayoutPreview,
+    preview: GridLayoutExample,
     fullWidth: true,
   },
   {
@@ -64,7 +82,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "ベンタグリッドレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/bento-grid-layout.tsx`,
-    preview: Layouts.BentoGridLayoutPreview,
+    preview: BentoGridLayoutExample,
     fullWidth: true,
   },
   {
@@ -72,7 +90,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "メイソンリーレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/masonry-layout.tsx`,
-    preview: Layouts.MasonryLayoutPreview,
+    preview: MasonryLayoutExample,
     fullWidth: true,
   },
   {
@@ -80,7 +98,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "コンテナレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/container-layout.tsx`,
-    preview: Layouts.ContainerLayoutPreview,
+    preview: ContainerLayoutExample,
     fullWidth: true,
   },
   {
@@ -88,7 +106,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "ダッシュボードレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/dashboard-layout.tsx`,
-    preview: Layouts.DashboardLayoutPreview,
+    preview: DashboardLayoutExample,
     fullWidth: true,
   },
   {
@@ -96,7 +114,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "管理画面レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/admin-layout.tsx`,
-    preview: Layouts.AdminLayoutPreview,
+    preview: AdminLayoutExample,
     fullWidth: true,
   },
   {
@@ -104,7 +122,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "記事ページレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/article-layout.tsx`,
-    preview: Layouts.ArticleLayoutPreview,
+    preview: ArticleLayoutExample,
     fullWidth: true,
   },
   {
@@ -112,7 +130,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "チャット画面レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/chat-layout.tsx`,
-    preview: Layouts.ChatLayoutPreview,
+    preview: ChatLayoutExample,
     fullWidth: true,
   },
   {
@@ -120,7 +138,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "設定画面レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/settings-layout.tsx`,
-    preview: Layouts.SettingsLayoutPreview,
+    preview: SettingsLayoutExample,
     fullWidth: true,
   },
   {
@@ -128,7 +146,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "商品詳細画面レイアウト",
     githubUrl: `${SOURCE_URL}/layouts/product-layout.tsx`,
-    preview: Layouts.ProductLayoutPreview,
+    preview: ProductLayoutExample,
     fullWidth: true,
   },
   {
@@ -136,7 +154,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "メールクライアントレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/mail-layout.tsx`,
-    preview: Layouts.MailLayoutPreview,
+    preview: MailLayoutExample,
     fullWidth: true,
   },
   {
@@ -144,7 +162,7 @@ export const layoutDesigns: Design[] = [
     category: DesignCategory.layout,
     name: "ドキュメントページレイアウト",
     githubUrl: `${SOURCE_URL}/layouts/documentation-layout.tsx`,
-    preview: Layouts.DocumentationLayoutPreview,
+    preview: DocumentationLayoutExample,
     fullWidth: true,
   },
 ];

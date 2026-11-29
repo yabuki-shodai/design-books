@@ -1,7 +1,13 @@
 "use client";
 
-import { Bell, FileText, Settings } from "lucide-react";
 import { useState } from "react";
+import { FileText, Bell, Settings } from "lucide-react";
+
+/**
+ * アイコンタブ
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 const tabs = [
   {
@@ -24,17 +30,15 @@ const tabs = [
   },
 ] as const;
 
-export const IconTab = () => {
+const IconTab = () => {
   const [activeTabId, setActiveTabId] = useState<(typeof tabs)[number]["id"]>("overview");
   const activeTab = tabs.find((tab) => tab.id === activeTabId) ?? tabs[0];
-
   return (
     <div className="w-full rounded-xl border border-gray-200 bg-white p-4">
       <div role="tablist" aria-label="アイコン付きタブ" className="flex flex-wrap gap-2">
         {tabs.map((tab) => {
           const isActive = tab.id === activeTab.id;
           const Icon = tab.icon;
-
           return (
             <button
               key={tab.id}
@@ -59,3 +63,6 @@ export const IconTab = () => {
     </div>
   );
 };
+
+export { IconTab };
+export { IconTab as Example };

@@ -1,6 +1,46 @@
-import { BackgroundShell, type BackgroundProps } from "./background-shell";
+"use client";
 
-export const SpotlightBackground = ({
+import { type ReactNode } from "react";
+
+/**
+ * スポットライト背景
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type BackgroundProps = {
+  children?: ReactNode;
+  className?: string;
+  contentClassName?: string;
+  emptyClassName?: string;
+};
+
+type BackgroundShellProps = BackgroundProps & {
+  backgroundClassName: string;
+  childrenLayer?: ReactNode;
+};
+
+const BackgroundShell = ({
+  children,
+  className = "w-full",
+  contentClassName = "p-6",
+  emptyClassName = "h-120",
+  backgroundClassName,
+  childrenLayer,
+}: BackgroundShellProps) => {
+  return (
+    <div className={`${backgroundClassName} ${className}`}>
+      {childrenLayer}
+      {children ? (
+        <div className={`relative z-10 ${contentClassName}`}>{children}</div>
+      ) : (
+        <div className={emptyClassName} />
+      )}
+    </div>
+  );
+};
+
+const SpotlightBackground = ({
   children,
   className = "w-full",
   contentClassName = "p-6",
@@ -30,3 +70,6 @@ export const SpotlightBackground = ({
     </BackgroundShell>
   );
 };
+
+export { SpotlightBackground };
+export { SpotlightBackground as Example };

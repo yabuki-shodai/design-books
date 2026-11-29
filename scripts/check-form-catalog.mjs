@@ -52,7 +52,7 @@ for (const [group, names] of Object.entries(targets)) {
     }
     retained++;
     assert.ok(record, `${name} needs a catalog entry.`);
-    assert.match(record.source, /category: "form"/);
+    assert.match(record.source, /category: (?:"form"|DesignCategory\.form)/);
     const sourcePath = record.source.match(/githubUrl: `\$\{SOURCE_URL\}\/([^`]+)`/)?.[1];
     assert.equal(
       sourcePath,
@@ -66,7 +66,18 @@ for (const [group, names] of Object.entries(targets)) {
     const preview = readFileSync(previewPath, "utf8");
     assert.match(preview, new RegExp(`export function ${name}Preview\\(`));
     assert.match(preview, new RegExp(`export function ${name}Thumbnail\\(`));
-    assert.match(record.source, new RegExp(`preview: ${name}Preview`));
+    const previewAlias = record.source.match(/preview: (\w+)/)?.[1];
+    assert.ok(previewAlias, `${name} needs an included example.`);
+    const exampleImports = new Map(
+      [...source.matchAll(/import\s*\{\s*Example as (\w+),?\s*\}\s*from\s*"([^"]+)"/g)].map(
+        (match) => [match[1], match[2]],
+      ),
+    );
+    assert.equal(
+      exampleImports.get(previewAlias),
+      `@/components/designs/forms/${group}/${id}`,
+      `${name}'s preview must come from its linked source.`,
+    );
     assert.match(record.source, new RegExp(`thumbnail: ${name}Thumbnail`));
   }
   console.log(`${group}: ${retained}/${names.split(" ").length} standalone samples retained`);

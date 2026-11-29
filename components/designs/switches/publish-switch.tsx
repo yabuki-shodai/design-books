@@ -2,9 +2,14 @@
 
 import { useState } from "react";
 
-export const PublishSwitch = () => {
-  const [published, setPublished] = useState(true);
+/**
+ * 公開スイッチ
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
+const PublishSwitch = () => {
+  const [published, setPublished] = useState(true);
   return (
     <div className="flex w-full items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white px-4 py-4">
       <div>
@@ -21,17 +26,16 @@ export const PublishSwitch = () => {
           role="switch"
           aria-checked={published}
           onClick={() => setPublished((current) => !current)}
-          className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition ${
-            published ? "bg-green-600" : "bg-gray-300"
-          }`}
+          className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition ${published ? "bg-green-600" : "bg-gray-300"}`}
         >
           <span
-            className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition ${
-              published ? "translate-x-6" : "translate-x-1"
-            }`}
+            className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition ${published ? "translate-x-6" : "translate-x-1"}`}
           />
         </button>
       </div>
     </div>
   );
 };
+
+export { PublishSwitch };
+export { PublishSwitch as Example };

@@ -1,6 +1,27 @@
+"use client";
+
+import { type ReactNode } from "react";
+import { ChevronUp, ChevronLeft, ChevronDown, ChevronRight, Play, Pause } from "lucide-react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown, Pause, Play } from "lucide-react";
-import type { CarouselNavigation, CarouselSlide } from "./carousel-types";
+
+/**
+ * carousel-controls.tsx
+ * React・TypeScript・Tailwind CSS を使用。追加の依存: lucide-react, next。
+ * 部品・型・サンプルデータはこのファイル内に同梱。
+ */
+
+type CarouselSlide = {
+  id: string;
+  label: string;
+  content: ReactNode;
+  thumbnail?: {
+    src: string;
+    alt: string;
+  };
+  thumbnailContent?: ReactNode;
+};
+
+type CarouselNavigation = "arrows" | "dots" | "progress" | "pagination" | "thumbnails" | "none";
 
 type Props = {
   slides: readonly CarouselSlide[];
@@ -21,7 +42,7 @@ type Props = {
   vertical?: boolean;
 };
 
-export function CarouselControls({
+function CarouselControls({
   slides,
   active,
   positions,
@@ -147,6 +168,7 @@ export function CarouselControls({
                   width={80}
                   height={52}
                   className="h-13 w-20 rounded object-cover"
+                  unoptimized
                 />
               ) : (
                 <span className="flex h-13 w-20 items-center justify-center rounded bg-neutral-100 text-sm">
@@ -160,3 +182,5 @@ export function CarouselControls({
     </div>
   );
 }
+
+export { CarouselControls };

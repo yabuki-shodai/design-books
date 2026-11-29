@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
-import { ChatBubbleText } from "@/components/designs/texts/chat-bubble-text";
-import { ChatNameText } from "@/components/designs/texts/chat-name-text";
-import { ChatTimeText } from "@/components/designs/texts/chat-time-text";
+/**
+ * LINE風チャットリスト
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 type Message = {
   id: number;
@@ -52,17 +54,51 @@ const formatCurrentTime = () => {
   }).format(new Date());
 };
 
-export const LineChatList = () => {
+type ChatNameTextProps = {
+  children: ReactNode;
+};
+
+const ChatNameText = ({ children }: ChatNameTextProps) => {
+  return <p className="text-xs font-medium text-gray-500">{children}</p>;
+};
+
+type ChatBubbleTextProps = {
+  children: ReactNode;
+  tone?: "incoming" | "outgoing";
+};
+
+const ChatBubbleText = ({ children, tone = "incoming" }: ChatBubbleTextProps) => {
+  return (
+    <p
+      className={
+        tone === "outgoing" ? "text-sm leading-6 text-gray-900" : "text-sm leading-6 text-gray-800"
+      }
+    >
+      {children}
+    </p>
+  );
+};
+
+type ChatTimeTextProps = {
+  children: ReactNode;
+};
+
+const ChatTimeText = ({ children }: ChatTimeTextProps) => {
+  return <span className="text-[11px] leading-none text-gray-400">{children}</span>;
+};
+
+const LineChatList = ({
+  onAction,
+}: {
+  onAction?: (action: string) => void;
+} = {}) => {
   const [messages, setMessages] = useState(initialMessages);
   const [inputValue, setInputValue] = useState("");
-
   const handleSend = () => {
     const trimmedValue = inputValue.trim();
-
     if (!trimmedValue) {
       return;
     }
-
     setMessages((current) => [
       ...current,
       {
@@ -74,7 +110,6 @@ export const LineChatList = () => {
     ]);
     setInputValue("");
   };
-
   return (
     <div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-[#e8f3e8]">
       <div className="flex items-center justify-between border-b border-gray-200 bg-white px-4 py-3">
@@ -89,6 +124,7 @@ export const LineChatList = () => {
         </div>
         <button
           type="button"
+          onClick={() => onAction?.("詳細")}
           className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs text-gray-600"
         >
           詳細
@@ -154,3 +190,6 @@ export const LineChatList = () => {
     </div>
   );
 };
+
+export { LineChatList };
+export { LineChatList as Example };

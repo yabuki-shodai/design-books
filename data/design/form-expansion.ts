@@ -1,249 +1,127 @@
+import { Example as FloatingLabelInputExample } from "@/components/designs/forms/fields/floating-label-input";
+import { Example as IconInputExample } from "@/components/designs/forms/fields/icon-input";
+import { Example as NumberInputExample } from "@/components/designs/forms/fields/number-input";
+import { Example as PhoneInputExample } from "@/components/designs/forms/fields/phone-input";
+import { Example as PostalCodeInputExample } from "@/components/designs/forms/fields/postal-code-input";
+import { Example as TextareaExample } from "@/components/designs/forms/fields/textarea";
+import { Example as AutoResizeTextareaExample } from "@/components/designs/forms/fields/auto-resize-textarea";
+import { Example as CharacterLimitInputExample } from "@/components/designs/forms/fields/character-limit-input";
+import { Example as DateInputExample } from "@/components/designs/forms/fields/date-input";
+import { Example as TimeInputExample } from "@/components/designs/forms/fields/time-input";
+import { Example as MaskedInputExample } from "@/components/designs/forms/fields/masked-input";
+import { Example as CurrencyInputExample } from "@/components/designs/forms/fields/currency-input";
+import { Example as ColorInputExample } from "@/components/designs/forms/fields/color-input";
+import { Example as DateRangeInputExample } from "@/components/designs/forms/fields/date-range-input";
+import { Example as TagInputExample } from "@/components/designs/forms/fields/tag-input";
+import { Example as RadioGroupExample } from "@/components/designs/forms/selections/radio-group";
+import { Example as CardRadioGroupExample } from "@/components/designs/forms/selections/card-radio-group";
+import { Example as CardCheckboxGroupExample } from "@/components/designs/forms/selections/card-checkbox-group";
+import { Example as SelectInputExample } from "@/components/designs/forms/selections/select-input";
+import { Example as SearchableSelectExample } from "@/components/designs/forms/selections/searchable-select";
+import { Example as SegmentedControlExample } from "@/components/designs/forms/selections/segmented-control";
+import { Example as ComboboxExample } from "@/components/designs/forms/selections/combobox";
+import { Example as RangeSliderExample } from "@/components/designs/forms/selections/range-slider";
+import { Example as DualRangeSliderExample } from "@/components/designs/forms/selections/dual-range-slider";
+import { Example as RatingInputExample } from "@/components/designs/forms/selections/rating-input";
+import { Example as TreeSelectExample } from "@/components/designs/forms/selections/tree-select";
+import { Example as FileUploadExample } from "@/components/designs/forms/uploads/file-upload";
+import { Example as DropzoneUploadExample } from "@/components/designs/forms/uploads/dropzone-upload";
+import { Example as ImageUploadExample } from "@/components/designs/forms/uploads/image-upload";
+import { Example as FileUploadProgressExample } from "@/components/designs/forms/uploads/file-upload-progress";
+import { Example as ImageCropUploadExample } from "@/components/designs/forms/uploads/image-crop-upload";
+import { Example as InlineFormExample } from "@/components/designs/forms/structures/inline-form";
+import { Example as HorizontalFormExample } from "@/components/designs/forms/structures/horizontal-form";
+import { Example as TwoColumnFormExample } from "@/components/designs/forms/structures/two-column-form";
+import { Example as MultiStepFormExample } from "@/components/designs/forms/structures/multi-step-form";
+import { Example as WizardFormExample } from "@/components/designs/forms/structures/wizard-form";
+import { Example as ConditionalFormExample } from "@/components/designs/forms/structures/conditional-form";
+import { Example as DynamicFieldFormExample } from "@/components/designs/forms/structures/dynamic-field-form";
+import { Example as AutosaveFormExample } from "@/components/designs/forms/structures/autosave-form";
+import { Example as ConfirmationFormExample } from "@/components/designs/forms/structures/confirmation-form";
+import { Example as EditableFormExample } from "@/components/designs/forms/structures/editable-form";
+import { Example as AccordionFormExample } from "@/components/designs/forms/structures/accordion-form";
+import { Example as PasswordResetFormExample } from "@/components/designs/forms/purposes/password-reset-form";
+import { Example as ChangePasswordFormExample } from "@/components/designs/forms/purposes/change-password-form";
+import { Example as TwoFactorFormExample } from "@/components/designs/forms/purposes/two-factor-form";
+import { Example as ProfileEditFormExample } from "@/components/designs/forms/purposes/profile-edit-form";
+import { Example as AccountSettingsFormExample } from "@/components/designs/forms/purposes/account-settings-form";
+import { Example as SecuritySettingsFormExample } from "@/components/designs/forms/purposes/security-settings-form";
+import { Example as ShippingFormExample } from "@/components/designs/forms/purposes/shipping-form";
+import { Example as CheckoutFormExample } from "@/components/designs/forms/purposes/checkout-form";
+import { Example as ProductRegistrationFormExample } from "@/components/designs/forms/purposes/product-registration-form";
+import { Example as JobApplicationFormExample } from "@/components/designs/forms/purposes/job-application-form";
+import { Example as EstimateRequestFormExample } from "@/components/designs/forms/purposes/estimate-request-form";
+import { Example as SurveyFormExample } from "@/components/designs/forms/purposes/survey-form";
+import { Example as ReviewFormExample } from "@/components/designs/forms/purposes/review-form";
+import { Example as InvitationFormExample } from "@/components/designs/forms/purposes/invitation-form";
+import { Example as IdentityVerificationFormExample } from "@/components/designs/forms/purposes/identity-verification-form";
+import { Example as EventRegistrationFormExample } from "@/components/designs/forms/purposes/event-registration-form";
+import { Example as ExpenseFormExample } from "@/components/designs/forms/purposes/expense-form";
+import { Example as LeaveRequestFormExample } from "@/components/designs/forms/purposes/leave-request-form";
+import { Example as CompanyRegistrationFormExample } from "@/components/designs/forms/purposes/company-registration-form";
 import { DesignCategory } from "@/data/categories";
 import { SOURCE_URL, type Design } from "./types";
-import {
-  FloatingLabelInputPreview,
-  FloatingLabelInputThumbnail,
-} from "@/components/designs/forms/previews/floating-label-input-preview";
-import {
-  IconInputPreview,
-  IconInputThumbnail,
-} from "@/components/designs/forms/previews/icon-input-preview";
-import {
-  NumberInputPreview,
-  NumberInputThumbnail,
-} from "@/components/designs/forms/previews/number-input-preview";
-import {
-  PhoneInputPreview,
-  PhoneInputThumbnail,
-} from "@/components/designs/forms/previews/phone-input-preview";
-import {
-  PostalCodeInputPreview,
-  PostalCodeInputThumbnail,
-} from "@/components/designs/forms/previews/postal-code-input-preview";
-import {
-  TextareaPreview,
-  TextareaThumbnail,
-} from "@/components/designs/forms/previews/textarea-preview";
-import {
-  AutoResizeTextareaPreview,
-  AutoResizeTextareaThumbnail,
-} from "@/components/designs/forms/previews/auto-resize-textarea-preview";
-import {
-  CharacterLimitInputPreview,
-  CharacterLimitInputThumbnail,
-} from "@/components/designs/forms/previews/character-limit-input-preview";
-import {
-  DateInputPreview,
-  DateInputThumbnail,
-} from "@/components/designs/forms/previews/date-input-preview";
-import {
-  TimeInputPreview,
-  TimeInputThumbnail,
-} from "@/components/designs/forms/previews/time-input-preview";
-import {
-  MaskedInputPreview,
-  MaskedInputThumbnail,
-} from "@/components/designs/forms/previews/masked-input-preview";
-import {
-  CurrencyInputPreview,
-  CurrencyInputThumbnail,
-} from "@/components/designs/forms/previews/currency-input-preview";
-import {
-  ColorInputPreview,
-  ColorInputThumbnail,
-} from "@/components/designs/forms/previews/color-input-preview";
-import {
-  DateRangeInputPreview,
-  DateRangeInputThumbnail,
-} from "@/components/designs/forms/previews/date-range-input-preview";
-import {
-  TagInputPreview,
-  TagInputThumbnail,
-} from "@/components/designs/forms/previews/tag-input-preview";
-import {
-  RadioGroupPreview,
-  RadioGroupThumbnail,
-} from "@/components/designs/forms/previews/radio-group-preview";
-import {
-  CardRadioGroupPreview,
-  CardRadioGroupThumbnail,
-} from "@/components/designs/forms/previews/card-radio-group-preview";
-import {
-  CardCheckboxGroupPreview,
-  CardCheckboxGroupThumbnail,
-} from "@/components/designs/forms/previews/card-checkbox-group-preview";
-import {
-  SelectInputPreview,
-  SelectInputThumbnail,
-} from "@/components/designs/forms/previews/select-input-preview";
-import {
-  SearchableSelectPreview,
-  SearchableSelectThumbnail,
-} from "@/components/designs/forms/previews/searchable-select-preview";
-import {
-  SegmentedControlPreview,
-  SegmentedControlThumbnail,
-} from "@/components/designs/forms/previews/segmented-control-preview";
-import {
-  ComboboxPreview,
-  ComboboxThumbnail,
-} from "@/components/designs/forms/previews/combobox-preview";
-import {
-  RangeSliderPreview,
-  RangeSliderThumbnail,
-} from "@/components/designs/forms/previews/range-slider-preview";
-import {
-  DualRangeSliderPreview,
-  DualRangeSliderThumbnail,
-} from "@/components/designs/forms/previews/dual-range-slider-preview";
-import {
-  RatingInputPreview,
-  RatingInputThumbnail,
-} from "@/components/designs/forms/previews/rating-input-preview";
-import {
-  TreeSelectPreview,
-  TreeSelectThumbnail,
-} from "@/components/designs/forms/previews/tree-select-preview";
-import {
-  FileUploadPreview,
-  FileUploadThumbnail,
-} from "@/components/designs/forms/previews/file-upload-preview";
-import {
-  DropzoneUploadPreview,
-  DropzoneUploadThumbnail,
-} from "@/components/designs/forms/previews/dropzone-upload-preview";
-import {
-  ImageUploadPreview,
-  ImageUploadThumbnail,
-} from "@/components/designs/forms/previews/image-upload-preview";
-import {
-  FileUploadProgressPreview,
-  FileUploadProgressThumbnail,
-} from "@/components/designs/forms/previews/file-upload-progress-preview";
-import {
-  ImageCropUploadPreview,
-  ImageCropUploadThumbnail,
-} from "@/components/designs/forms/previews/image-crop-upload-preview";
-import {
-  InlineFormPreview,
-  InlineFormThumbnail,
-} from "@/components/designs/forms/previews/inline-form-preview";
-import {
-  HorizontalFormPreview,
-  HorizontalFormThumbnail,
-} from "@/components/designs/forms/previews/horizontal-form-preview";
-import {
-  TwoColumnFormPreview,
-  TwoColumnFormThumbnail,
-} from "@/components/designs/forms/previews/two-column-form-preview";
-import {
-  MultiStepFormPreview,
-  MultiStepFormThumbnail,
-} from "@/components/designs/forms/previews/multi-step-form-preview";
-import {
-  WizardFormPreview,
-  WizardFormThumbnail,
-} from "@/components/designs/forms/previews/wizard-form-preview";
-import {
-  ConditionalFormPreview,
-  ConditionalFormThumbnail,
-} from "@/components/designs/forms/previews/conditional-form-preview";
-import {
-  DynamicFieldFormPreview,
-  DynamicFieldFormThumbnail,
-} from "@/components/designs/forms/previews/dynamic-field-form-preview";
-import {
-  AutosaveFormPreview,
-  AutosaveFormThumbnail,
-} from "@/components/designs/forms/previews/autosave-form-preview";
-import {
-  ConfirmationFormPreview,
-  ConfirmationFormThumbnail,
-} from "@/components/designs/forms/previews/confirmation-form-preview";
-import {
-  EditableFormPreview,
-  EditableFormThumbnail,
-} from "@/components/designs/forms/previews/editable-form-preview";
-import {
-  AccordionFormPreview,
-  AccordionFormThumbnail,
-} from "@/components/designs/forms/previews/accordion-form-preview";
-import {
-  PasswordResetFormPreview,
-  PasswordResetFormThumbnail,
-} from "@/components/designs/forms/previews/password-reset-form-preview";
-import {
-  ChangePasswordFormPreview,
-  ChangePasswordFormThumbnail,
-} from "@/components/designs/forms/previews/change-password-form-preview";
-import {
-  TwoFactorFormPreview,
-  TwoFactorFormThumbnail,
-} from "@/components/designs/forms/previews/two-factor-form-preview";
-import {
-  ProfileEditFormPreview,
-  ProfileEditFormThumbnail,
-} from "@/components/designs/forms/previews/profile-edit-form-preview";
-import {
-  AccountSettingsFormPreview,
-  AccountSettingsFormThumbnail,
-} from "@/components/designs/forms/previews/account-settings-form-preview";
-import {
-  SecuritySettingsFormPreview,
-  SecuritySettingsFormThumbnail,
-} from "@/components/designs/forms/previews/security-settings-form-preview";
-import {
-  ShippingFormPreview,
-  ShippingFormThumbnail,
-} from "@/components/designs/forms/previews/shipping-form-preview";
-import {
-  CheckoutFormPreview,
-  CheckoutFormThumbnail,
-} from "@/components/designs/forms/previews/checkout-form-preview";
-import {
-  ProductRegistrationFormPreview,
-  ProductRegistrationFormThumbnail,
-} from "@/components/designs/forms/previews/product-registration-form-preview";
-import {
-  JobApplicationFormPreview,
-  JobApplicationFormThumbnail,
-} from "@/components/designs/forms/previews/job-application-form-preview";
-import {
-  EstimateRequestFormPreview,
-  EstimateRequestFormThumbnail,
-} from "@/components/designs/forms/previews/estimate-request-form-preview";
-import {
-  SurveyFormPreview,
-  SurveyFormThumbnail,
-} from "@/components/designs/forms/previews/survey-form-preview";
-import {
-  ReviewFormPreview,
-  ReviewFormThumbnail,
-} from "@/components/designs/forms/previews/review-form-preview";
-import {
-  InvitationFormPreview,
-  InvitationFormThumbnail,
-} from "@/components/designs/forms/previews/invitation-form-preview";
-import {
-  IdentityVerificationFormPreview,
-  IdentityVerificationFormThumbnail,
-} from "@/components/designs/forms/previews/identity-verification-form-preview";
-import {
-  EventRegistrationFormPreview,
-  EventRegistrationFormThumbnail,
-} from "@/components/designs/forms/previews/event-registration-form-preview";
-import {
-  ExpenseFormPreview,
-  ExpenseFormThumbnail,
-} from "@/components/designs/forms/previews/expense-form-preview";
-import {
-  LeaveRequestFormPreview,
-  LeaveRequestFormThumbnail,
-} from "@/components/designs/forms/previews/leave-request-form-preview";
-import {
-  CompanyRegistrationFormPreview,
-  CompanyRegistrationFormThumbnail,
-} from "@/components/designs/forms/previews/company-registration-form-preview";
+import { FloatingLabelInputThumbnail } from "@/components/designs/forms/previews/floating-label-input-preview";
+import { IconInputThumbnail } from "@/components/designs/forms/previews/icon-input-preview";
+import { NumberInputThumbnail } from "@/components/designs/forms/previews/number-input-preview";
+import { PhoneInputThumbnail } from "@/components/designs/forms/previews/phone-input-preview";
+import { PostalCodeInputThumbnail } from "@/components/designs/forms/previews/postal-code-input-preview";
+import { TextareaThumbnail } from "@/components/designs/forms/previews/textarea-preview";
+import { AutoResizeTextareaThumbnail } from "@/components/designs/forms/previews/auto-resize-textarea-preview";
+import { CharacterLimitInputThumbnail } from "@/components/designs/forms/previews/character-limit-input-preview";
+import { DateInputThumbnail } from "@/components/designs/forms/previews/date-input-preview";
+import { TimeInputThumbnail } from "@/components/designs/forms/previews/time-input-preview";
+import { MaskedInputThumbnail } from "@/components/designs/forms/previews/masked-input-preview";
+import { CurrencyInputThumbnail } from "@/components/designs/forms/previews/currency-input-preview";
+import { ColorInputThumbnail } from "@/components/designs/forms/previews/color-input-preview";
+import { DateRangeInputThumbnail } from "@/components/designs/forms/previews/date-range-input-preview";
+import { TagInputThumbnail } from "@/components/designs/forms/previews/tag-input-preview";
+import { RadioGroupThumbnail } from "@/components/designs/forms/previews/radio-group-preview";
+import { CardRadioGroupThumbnail } from "@/components/designs/forms/previews/card-radio-group-preview";
+import { CardCheckboxGroupThumbnail } from "@/components/designs/forms/previews/card-checkbox-group-preview";
+import { SelectInputThumbnail } from "@/components/designs/forms/previews/select-input-preview";
+import { SearchableSelectThumbnail } from "@/components/designs/forms/previews/searchable-select-preview";
+import { SegmentedControlThumbnail } from "@/components/designs/forms/previews/segmented-control-preview";
+import { ComboboxThumbnail } from "@/components/designs/forms/previews/combobox-preview";
+import { RangeSliderThumbnail } from "@/components/designs/forms/previews/range-slider-preview";
+import { DualRangeSliderThumbnail } from "@/components/designs/forms/previews/dual-range-slider-preview";
+import { RatingInputThumbnail } from "@/components/designs/forms/previews/rating-input-preview";
+import { TreeSelectThumbnail } from "@/components/designs/forms/previews/tree-select-preview";
+import { FileUploadThumbnail } from "@/components/designs/forms/previews/file-upload-preview";
+import { DropzoneUploadThumbnail } from "@/components/designs/forms/previews/dropzone-upload-preview";
+import { ImageUploadThumbnail } from "@/components/designs/forms/previews/image-upload-preview";
+import { FileUploadProgressThumbnail } from "@/components/designs/forms/previews/file-upload-progress-preview";
+import { ImageCropUploadThumbnail } from "@/components/designs/forms/previews/image-crop-upload-preview";
+import { InlineFormThumbnail } from "@/components/designs/forms/previews/inline-form-preview";
+import { HorizontalFormThumbnail } from "@/components/designs/forms/previews/horizontal-form-preview";
+import { TwoColumnFormThumbnail } from "@/components/designs/forms/previews/two-column-form-preview";
+import { MultiStepFormThumbnail } from "@/components/designs/forms/previews/multi-step-form-preview";
+import { WizardFormThumbnail } from "@/components/designs/forms/previews/wizard-form-preview";
+import { ConditionalFormThumbnail } from "@/components/designs/forms/previews/conditional-form-preview";
+import { DynamicFieldFormThumbnail } from "@/components/designs/forms/previews/dynamic-field-form-preview";
+import { AutosaveFormThumbnail } from "@/components/designs/forms/previews/autosave-form-preview";
+import { ConfirmationFormThumbnail } from "@/components/designs/forms/previews/confirmation-form-preview";
+import { EditableFormThumbnail } from "@/components/designs/forms/previews/editable-form-preview";
+import { AccordionFormThumbnail } from "@/components/designs/forms/previews/accordion-form-preview";
+import { PasswordResetFormThumbnail } from "@/components/designs/forms/previews/password-reset-form-preview";
+import { ChangePasswordFormThumbnail } from "@/components/designs/forms/previews/change-password-form-preview";
+import { TwoFactorFormThumbnail } from "@/components/designs/forms/previews/two-factor-form-preview";
+import { ProfileEditFormThumbnail } from "@/components/designs/forms/previews/profile-edit-form-preview";
+import { AccountSettingsFormThumbnail } from "@/components/designs/forms/previews/account-settings-form-preview";
+import { SecuritySettingsFormThumbnail } from "@/components/designs/forms/previews/security-settings-form-preview";
+import { ShippingFormThumbnail } from "@/components/designs/forms/previews/shipping-form-preview";
+import { CheckoutFormThumbnail } from "@/components/designs/forms/previews/checkout-form-preview";
+import { ProductRegistrationFormThumbnail } from "@/components/designs/forms/previews/product-registration-form-preview";
+import { JobApplicationFormThumbnail } from "@/components/designs/forms/previews/job-application-form-preview";
+import { EstimateRequestFormThumbnail } from "@/components/designs/forms/previews/estimate-request-form-preview";
+import { SurveyFormThumbnail } from "@/components/designs/forms/previews/survey-form-preview";
+import { ReviewFormThumbnail } from "@/components/designs/forms/previews/review-form-preview";
+import { InvitationFormThumbnail } from "@/components/designs/forms/previews/invitation-form-preview";
+import { IdentityVerificationFormThumbnail } from "@/components/designs/forms/previews/identity-verification-form-preview";
+import { EventRegistrationFormThumbnail } from "@/components/designs/forms/previews/event-registration-form-preview";
+import { ExpenseFormThumbnail } from "@/components/designs/forms/previews/expense-form-preview";
+import { LeaveRequestFormThumbnail } from "@/components/designs/forms/previews/leave-request-form-preview";
+import { CompanyRegistrationFormThumbnail } from "@/components/designs/forms/previews/company-registration-form-preview";
 
 export const expandedFormDesigns: Design[] = [
   {
@@ -251,7 +129,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "フローティングラベル入力",
     githubUrl: `${SOURCE_URL}/forms/fields/floating-label-input.tsx`,
-    preview: FloatingLabelInputPreview,
+    preview: FloatingLabelInputExample,
     thumbnail: FloatingLabelInputThumbnail,
     fullWidth: false,
   },
@@ -260,7 +138,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "アイコン付き入力",
     githubUrl: `${SOURCE_URL}/forms/fields/icon-input.tsx`,
-    preview: IconInputPreview,
+    preview: IconInputExample,
     thumbnail: IconInputThumbnail,
     fullWidth: false,
   },
@@ -269,7 +147,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "数値入力",
     githubUrl: `${SOURCE_URL}/forms/fields/number-input.tsx`,
-    preview: NumberInputPreview,
+    preview: NumberInputExample,
     thumbnail: NumberInputThumbnail,
     fullWidth: false,
   },
@@ -278,7 +156,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "電話番号入力",
     githubUrl: `${SOURCE_URL}/forms/fields/phone-input.tsx`,
-    preview: PhoneInputPreview,
+    preview: PhoneInputExample,
     thumbnail: PhoneInputThumbnail,
     fullWidth: false,
   },
@@ -287,7 +165,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "郵便番号入力",
     githubUrl: `${SOURCE_URL}/forms/fields/postal-code-input.tsx`,
-    preview: PostalCodeInputPreview,
+    preview: PostalCodeInputExample,
     thumbnail: PostalCodeInputThumbnail,
     fullWidth: false,
   },
@@ -296,7 +174,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "複数行入力",
     githubUrl: `${SOURCE_URL}/forms/fields/textarea.tsx`,
-    preview: TextareaPreview,
+    preview: TextareaExample,
     thumbnail: TextareaThumbnail,
     fullWidth: false,
   },
@@ -305,7 +183,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "自動伸縮テキストエリア",
     githubUrl: `${SOURCE_URL}/forms/fields/auto-resize-textarea.tsx`,
-    preview: AutoResizeTextareaPreview,
+    preview: AutoResizeTextareaExample,
     thumbnail: AutoResizeTextareaThumbnail,
     fullWidth: false,
   },
@@ -314,7 +192,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "文字数制限付き入力",
     githubUrl: `${SOURCE_URL}/forms/fields/character-limit-input.tsx`,
-    preview: CharacterLimitInputPreview,
+    preview: CharacterLimitInputExample,
     thumbnail: CharacterLimitInputThumbnail,
     fullWidth: false,
   },
@@ -323,7 +201,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "日付入力",
     githubUrl: `${SOURCE_URL}/forms/fields/date-input.tsx`,
-    preview: DateInputPreview,
+    preview: DateInputExample,
     thumbnail: DateInputThumbnail,
     fullWidth: false,
   },
@@ -332,7 +210,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "時刻入力",
     githubUrl: `${SOURCE_URL}/forms/fields/time-input.tsx`,
-    preview: TimeInputPreview,
+    preview: TimeInputExample,
     thumbnail: TimeInputThumbnail,
     fullWidth: false,
   },
@@ -341,7 +219,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "形式を整える入力",
     githubUrl: `${SOURCE_URL}/forms/fields/masked-input.tsx`,
-    preview: MaskedInputPreview,
+    preview: MaskedInputExample,
     thumbnail: MaskedInputThumbnail,
     fullWidth: false,
   },
@@ -350,7 +228,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "金額入力",
     githubUrl: `${SOURCE_URL}/forms/fields/currency-input.tsx`,
-    preview: CurrencyInputPreview,
+    preview: CurrencyInputExample,
     thumbnail: CurrencyInputThumbnail,
     fullWidth: false,
   },
@@ -359,7 +237,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "色の選択",
     githubUrl: `${SOURCE_URL}/forms/fields/color-input.tsx`,
-    preview: ColorInputPreview,
+    preview: ColorInputExample,
     thumbnail: ColorInputThumbnail,
     fullWidth: false,
   },
@@ -368,7 +246,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "日付範囲入力",
     githubUrl: `${SOURCE_URL}/forms/fields/date-range-input.tsx`,
-    preview: DateRangeInputPreview,
+    preview: DateRangeInputExample,
     thumbnail: DateRangeInputThumbnail,
     fullWidth: false,
   },
@@ -377,7 +255,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "タグ入力",
     githubUrl: `${SOURCE_URL}/forms/fields/tag-input.tsx`,
-    preview: TagInputPreview,
+    preview: TagInputExample,
     thumbnail: TagInputThumbnail,
     fullWidth: false,
   },
@@ -386,7 +264,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "ラジオボタン",
     githubUrl: `${SOURCE_URL}/forms/selections/radio-group.tsx`,
-    preview: RadioGroupPreview,
+    preview: RadioGroupExample,
     thumbnail: RadioGroupThumbnail,
     fullWidth: false,
   },
@@ -395,7 +273,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "カード型の単一選択",
     githubUrl: `${SOURCE_URL}/forms/selections/card-radio-group.tsx`,
-    preview: CardRadioGroupPreview,
+    preview: CardRadioGroupExample,
     thumbnail: CardRadioGroupThumbnail,
     fullWidth: false,
   },
@@ -404,7 +282,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "カード型の複数選択",
     githubUrl: `${SOURCE_URL}/forms/selections/card-checkbox-group.tsx`,
-    preview: CardCheckboxGroupPreview,
+    preview: CardCheckboxGroupExample,
     thumbnail: CardCheckboxGroupThumbnail,
     fullWidth: false,
   },
@@ -413,7 +291,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "セレクトボックス",
     githubUrl: `${SOURCE_URL}/forms/selections/select-input.tsx`,
-    preview: SelectInputPreview,
+    preview: SelectInputExample,
     thumbnail: SelectInputThumbnail,
     fullWidth: false,
   },
@@ -422,7 +300,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "検索付きセレクト",
     githubUrl: `${SOURCE_URL}/forms/selections/searchable-select.tsx`,
-    preview: SearchableSelectPreview,
+    preview: SearchableSelectExample,
     thumbnail: SearchableSelectThumbnail,
     fullWidth: false,
   },
@@ -431,7 +309,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "セグメント選択",
     githubUrl: `${SOURCE_URL}/forms/selections/segmented-control.tsx`,
-    preview: SegmentedControlPreview,
+    preview: SegmentedControlExample,
     thumbnail: SegmentedControlThumbnail,
     fullWidth: false,
   },
@@ -440,7 +318,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "入力と選択の組み合わせ",
     githubUrl: `${SOURCE_URL}/forms/selections/combobox.tsx`,
-    preview: ComboboxPreview,
+    preview: ComboboxExample,
     thumbnail: ComboboxThumbnail,
     fullWidth: false,
   },
@@ -449,7 +327,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "数値スライダー",
     githubUrl: `${SOURCE_URL}/forms/selections/range-slider.tsx`,
-    preview: RangeSliderPreview,
+    preview: RangeSliderExample,
     thumbnail: RangeSliderThumbnail,
     fullWidth: false,
   },
@@ -458,7 +336,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "最小値・最大値の範囲選択",
     githubUrl: `${SOURCE_URL}/forms/selections/dual-range-slider.tsx`,
-    preview: DualRangeSliderPreview,
+    preview: DualRangeSliderExample,
     thumbnail: DualRangeSliderThumbnail,
     fullWidth: false,
   },
@@ -467,7 +345,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "星評価",
     githubUrl: `${SOURCE_URL}/forms/selections/rating-input.tsx`,
-    preview: RatingInputPreview,
+    preview: RatingInputExample,
     thumbnail: RatingInputThumbnail,
     fullWidth: false,
   },
@@ -476,7 +354,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "階層型選択",
     githubUrl: `${SOURCE_URL}/forms/selections/tree-select.tsx`,
-    preview: TreeSelectPreview,
+    preview: TreeSelectExample,
     thumbnail: TreeSelectThumbnail,
     fullWidth: false,
   },
@@ -485,7 +363,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "ファイル選択",
     githubUrl: `${SOURCE_URL}/forms/uploads/file-upload.tsx`,
-    preview: FileUploadPreview,
+    preview: FileUploadExample,
     thumbnail: FileUploadThumbnail,
     fullWidth: false,
   },
@@ -494,7 +372,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "ドラッグ＆ドロップ",
     githubUrl: `${SOURCE_URL}/forms/uploads/dropzone-upload.tsx`,
-    preview: DropzoneUploadPreview,
+    preview: DropzoneUploadExample,
     thumbnail: DropzoneUploadThumbnail,
     fullWidth: false,
   },
@@ -503,7 +381,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "画像プレビュー",
     githubUrl: `${SOURCE_URL}/forms/uploads/image-upload.tsx`,
-    preview: ImageUploadPreview,
+    preview: ImageUploadExample,
     thumbnail: ImageUploadThumbnail,
     fullWidth: false,
   },
@@ -512,7 +390,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "アップロード進捗",
     githubUrl: `${SOURCE_URL}/forms/uploads/file-upload-progress.tsx`,
-    preview: FileUploadProgressPreview,
+    preview: FileUploadProgressExample,
     thumbnail: FileUploadProgressThumbnail,
     fullWidth: false,
   },
@@ -521,7 +399,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "画像トリミング",
     githubUrl: `${SOURCE_URL}/forms/uploads/image-crop-upload.tsx`,
-    preview: ImageCropUploadPreview,
+    preview: ImageCropUploadExample,
     thumbnail: ImageCropUploadThumbnail,
     fullWidth: false,
   },
@@ -530,7 +408,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "横並びフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/inline-form.tsx`,
-    preview: InlineFormPreview,
+    preview: InlineFormExample,
     thumbnail: InlineFormThumbnail,
     fullWidth: true,
   },
@@ -539,7 +417,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "ラベル横並びフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/horizontal-form.tsx`,
-    preview: HorizontalFormPreview,
+    preview: HorizontalFormExample,
     thumbnail: HorizontalFormThumbnail,
     fullWidth: true,
   },
@@ -548,7 +426,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "2カラムフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/two-column-form.tsx`,
-    preview: TwoColumnFormPreview,
+    preview: TwoColumnFormExample,
     thumbnail: TwoColumnFormThumbnail,
     fullWidth: true,
   },
@@ -557,7 +435,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "ステップ形式フォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/multi-step-form.tsx`,
-    preview: MultiStepFormPreview,
+    preview: MultiStepFormExample,
     thumbnail: MultiStepFormThumbnail,
     fullWidth: true,
   },
@@ -566,7 +444,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "分岐する申し込みフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/wizard-form.tsx`,
-    preview: WizardFormPreview,
+    preview: WizardFormExample,
     thumbnail: WizardFormThumbnail,
     fullWidth: true,
   },
@@ -575,7 +453,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "条件付きフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/conditional-form.tsx`,
-    preview: ConditionalFormPreview,
+    preview: ConditionalFormExample,
     thumbnail: ConditionalFormThumbnail,
     fullWidth: true,
   },
@@ -584,7 +462,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "入力欄の追加・削除",
     githubUrl: `${SOURCE_URL}/forms/structures/dynamic-field-form.tsx`,
-    preview: DynamicFieldFormPreview,
+    preview: DynamicFieldFormExample,
     thumbnail: DynamicFieldFormThumbnail,
     fullWidth: true,
   },
@@ -593,7 +471,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "自動保存フォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/autosave-form.tsx`,
-    preview: AutosaveFormPreview,
+    preview: AutosaveFormExample,
     thumbnail: AutosaveFormThumbnail,
     fullWidth: true,
   },
@@ -602,7 +480,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "確認画面付きフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/confirmation-form.tsx`,
-    preview: ConfirmationFormPreview,
+    preview: ConfirmationFormExample,
     thumbnail: ConfirmationFormThumbnail,
     fullWidth: true,
   },
@@ -611,7 +489,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "閲覧・編集切り替え",
     githubUrl: `${SOURCE_URL}/forms/structures/editable-form.tsx`,
-    preview: EditableFormPreview,
+    preview: EditableFormExample,
     thumbnail: EditableFormThumbnail,
     fullWidth: true,
   },
@@ -620,7 +498,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "折りたたみ式フォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/accordion-form.tsx`,
-    preview: AccordionFormPreview,
+    preview: AccordionFormExample,
     thumbnail: AccordionFormThumbnail,
     fullWidth: true,
   },
@@ -629,7 +507,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "パスワード再設定",
     githubUrl: `${SOURCE_URL}/forms/purposes/password-reset-form.tsx`,
-    preview: PasswordResetFormPreview,
+    preview: PasswordResetFormExample,
     thumbnail: PasswordResetFormThumbnail,
     fullWidth: true,
   },
@@ -638,7 +516,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "パスワード変更",
     githubUrl: `${SOURCE_URL}/forms/purposes/change-password-form.tsx`,
-    preview: ChangePasswordFormPreview,
+    preview: ChangePasswordFormExample,
     thumbnail: ChangePasswordFormThumbnail,
     fullWidth: true,
   },
@@ -647,7 +525,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "二要素認証",
     githubUrl: `${SOURCE_URL}/forms/purposes/two-factor-form.tsx`,
-    preview: TwoFactorFormPreview,
+    preview: TwoFactorFormExample,
     thumbnail: TwoFactorFormThumbnail,
     fullWidth: true,
   },
@@ -656,7 +534,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "プロフィール編集",
     githubUrl: `${SOURCE_URL}/forms/purposes/profile-edit-form.tsx`,
-    preview: ProfileEditFormPreview,
+    preview: ProfileEditFormExample,
     thumbnail: ProfileEditFormThumbnail,
     fullWidth: true,
   },
@@ -665,7 +543,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "アカウント設定",
     githubUrl: `${SOURCE_URL}/forms/purposes/account-settings-form.tsx`,
-    preview: AccountSettingsFormPreview,
+    preview: AccountSettingsFormExample,
     thumbnail: AccountSettingsFormThumbnail,
     fullWidth: true,
   },
@@ -674,7 +552,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "セキュリティ設定",
     githubUrl: `${SOURCE_URL}/forms/purposes/security-settings-form.tsx`,
-    preview: SecuritySettingsFormPreview,
+    preview: SecuritySettingsFormExample,
     thumbnail: SecuritySettingsFormThumbnail,
     fullWidth: true,
   },
@@ -683,7 +561,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "配送先登録",
     githubUrl: `${SOURCE_URL}/forms/purposes/shipping-form.tsx`,
-    preview: ShippingFormPreview,
+    preview: ShippingFormExample,
     thumbnail: ShippingFormThumbnail,
     fullWidth: true,
   },
@@ -692,7 +570,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "購入手続き",
     githubUrl: `${SOURCE_URL}/forms/purposes/checkout-form.tsx`,
-    preview: CheckoutFormPreview,
+    preview: CheckoutFormExample,
     thumbnail: CheckoutFormThumbnail,
     fullWidth: true,
   },
@@ -701,7 +579,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "商品登録",
     githubUrl: `${SOURCE_URL}/forms/purposes/product-registration-form.tsx`,
-    preview: ProductRegistrationFormPreview,
+    preview: ProductRegistrationFormExample,
     thumbnail: ProductRegistrationFormThumbnail,
     fullWidth: true,
   },
@@ -710,7 +588,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "求人応募",
     githubUrl: `${SOURCE_URL}/forms/purposes/job-application-form.tsx`,
-    preview: JobApplicationFormPreview,
+    preview: JobApplicationFormExample,
     thumbnail: JobApplicationFormThumbnail,
     fullWidth: true,
   },
@@ -719,7 +597,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "見積もり依頼",
     githubUrl: `${SOURCE_URL}/forms/purposes/estimate-request-form.tsx`,
-    preview: EstimateRequestFormPreview,
+    preview: EstimateRequestFormExample,
     thumbnail: EstimateRequestFormThumbnail,
     fullWidth: true,
   },
@@ -728,7 +606,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "アンケート",
     githubUrl: `${SOURCE_URL}/forms/purposes/survey-form.tsx`,
-    preview: SurveyFormPreview,
+    preview: SurveyFormExample,
     thumbnail: SurveyFormThumbnail,
     fullWidth: true,
   },
@@ -737,7 +615,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "レビュー投稿",
     githubUrl: `${SOURCE_URL}/forms/purposes/review-form.tsx`,
-    preview: ReviewFormPreview,
+    preview: ReviewFormExample,
     thumbnail: ReviewFormThumbnail,
     fullWidth: true,
   },
@@ -746,7 +624,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "メンバー招待",
     githubUrl: `${SOURCE_URL}/forms/purposes/invitation-form.tsx`,
-    preview: InvitationFormPreview,
+    preview: InvitationFormExample,
     thumbnail: InvitationFormThumbnail,
     fullWidth: true,
   },
@@ -755,7 +633,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "本人確認",
     githubUrl: `${SOURCE_URL}/forms/purposes/identity-verification-form.tsx`,
-    preview: IdentityVerificationFormPreview,
+    preview: IdentityVerificationFormExample,
     thumbnail: IdentityVerificationFormThumbnail,
     fullWidth: true,
   },
@@ -764,7 +642,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "イベント参加登録",
     githubUrl: `${SOURCE_URL}/forms/purposes/event-registration-form.tsx`,
-    preview: EventRegistrationFormPreview,
+    preview: EventRegistrationFormExample,
     thumbnail: EventRegistrationFormThumbnail,
     fullWidth: true,
   },
@@ -773,7 +651,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "経費申請",
     githubUrl: `${SOURCE_URL}/forms/purposes/expense-form.tsx`,
-    preview: ExpenseFormPreview,
+    preview: ExpenseFormExample,
     thumbnail: ExpenseFormThumbnail,
     fullWidth: true,
   },
@@ -782,7 +660,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "休暇申請",
     githubUrl: `${SOURCE_URL}/forms/purposes/leave-request-form.tsx`,
-    preview: LeaveRequestFormPreview,
+    preview: LeaveRequestFormExample,
     thumbnail: LeaveRequestFormThumbnail,
     fullWidth: true,
   },
@@ -791,7 +669,7 @@ export const expandedFormDesigns: Design[] = [
     category: DesignCategory.form,
     name: "法人情報登録",
     githubUrl: `${SOURCE_URL}/forms/purposes/company-registration-form.tsx`,
-    preview: CompanyRegistrationFormPreview,
+    preview: CompanyRegistrationFormExample,
     thumbnail: CompanyRegistrationFormThumbnail,
     fullWidth: true,
   },

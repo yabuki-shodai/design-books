@@ -1,17 +1,10 @@
-type Props = {
-  steps?: {
-    /**
-     * ステップのタイトル
-     */
-    title: string;
-    /**
-     * ステップの説明
-     */
-    description: string;
-  }[];
-};
+"use client";
 
-import { Arrow } from "../icons/arrow";
+/**
+ * 円形ステッパー
+ * React・TypeScript・Tailwind CSS を使用。
+ * 使用例: <Example />。部品・型・サンプルデータはこのファイル内に同梱。
+ */
 
 const defaultSteps = [
   {
@@ -41,7 +34,32 @@ const defaultSteps = [
   },
 ];
 
-export const CircleStepper = ({ steps = defaultSteps }: Props) => {
+type Props = {
+  steps?: {
+    /**
+     * ステップのタイトル
+     */
+    title: string;
+    /**
+     * ステップの説明
+     */
+    description: string;
+  }[];
+};
+
+type Props2 = {
+  direction: "left" | "right";
+  color: string;
+};
+
+const Arrow = ({ direction, color }: Props2) => {
+  if (direction === "left") {
+    return <span className={`text-3xl font-bold ${color}`}>＜</span>;
+  }
+  return <span className={`text-3xl font-bold ${color}`}>＞</span>;
+};
+
+const CircleStepper = ({ steps = defaultSteps }: Props) => {
   return (
     <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
       {steps.map((step, index) => (
@@ -66,3 +84,6 @@ export const CircleStepper = ({ steps = defaultSteps }: Props) => {
     </div>
   );
 };
+
+export { CircleStepper };
+export { CircleStepper as Example };
