@@ -4,8 +4,10 @@ import * as Checkboxes from "@/components/designs/checkbox";
 import * as Switches from "@/components/designs/switches";
 import * as Toggles from "@/components/designs/togles";
 import { SOURCE_URL, type Design } from "@/data/design/types";
+import { expandedFormDesigns } from "./form-expansion";
 
 export const formDesigns: Design[] = [
+  ...expandedFormDesigns,
   {
     id: "background-focus-input",
     category: "form",
