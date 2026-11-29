@@ -1,3 +1,4 @@
+import { DesignCategory } from "@/data/categories";
 import { SOURCE_URL, type Design } from "./types";
 import {
   FloatingLabelInputPreview,
@@ -247,7 +248,7 @@ import {
 export const expandedFormDesigns: Design[] = [
   {
     id: "floating-label-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "フローティングラベル入力",
     githubUrl: `${SOURCE_URL}/forms/fields/floating-label-input.tsx`,
     preview: FloatingLabelInputPreview,
@@ -256,7 +257,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "icon-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "アイコン付き入力",
     githubUrl: `${SOURCE_URL}/forms/fields/icon-input.tsx`,
     preview: IconInputPreview,
@@ -265,7 +266,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "number-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "数値入力",
     githubUrl: `${SOURCE_URL}/forms/fields/number-input.tsx`,
     preview: NumberInputPreview,
@@ -274,7 +275,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "phone-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "電話番号入力",
     githubUrl: `${SOURCE_URL}/forms/fields/phone-input.tsx`,
     preview: PhoneInputPreview,
@@ -283,7 +284,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "postal-code-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "郵便番号入力",
     githubUrl: `${SOURCE_URL}/forms/fields/postal-code-input.tsx`,
     preview: PostalCodeInputPreview,
@@ -292,7 +293,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "textarea",
-    category: "form",
+    category: DesignCategory.form,
     name: "複数行入力",
     githubUrl: `${SOURCE_URL}/forms/fields/textarea.tsx`,
     preview: TextareaPreview,
@@ -301,7 +302,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "auto-resize-textarea",
-    category: "form",
+    category: DesignCategory.form,
     name: "自動伸縮テキストエリア",
     githubUrl: `${SOURCE_URL}/forms/fields/auto-resize-textarea.tsx`,
     preview: AutoResizeTextareaPreview,
@@ -310,7 +311,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "character-limit-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "文字数制限付き入力",
     githubUrl: `${SOURCE_URL}/forms/fields/character-limit-input.tsx`,
     preview: CharacterLimitInputPreview,
@@ -319,7 +320,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "date-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "日付入力",
     githubUrl: `${SOURCE_URL}/forms/fields/date-input.tsx`,
     preview: DateInputPreview,
@@ -328,7 +329,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "time-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "時刻入力",
     githubUrl: `${SOURCE_URL}/forms/fields/time-input.tsx`,
     preview: TimeInputPreview,
@@ -337,7 +338,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "masked-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "形式を整える入力",
     githubUrl: `${SOURCE_URL}/forms/fields/masked-input.tsx`,
     preview: MaskedInputPreview,
@@ -346,7 +347,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "currency-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "金額入力",
     githubUrl: `${SOURCE_URL}/forms/fields/currency-input.tsx`,
     preview: CurrencyInputPreview,
@@ -355,7 +356,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "color-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "色の選択",
     githubUrl: `${SOURCE_URL}/forms/fields/color-input.tsx`,
     preview: ColorInputPreview,
@@ -364,7 +365,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "date-range-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "日付範囲入力",
     githubUrl: `${SOURCE_URL}/forms/fields/date-range-input.tsx`,
     preview: DateRangeInputPreview,
@@ -373,7 +374,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "tag-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "タグ入力",
     githubUrl: `${SOURCE_URL}/forms/fields/tag-input.tsx`,
     preview: TagInputPreview,
@@ -382,7 +383,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "radio-group",
-    category: "form",
+    category: DesignCategory.form,
     name: "ラジオボタン",
     githubUrl: `${SOURCE_URL}/forms/selections/radio-group.tsx`,
     preview: RadioGroupPreview,
@@ -391,7 +392,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "card-radio-group",
-    category: "form",
+    category: DesignCategory.form,
     name: "カード型の単一選択",
     githubUrl: `${SOURCE_URL}/forms/selections/card-radio-group.tsx`,
     preview: CardRadioGroupPreview,
@@ -400,7 +401,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "card-checkbox-group",
-    category: "form",
+    category: DesignCategory.form,
     name: "カード型の複数選択",
     githubUrl: `${SOURCE_URL}/forms/selections/card-checkbox-group.tsx`,
     preview: CardCheckboxGroupPreview,
@@ -409,7 +410,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "select-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "セレクトボックス",
     githubUrl: `${SOURCE_URL}/forms/selections/select-input.tsx`,
     preview: SelectInputPreview,
@@ -418,7 +419,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "searchable-select",
-    category: "form",
+    category: DesignCategory.form,
     name: "検索付きセレクト",
     githubUrl: `${SOURCE_URL}/forms/selections/searchable-select.tsx`,
     preview: SearchableSelectPreview,
@@ -427,7 +428,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "segmented-control",
-    category: "form",
+    category: DesignCategory.form,
     name: "セグメント選択",
     githubUrl: `${SOURCE_URL}/forms/selections/segmented-control.tsx`,
     preview: SegmentedControlPreview,
@@ -436,7 +437,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "combobox",
-    category: "form",
+    category: DesignCategory.form,
     name: "入力と選択の組み合わせ",
     githubUrl: `${SOURCE_URL}/forms/selections/combobox.tsx`,
     preview: ComboboxPreview,
@@ -445,7 +446,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "range-slider",
-    category: "form",
+    category: DesignCategory.form,
     name: "数値スライダー",
     githubUrl: `${SOURCE_URL}/forms/selections/range-slider.tsx`,
     preview: RangeSliderPreview,
@@ -454,7 +455,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "dual-range-slider",
-    category: "form",
+    category: DesignCategory.form,
     name: "最小値・最大値の範囲選択",
     githubUrl: `${SOURCE_URL}/forms/selections/dual-range-slider.tsx`,
     preview: DualRangeSliderPreview,
@@ -463,7 +464,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "rating-input",
-    category: "form",
+    category: DesignCategory.form,
     name: "星評価",
     githubUrl: `${SOURCE_URL}/forms/selections/rating-input.tsx`,
     preview: RatingInputPreview,
@@ -472,7 +473,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "tree-select",
-    category: "form",
+    category: DesignCategory.form,
     name: "階層型選択",
     githubUrl: `${SOURCE_URL}/forms/selections/tree-select.tsx`,
     preview: TreeSelectPreview,
@@ -481,7 +482,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "file-upload",
-    category: "form",
+    category: DesignCategory.form,
     name: "ファイル選択",
     githubUrl: `${SOURCE_URL}/forms/uploads/file-upload.tsx`,
     preview: FileUploadPreview,
@@ -490,7 +491,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "dropzone-upload",
-    category: "form",
+    category: DesignCategory.form,
     name: "ドラッグ＆ドロップ",
     githubUrl: `${SOURCE_URL}/forms/uploads/dropzone-upload.tsx`,
     preview: DropzoneUploadPreview,
@@ -499,7 +500,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "image-upload",
-    category: "form",
+    category: DesignCategory.form,
     name: "画像プレビュー",
     githubUrl: `${SOURCE_URL}/forms/uploads/image-upload.tsx`,
     preview: ImageUploadPreview,
@@ -508,7 +509,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "file-upload-progress",
-    category: "form",
+    category: DesignCategory.form,
     name: "アップロード進捗",
     githubUrl: `${SOURCE_URL}/forms/uploads/file-upload-progress.tsx`,
     preview: FileUploadProgressPreview,
@@ -517,7 +518,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "image-crop-upload",
-    category: "form",
+    category: DesignCategory.form,
     name: "画像トリミング",
     githubUrl: `${SOURCE_URL}/forms/uploads/image-crop-upload.tsx`,
     preview: ImageCropUploadPreview,
@@ -526,7 +527,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "inline-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "横並びフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/inline-form.tsx`,
     preview: InlineFormPreview,
@@ -535,7 +536,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "horizontal-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "ラベル横並びフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/horizontal-form.tsx`,
     preview: HorizontalFormPreview,
@@ -544,7 +545,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "two-column-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "2カラムフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/two-column-form.tsx`,
     preview: TwoColumnFormPreview,
@@ -553,7 +554,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "multi-step-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "ステップ形式フォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/multi-step-form.tsx`,
     preview: MultiStepFormPreview,
@@ -562,7 +563,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "wizard-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "分岐する申し込みフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/wizard-form.tsx`,
     preview: WizardFormPreview,
@@ -571,7 +572,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "conditional-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "条件付きフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/conditional-form.tsx`,
     preview: ConditionalFormPreview,
@@ -580,7 +581,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "dynamic-field-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "入力欄の追加・削除",
     githubUrl: `${SOURCE_URL}/forms/structures/dynamic-field-form.tsx`,
     preview: DynamicFieldFormPreview,
@@ -589,7 +590,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "autosave-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "自動保存フォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/autosave-form.tsx`,
     preview: AutosaveFormPreview,
@@ -598,7 +599,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "confirmation-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "確認画面付きフォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/confirmation-form.tsx`,
     preview: ConfirmationFormPreview,
@@ -607,7 +608,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "editable-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "閲覧・編集切り替え",
     githubUrl: `${SOURCE_URL}/forms/structures/editable-form.tsx`,
     preview: EditableFormPreview,
@@ -616,7 +617,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "accordion-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "折りたたみ式フォーム",
     githubUrl: `${SOURCE_URL}/forms/structures/accordion-form.tsx`,
     preview: AccordionFormPreview,
@@ -625,7 +626,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "password-reset-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "パスワード再設定",
     githubUrl: `${SOURCE_URL}/forms/purposes/password-reset-form.tsx`,
     preview: PasswordResetFormPreview,
@@ -634,7 +635,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "change-password-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "パスワード変更",
     githubUrl: `${SOURCE_URL}/forms/purposes/change-password-form.tsx`,
     preview: ChangePasswordFormPreview,
@@ -643,7 +644,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "two-factor-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "二要素認証",
     githubUrl: `${SOURCE_URL}/forms/purposes/two-factor-form.tsx`,
     preview: TwoFactorFormPreview,
@@ -652,7 +653,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "profile-edit-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "プロフィール編集",
     githubUrl: `${SOURCE_URL}/forms/purposes/profile-edit-form.tsx`,
     preview: ProfileEditFormPreview,
@@ -661,7 +662,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "account-settings-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "アカウント設定",
     githubUrl: `${SOURCE_URL}/forms/purposes/account-settings-form.tsx`,
     preview: AccountSettingsFormPreview,
@@ -670,7 +671,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "security-settings-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "セキュリティ設定",
     githubUrl: `${SOURCE_URL}/forms/purposes/security-settings-form.tsx`,
     preview: SecuritySettingsFormPreview,
@@ -679,7 +680,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "shipping-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "配送先登録",
     githubUrl: `${SOURCE_URL}/forms/purposes/shipping-form.tsx`,
     preview: ShippingFormPreview,
@@ -688,7 +689,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "checkout-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "購入手続き",
     githubUrl: `${SOURCE_URL}/forms/purposes/checkout-form.tsx`,
     preview: CheckoutFormPreview,
@@ -697,7 +698,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "product-registration-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "商品登録",
     githubUrl: `${SOURCE_URL}/forms/purposes/product-registration-form.tsx`,
     preview: ProductRegistrationFormPreview,
@@ -706,7 +707,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "job-application-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "求人応募",
     githubUrl: `${SOURCE_URL}/forms/purposes/job-application-form.tsx`,
     preview: JobApplicationFormPreview,
@@ -715,7 +716,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "estimate-request-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "見積もり依頼",
     githubUrl: `${SOURCE_URL}/forms/purposes/estimate-request-form.tsx`,
     preview: EstimateRequestFormPreview,
@@ -724,7 +725,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "survey-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "アンケート",
     githubUrl: `${SOURCE_URL}/forms/purposes/survey-form.tsx`,
     preview: SurveyFormPreview,
@@ -733,7 +734,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "review-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "レビュー投稿",
     githubUrl: `${SOURCE_URL}/forms/purposes/review-form.tsx`,
     preview: ReviewFormPreview,
@@ -742,7 +743,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "invitation-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "メンバー招待",
     githubUrl: `${SOURCE_URL}/forms/purposes/invitation-form.tsx`,
     preview: InvitationFormPreview,
@@ -751,7 +752,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "identity-verification-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "本人確認",
     githubUrl: `${SOURCE_URL}/forms/purposes/identity-verification-form.tsx`,
     preview: IdentityVerificationFormPreview,
@@ -760,7 +761,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "event-registration-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "イベント参加登録",
     githubUrl: `${SOURCE_URL}/forms/purposes/event-registration-form.tsx`,
     preview: EventRegistrationFormPreview,
@@ -769,7 +770,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "expense-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "経費申請",
     githubUrl: `${SOURCE_URL}/forms/purposes/expense-form.tsx`,
     preview: ExpenseFormPreview,
@@ -778,7 +779,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "leave-request-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "休暇申請",
     githubUrl: `${SOURCE_URL}/forms/purposes/leave-request-form.tsx`,
     preview: LeaveRequestFormPreview,
@@ -787,7 +788,7 @@ export const expandedFormDesigns: Design[] = [
   },
   {
     id: "company-registration-form",
-    category: "form",
+    category: DesignCategory.form,
     name: "法人情報登録",
     githubUrl: `${SOURCE_URL}/forms/purposes/company-registration-form.tsx`,
     preview: CompanyRegistrationFormPreview,

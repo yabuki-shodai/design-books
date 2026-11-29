@@ -1,3 +1,4 @@
+import { DesignCategory } from "@/data/categories";
 import * as AccordionPreviews from "@/components/designs/accordions/previews";
 import * as Accordions from "@/components/designs/accordions";
 import { SOURCE_URL, type Design } from "@/data/design/types";
@@ -5,35 +6,35 @@ import { SOURCE_URL, type Design } from "@/data/design/types";
 export const accordionDesigns: Design[] = [
   {
     id: "faq-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "FAQアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/faq-accordion.tsx`,
     preview: Accordions.FaqAccordion,
   },
   {
     id: "menu-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "メニューアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/menu-accordion.tsx`,
     preview: Accordions.MenuAccordion,
   },
   {
     id: "product-detail-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "商品詳細アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/product-detail-accordion.tsx`,
     preview: Accordions.ProductDetailAccordion,
   },
   {
     id: "single-open-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "単一展開アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/single-open-accordion.tsx`,
     preview: Accordions.SingleOpenAccordion,
   },
   {
     id: "simple-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "基本アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/simple-accordion.tsx`,
     preview: AccordionPreviews.SimpleAccordionPreview,
@@ -41,7 +42,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "bordered-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "罫線付きアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/bordered-accordion.tsx`,
     preview: AccordionPreviews.BorderedAccordionPreview,
@@ -49,7 +50,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "card-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "カード型アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/card-accordion.tsx`,
     preview: AccordionPreviews.CardAccordionPreview,
@@ -57,7 +58,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "borderless-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "罫線なしアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/borderless-accordion.tsx`,
     preview: AccordionPreviews.BorderlessAccordionPreview,
@@ -65,7 +66,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "plus-minus-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "プラス・マイナスアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/plus-minus-accordion.tsx`,
     preview: AccordionPreviews.PlusMinusAccordionPreview,
@@ -73,7 +74,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "chevron-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "矢印アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/chevron-accordion.tsx`,
     preview: AccordionPreviews.ChevronAccordionPreview,
@@ -81,7 +82,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "filled-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "背景付きアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/filled-accordion.tsx`,
     preview: AccordionPreviews.FilledAccordionPreview,
@@ -89,7 +90,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "rounded-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "角丸アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/rounded-accordion.tsx`,
     preview: AccordionPreviews.RoundedAccordionPreview,
@@ -97,7 +98,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "multiple-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "複数展開アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/multiple-accordion.tsx`,
     preview: AccordionPreviews.MultipleAccordionPreview,
@@ -105,7 +106,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "nested-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "入れ子アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/nested-accordion.tsx`,
     preview: AccordionPreviews.NestedAccordionPreview,
@@ -113,7 +114,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "icon-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "アイコン付きアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/icon-accordion.tsx`,
     preview: AccordionPreviews.IconAccordionPreview,
@@ -121,7 +122,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "status-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "ステータス付きアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/status-accordion.tsx`,
     preview: AccordionPreviews.StatusAccordionPreview,
@@ -129,7 +130,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "numbered-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "番号付きアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/numbered-accordion.tsx`,
     preview: AccordionPreviews.NumberedAccordionPreview,
@@ -137,7 +138,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "thumbnail-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "サムネイル付きアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/thumbnail-accordion.tsx`,
     preview: AccordionPreviews.ThumbnailAccordionPreview,
@@ -145,7 +146,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "settings-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "設定アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/settings-accordion.tsx`,
     preview: AccordionPreviews.SettingsAccordionPreview,
@@ -153,7 +154,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "filter-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "絞り込みアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/filter-accordion.tsx`,
     preview: AccordionPreviews.FilterAccordionPreview,
@@ -161,7 +162,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "product-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "商品情報アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/product-accordion.tsx`,
     preview: AccordionPreviews.ProductAccordionPreview,
@@ -169,7 +170,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "documentation-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "ドキュメントアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/documentation-accordion.tsx`,
     preview: AccordionPreviews.DocumentationAccordionPreview,
@@ -177,7 +178,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "curriculum-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "カリキュラムアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/curriculum-accordion.tsx`,
     preview: AccordionPreviews.CurriculumAccordionPreview,
@@ -185,7 +186,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "form-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "フォームアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/form-accordion.tsx`,
     preview: AccordionPreviews.FormAccordionPreview,
@@ -193,7 +194,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "order-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "注文履歴アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/order-accordion.tsx`,
     preview: AccordionPreviews.OrderAccordionPreview,
@@ -201,7 +202,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "comment-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "コメントアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/comment-accordion.tsx`,
     preview: AccordionPreviews.CommentAccordionPreview,
@@ -209,7 +210,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "changelog-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "更新履歴アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/changelog-accordion.tsx`,
     preview: AccordionPreviews.ChangelogAccordionPreview,
@@ -217,7 +218,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "timeline-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "タイムラインアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/timeline-accordion.tsx`,
     preview: AccordionPreviews.TimelineAccordionPreview,
@@ -225,7 +226,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "horizontal-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "横方向アコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/horizontal-accordion.tsx`,
     preview: AccordionPreviews.HorizontalAccordionPreview,
@@ -233,7 +234,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "image-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "画像パネルアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/image-accordion.tsx`,
     preview: AccordionPreviews.ImageAccordionPreview,
@@ -241,7 +242,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "timeline-card-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "タイムラインカードアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/timeline-card-accordion.tsx`,
     preview: AccordionPreviews.TimelineCardAccordionPreview,
@@ -249,7 +250,7 @@ export const accordionDesigns: Design[] = [
   },
   {
     id: "gradient-accordion",
-    category: "accordion",
+    category: DesignCategory.accordion,
     name: "グラデーションアコーディオン",
     githubUrl: `${SOURCE_URL}/accordions/gradient-accordion.tsx`,
     preview: AccordionPreviews.GradientAccordionPreview,
